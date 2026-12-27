@@ -484,6 +484,31 @@ for o in (tub, card_lid, top_lid):
     o.Shape.exportStl(os.path.join(OUT, o.Name + ".stl"), 0.02)
 
 
+def slot_test(wider, tighter, marks):
+    """Only the outside of the part that goes into the laptop, plus a 6 mm handle, for trying the fit. Not a part of the card.
+
+    wider: added to the total width. tighter: taken off the height of the rail grooves. marks: holes in the handle.
+    """
+    t = tub.Shape.common(Part.makeBox(40, 38, 6.8, V(-5, -6, 0)))
+    t = t.cut(Part.makeBox(23.6, 50, 9, V(3.2, -20.5, FLOOR)))      # no inner parts, to print faster
+    t = t.fuse(Part.makeBox(27, 34, FLOOR, V(1.5, -6, 0)))           # close the screw holes in the floor
+    if wider:
+        half = wider / 2.0
+        middle = t.common(Part.makePlane(60, 20, V(15, -20, -5), V(1, 0, 0), V(0, 1, 0)))
+        left = t.common(Part.makeBox(20, 60, 20, V(-5, -20, -5))).translated(V(-half, 0, 0))
+        right = t.common(Part.makeBox(20, 60, 20, V(15, -20, -5))).translated(V(half, 0, 0))
+        t = left.fuse([right] + [f.translated(V(-half, 0, 0)).extrude(V(wider, 0, 0)) for f in middle.Faces])
+    if tighter:
+        for x in (-wider / 2.0, W + wider / 2.0 - 1.0):
+            t = t.fuse(Part.makeBox(1.0, 26.6, tighter + .1, V(x, 1.4, 4.25 - tighter)))
+    return t.cut(Part.makeCompound([Part.makeCylinder(1, 9, V(8 + 4 * i, -3.5, -2)) for i in range(marks)])).removeSplitter()
+
+
+SLOT_TESTS = [slot_test(.15, .1, 1), slot_test(.3, .2, 2)]      # one and two holes in the handle
+for i, t in enumerate(SLOT_TESTS, 1):
+    t.exportStl(os.path.join(OUT, "Slot_test_%d.stl" % i), 0.02)
+
+
 def dxf(name, outline, holes, bends=()):
     """Flat pattern: outline and holes on layer CUT, bend lines on layer BEND. mm, seen from outside."""
     e = []

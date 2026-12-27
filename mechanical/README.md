@@ -9,7 +9,8 @@
 | `SFP_Card_Enclosure.FCStd` | FreeCAD model: tub, two lids, both boards with all parts, screws |
 | `Tub`, `Card_lid`, `Outer_lid` (`.step`, `.stl`) | STEP for making them, STL for 3D printing |
 | `Card_lid_flat.dxf`, `Outer_lid_flat.dxf` | Flat patterns of the sheet metal lids in mm, layer `CUT` and layer `BEND`, written by `build_enclosure.py` |
-| `SFP_Card_print.3mf` | All three parts turned the right way up for a slicer, made by `make_print_file.py` |
+| `SFP_Card_print.3mf` | All three parts turned the right way up for a slicer, with a break-off block under the plug end, made by `make_print_file.py` |
+| `Slot_test_print.3mf`, `Slot_test_1.stl`, `Slot_test_2.stl` | Two small pieces for trying the fit in the laptop, see below |
 | `SFP_Card_Assembly.step` | Everything together, without the small resistors, capacitors, coils and diodes |
 | `read_boards.py`, `board_parts.json` | Part positions from the two KiCad boards. Run the script with `/usr/bin/python3` after moving parts, then `build_enclosure.py` |
 | `build_enclosure.py` | Builds all of the above; parameters at the top. **Overwrites the files here** |
@@ -76,6 +77,14 @@ All 293 fitted parts of both KiCad boards are in the model, in the groups `Parts
 - No overlaps between any two parts; both boards and both lids can be lowered in from above, in order.
 - A 3 mm end mill reaches all pockets of the tub from above and below; only drilled holes need other tools.
 - Slot walls compared with Framework's own `ExpansionCard.scad` at about 30,000 points: same shape except for one 0.3 mm fillet left out. That test had also hit a 0.05 mm thick leftover film on each latch pocket; Leia spotted it and it is removed. The lip that stays there is Framework's and holds the card in the laptop.
+
+## First test print (Leia, 27 December 2026)
+Printed in PLA from the 20.45 mm version, without supports. It goes in and the latch pockets fit. It wiggles left to right and up and down.
+- The slicer drew the slot part exactly 30.0 mm wide, so any smaller size comes from the printer or from PLA shrinking. Too much plastic makes a part wider, not looser.
+- The empty case had no USB-C plug, which also guides a real card.
+- **The model of the card is unchanged.** Its slot part has Framework's own dimensions. Do not make the aluminium part tighter only because a PLA print is loose.
+- `Slot_test_print.3mf` finds the play: one hole in the handle means 0.15 mm wider with 0.10 mm lower rail grooves, two holes mean 0.30 mm and 0.20 mm. Measure the printed widths with calipers and compare with the first print.
+- The bad overhang was the plug end, 4 mm long and 2.6 mm above the plate with nothing under it. The print file now has a block there with one free layer (0.2 mm layers) in between; break it off after printing.
 
 ## Not confirmed
 - USB-C plug tip position (no drawing read yet).
