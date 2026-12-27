@@ -47,7 +47,7 @@ Every fitted part with its number is in `../daughterboard/BOM.csv`. The chips an
 | Y1, 12 MHz | X322512MSB4SI | C9002 | 426,373 |
 | Y2, 156.25 MHz LVDS | SX3DF156.250B20F30DNN | C5179993 | 3,048 |
 | J3, SFP+ connector | HC-SFP-20P | C2897291 | 15,801 |
-| J4, debug | SM06B-SRSS-TB | C160405 | 76,975 |
+| J4, debug | BM06B-SRSS-TB, upright | C160392 | 16,681 |
 | MP1, SFP+ cage | HC-SFP-01L (chosen by Leia, 27 December 2026) | C2897292 | **no figure shown**; check the JLCPCB page before ordering |
 
 Other candidates, not used in the draft: FUSB302BMPX (C132291, 42,327) as USB-PD fallback and TPS2553DBVR (C55266, 26,138) as adjustable 5 V switch for the mainboard.
