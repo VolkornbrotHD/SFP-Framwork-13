@@ -19,7 +19,7 @@ Not swapped. Options: buy the ASM2464PD elsewhere and consign it to JLCPCB for a
 | U4 | TPS62823DLCR | C2693497 | **210, low** (index) |
 | U5 | TPS2069CDBVR | C181752 | 2,987 (index); replacement suggested in `POWER_BUDGET.md` |
 | U6 | W25X40CLSNIG | C113674 | 23,771 (index) |
-| D1 | TPD4E02B04DQAR | C106794 | 101,571 (index) |
+| D1 | TPD4E02B04DQAR | C106794 | 101,571 (index). Datasheet Rev 0.4 advises against this type; candidate TPD1E01B04DPLR, C1972949, 8,335 (index), see `REPORT.md` item 11 |
 | J1 | Molex 105444-0011 / -0001 | C561769 / C134082 | 4,136 / 890 (page). Check which variant matches the footprint |
 | Y1 | 25 MHz, 16 pF, 3225, X322525MQB4SI | C70585 | 4,032 (index) |
 | L1, L2 | 2.2 uH, 1008, FTC252012S2R2MBCA | C5832372 | 986,968 (index) |

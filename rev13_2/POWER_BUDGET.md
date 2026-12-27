@@ -61,7 +61,7 @@ Ways to lower the draw, in order of use:
 | Load | At the load | Efficiency | From 5 V | Basis |
 |---|---|---|---|---|
 | Bridge 1.05 V, 1.812 A | 1.90 W | 88 % | 2.16 W | ASM2464PD datasheet Rev 0.2 p.18 maximum, as recorded in the handoff (not re-read); efficiency read off TI's 1 V curve [3] |
-| Bridge 1.8 V, 0.456 A | 0.82 W | 90 % | 0.91 W | Same source; efficiency assumed |
+| Bridge 1.8 V, 0.456 A | 0.82 W | 90 % | 0.91 W | Same source; efficiency assumed. Datasheet Rev 0.4 wants 1.9 V, which adds about 0.05 W (0.01 A); not yet in the totals |
 | Bridge 3.3 V, flash, pull-ups | 0.1 W | 90 % | 0.11 W | Allowance |
 | FPGA (PCIe Gen3 x2, DMA, 10G) | 1.5 W | 85 % | 1.76 W | **Allowance** |
 | MCU, oscillator, flash on daughterboard | 0.3 W | 85 % | 0.35 W | **Allowance** |

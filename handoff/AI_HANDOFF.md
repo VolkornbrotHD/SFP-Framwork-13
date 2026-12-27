@@ -28,6 +28,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 121 components; all have footprints with matching pads except J2.
 
 ## Next work, in order
+0. **Before layout: REPORT.md open items 10 to 12.** ASM2464PD datasheet Rev 0.4 wants 1.9 V instead of 1.8 V and no multi-line ESD part, and 10G on the MG132 package needs confirming.
 1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; a 1.8 W RJ45 module just fits; GPON and stronger RJ45 need 3 A or a lower FPGA draw (section 1b). Follow up its section 6: real FPGA power, DAC signal quality, reading the PD contract on the first mainboard, and a better 5 V switch.
 2. Inrush limiting on 5 V. `ASM2464PD_VBUS_Current_Peak_Improvement_0828.pdf` (read 27 December 2026) covers running peaks, not plug-in inrush: ASMedia cut an SSD's 5 V peak from 3.36 A to 2.57 A by adding about 900 uF on the 3.3 V load rail. That much capacitance makes inrush control more important.
 3. Review J1 wiring against the USB Type-C spec and `ASM2464PD_Type_C_PCB_guideline_R100.pdf` (not read yet).

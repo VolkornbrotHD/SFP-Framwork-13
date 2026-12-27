@@ -26,3 +26,10 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 7. Passives and inductors have no orderable part numbers; capacitor DC bias and voltage ratings unchecked.
 8. Flash needs ASM2464PD firmware. Operation with an FPGA endpoint instead of NVMe is untested.
 9. FPGA daughterboard schematic does not exist yet; GW5AT lane, clock and resource questions remain open.
+
+### From ASM2464PD datasheet Rev 0.4 (added 27 December 2026)
+The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023 ([unofficial copy](https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/2213192675579/file/subPdf_866954_378961_20240708-204655098.pdf), sections 5 and 6.2) changes two things. Nothing has been changed in the schematic yet.
+
+10. **Bridge 1.8 V rail (VCCL) is set too low. Fix before layout.** Rev 0.4 asks for 1.85 / 1.90 / 1.95 V (min / typ / max); the design gives 1.80 V. Changing R14 from 200k to 215k, with R15 at 100k, gives 1.89 V. Use 0.1 % resistors: the TLV62569's own 2 % tolerance then gives 1.85 to 1.93 V, while 1 % resistors could reach 1.83 to 1.95 V and miss the minimum. Core rail unchanged at 1.05 V.
+11. **D1 goes against the datasheet.** Rev 0.4 says not to use a multi-line ESD package on the USB4 pairs, to limit crosstalk. D1 is a four-channel part, taken from the reference design. Candidate: four single-channel TPD1E01B04DPLR (JLCPCB C1972949, 8,335 in the unofficial index), one per transmit line. Fit and capacitance limits not checked.
+12. **10G on the GW5AT-15 MG132 needs confirming with Gowin.** Datasheet DS981-1.1.3E allows up to 10.3125 Gbit/s for wire-bond packages in both speed grades (table 3-47), and MG132 is wire-bond with four transceivers. That is exactly the 10GBASE-R rate, with no margin, and for on-board links only. The research thread reports that other Gowin documents disagree; that document has not been compared here.
