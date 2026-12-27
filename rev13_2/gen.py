@@ -112,7 +112,7 @@ add(S,'U6','Memory_Flash','W25X40CLSN','W25X40CLSN',None,{'1':'FLASH_CS#','2':'F
 R(S,'4k7','+3V3','FLASH_WP#');R(S,'4k7','+3V3','FLASH_HOLD#');C(S,'100nF','+3V3','GND')
 add(S,'Y1','Device','Crystal_GND24','25MHz CL16pF','Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm',{'1':'XTAL_XO','3':'XTAL_XI','2':'GND','4':'GND'});C(S,'10pF','XTAL_XI','XTAL_XO','C4')
 R(S,'12k1 1%','REXT','GND');R(S,'4k7','+3V3','UART_TX');R(S,'4k7','TEST_EN','GND')
-add(S,'J3','Connector_Generic','Conn_01x04','DEBUG','Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical',{'1':'GND','2':'UART_TX','3':'UART_RX','4':'+3V3'})
+add(S,'J3','Connector_Generic','Conn_01x04','DEBUG','Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical',{'1':'GND','2':'UART_TX','3':'UART_RX','4':'+3V3'})   # J3 is not fitted: set DNP on it in the sheet after running this
 # ---- write
 root=uid('root');used={};audit=[]
 def getsym(lib,name):

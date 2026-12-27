@@ -1,13 +1,12 @@
 Tub        valid=True solids=1 volume=12393 mm3 (33.5 g aluminium)
 Card_lid   valid=True solids=1 volume=812 mm3 (2.2 g aluminium)
 Outer_lid  valid=True solids=1 volume=1681 mm3 (4.5 g aluminium)
-OVERLAP MB_J3 / Card_lid: 0.640 mm3, 0.40 x 4.21 x 1.00 mm at x 24.3 y 17.9 z 6.30
 MB outline: enclosure and KiCad corners differ by at most 0.000 mm, thickness 0.80
 DB outline: enclosure and KiCad corners differ by at most 0.000 mm, thickness 1.60
 outer lid flap is 2.00 mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer
 lower mainboard into tub, worst overlap 0.0000 mm3
 lower daughterboard onto mainboard, worst overlap 0.0000 mm3
-lower card lid, worst overlap 10.6680 mm3
+lower card lid, worst overlap 0.0000 mm3
 lower outer lid, worst overlap 0.0000 mm3
 gap PCB_main           Tub        0.00 mm
 gap PCB_daughter       Tub        0.00 mm
@@ -26,7 +25,6 @@ gap PCB_daughter       Card_lid   0.50 mm
 gap PCB_daughter       Outer_lid  0.30 mm
 gap Screws_main_M2x3   Card_lid   0.35 mm
 gap Screws_daughter_M2x4 SFP_cage   2.10 mm
-CLOSE MB_J3    Card_lid             0.00 mm
 CLOSE MB_U6    Tub                  0.30 mm
 CLOSE DB_L4    PCB_main             0.30 mm
 CLOSE DB_L5    PCB_main             0.30 mm

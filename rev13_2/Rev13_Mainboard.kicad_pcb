@@ -5025,7 +5025,7 @@
 		)
 		(path "/97df71e7-85ff-5224-a6c3-3a287d893db9/6e04d76a-f4b8-5247-b0e3-e6207fadaf59")
 		(sheetname "/port_debug/")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.16 0.81)

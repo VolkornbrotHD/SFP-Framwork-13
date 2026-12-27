@@ -62,18 +62,18 @@ Chosen by Leia: HCTL HC-SFP-01L (JLCPCB/LCSC C2897292) with connector HC-SFP-20P
 - Mainboard: tongue from x 9 to 21 out to y -19.4, with three 1.9 mm holes at x 10.2, 15.0 and 19.8, y -3.0 (keep copper away). No parts on the tongue's underside between x 11 and 19. 2.2 mm holes for M2 screws, corners cut 1.5 mm, cut-outs for the lid posts, and a 6.1 x 0.96 mm tongue for the USB-C plug (needed by KiCad's Molex 105444 footprint, missing in the Rev 13 outline).
 - Hole positions are `DB_SCREWS` and `MB_SCREWS` in the script. Keep copper away from the 4 mm screw heads or connect it to ground.
 - Daughterboard underside: parts above the tongue may be up to about 1.2 mm high. Elsewhere there are 3.35 mm down to the tub, except over the FPGA heat block.
-- Mainboard top parts at most 1.6 mm high. The 1.27 mm debug pin header J3 is probably too tall; choose a low one.
+- Mainboard top parts at most 1.6 mm high. The debug header J3 is not fitted for this reason.
 
 ## Electronic parts
 All 297 parts of both KiCad boards are in the model, in the groups `Parts_mainboard` and `Parts_daughterboard`. Test points are left out because they are flat.
 - 286 parts use KiCad's own 3D models. These are generic package shapes, not the exact part ordered. The checks use the larger of the model's height and the height in `layout/board_tools.py`.
 - Plain blocks: ASM2464PD, GW5AT-15, the oscillator, four ESD diodes, the DF40 pair (one block for both halves), the cage, its 20-pin connector and the USB-C plug.
 - R2, R3 and R4 on the daughterboard are in the model although they are not to be fitted.
-- **One collision: debug header J3 on the mainboard.** Its pins end 4.0 mm above the board, the card lid starts 1.95 mm above it. The card does not close with it. Leave it unfitted or choose a connector up to 1.6 mm high.
+- **Debug header J3 on the mainboard is not fitted** (Leia, 27 December 2026; marked DNP in KiCad). Its pins would hit the card lid. Its holes stay usable with the lid off.
 - Tightest other places: L4 and L5 on the daughterboard 0.30 mm above the mainboard tongue.
 
 ## Checked
-- No overlaps between any two parts except J3; both boards and both lids can be lowered in from above, in order.
+- No overlaps between any two parts; both boards and both lids can be lowered in from above, in order.
 - A 3 mm end mill reaches all pockets of the tub from above and below; only drilled holes need other tools.
 - Slot walls compared with Framework's own `ExpansionCard.scad` at about 30,000 points: same shape except for one 0.3 mm fillet left out. That test had also hit a 0.05 mm thick leftover film on each latch pocket; Leia spotted it and it is removed. The lip that stays there is Framework's and holds the card in the laptop.
 

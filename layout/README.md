@@ -23,7 +23,7 @@ Open `../daughterboard/Rev13_Daughterboard.kicad_pcb` or `../rev13_2/Rev13_Mainb
 
 ## Open points
 1. **FPGA capacitors are far away.** They cannot go behind the chip, because the cage is there. The typical distance from a supply ball to the nearest capacitor is 3.2 mm (longest: see `check_placement.txt`); on the bridge chip it is 0.6 mm. The wiring needs solid supply layers close to the FPGA.
-2. **Debug header J3 on the mainboard is too tall** for the 1.4 mm under the card lid. Leave it out and use its holes, or choose a low connector.
+2. **Debug header J3 on the mainboard is not fitted** (Leia, 27 December 2026; marked DNP). It is too tall for the card lid; use its holes with the lid off.
 3. Part heights are typical values for each package, not read from every data sheet.
 4. The wiring rules in the project files (0.1 mm spacing, 0.12 mm tracks, 8 layers) are starting values. Compare them with JLCPCB's limits first.
 5. Most daughterboard test points are on the underside, so they can only be reached with the board out of the tub. The boot button point, reset and ground are on top.

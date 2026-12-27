@@ -308,7 +308,7 @@ OWN = {("MB", "J1"), ("MB", "J2"), ("DB", "P2"), ("DB", "J3")}     # modelled by
 parts, epart, models = {}, {}, {}
 for key, zb, zt in (("MB", MAIN_Z, MAIN_Z + MAIN_T), ("DB", DB_BOT, DB_TOP)):
     for p in BOARDS[key]["parts"]:
-        if (key, p["ref"]) in OWN:
+        if (key, p["ref"]) in OWN or p["dnp"]:      # parts that are not fitted stay out
             continue
         name = "%s_%s" % (key, p["ref"])
         if p["model"]:

@@ -1706,7 +1706,7 @@
 ],
 "height": 1.4,
 "model": "/usr/share/kicad/3dmodels/Connector_PinHeader_1.27mm.3dshapes/PinHeader_1x04_P1.27mm_Vertical.step",
-"dnp": false
+"dnp": true
 },
 {
 "ref": "L1",

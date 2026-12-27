@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/leia/Cloude/SFP-Framwork-13/rev13_2/Rev13_Mainboard.kicad_sch")
-		(date "2026-12-27T19:17:15")
+		(date "2026-12-27T21:33:09")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -7614,6 +7614,9 @@
 			(property
 				(name "Sheetfile")
 				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")

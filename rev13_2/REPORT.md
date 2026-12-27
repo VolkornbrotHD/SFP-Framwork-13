@@ -29,7 +29,7 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
    - Still open: no PCIe Gen3 rating found for DF40, and the pinout's signal quality is not simulated. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
 4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
 5. **ESD** only on the two transmit pairs, as populated in the reference. None on receive, CC, SBU or D+/D-.
-6. **Size: all parts fit** (first placement, 27 December 2026), including the SOIC-8 flash. The debug header J3 is too tall for the 1.4 mm under the card lid: leave it out or choose a low one.
+6. **Size: all parts fit** (first placement, 27 December 2026), including the SOIC-8 flash. The debug header J3 is **not fitted** (Leia, 27 December 2026; marked DNP): it is too tall for the card lid. Its holes stay on the board for debugging with the lid off.
 7. Passives and inductors have no orderable part numbers; capacitor DC bias and voltage ratings unchecked.
 8. Flash needs ASM2464PD firmware. Operation with an FPGA endpoint instead of NVMe is untested.
 9. FPGA daughterboard: first schematic draft is in `../daughterboard/` (27 December 2026), with its own open points in `REPORT.md` there. GW5AT lane, clock and resource questions still need a Gowin EDA build.

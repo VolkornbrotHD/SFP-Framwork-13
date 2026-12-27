@@ -37,7 +37,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 6. Review U1 footprint (third-party; datasheet asks for 7 x 13 mil oblong pads on outer rows, page 20, including the AA1 note).
 7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
-9. First placement is done for both boards (`layout/`, 27 December 2026). Next: a low debug header, thermal stack, layer build-up and JLCPCB limits. Then route, DRC, SI/PI.
+9. First placement is done for both boards (`layout/`, 27 December 2026). J3 is not fitted (Leia). Next: thermal stack, layer build-up and JLCPCB limits. Then route, DRC, SI/PI.
 10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
 
 ## Acceptance criteria not yet met
