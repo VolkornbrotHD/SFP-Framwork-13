@@ -11,9 +11,10 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 60-pin flex/mezzanine interface proposed; parts not chosen.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
-- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need a second 5 V input and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
+- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need 3 A or an FPGA below about 1.15 W, and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
 - **The FPGA must support 1G as well as 10G**; 2.5G is needed for some copper links and possibly the GPON sticks (section 5c).
 - **Use only chips that JLCPCB carries** (27 December 2026). Status per part: `rev13_2/PARTS_JLCPCB.md`. The ASM2464PD itself is out of stock there.
+- **One USB-C port only.** A second power socket was rejected (27 December 2026).
 - Plan as if the bridge cannot request 3 A from the laptop (27 December 2026).
 - No hot-swapping the daughterboard. Physical debug connector reachable with top lid removed and PCB still in the tub.
 - Compact, but reliability, assembly and clearances come first.
@@ -27,7 +28,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 121 components; all have footprints with matching pads except J2.
 
 ## Next work, in order
-1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3, RJ45 copper and GPON need a second 5 V input (proposed, section 1b). Follow up its section 6: real FPGA power, DAC signal quality, a place for the second 5 V input, and a better 5 V switch.
+1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; a 1.8 W RJ45 module just fits; GPON and stronger RJ45 need 3 A or a lower FPGA draw (section 1b). Follow up its section 6: real FPGA power, DAC signal quality, reading the PD contract on the first mainboard, and a better 5 V switch.
 2. Inrush limiting on 5 V. `ASM2464PD_VBUS_Current_Peak_Improvement_0828.pdf` (read 27 December 2026) covers running peaks, not plug-in inrush: ASMedia cut an SSD's 5 V peak from 3.36 A to 2.57 A by adding about 900 uF on the 3.3 V load rail. That much capacitance makes inrush control more important.
 3. Review J1 wiring against the USB Type-C spec and `ASM2464PD_Type_C_PCB_guideline_R100.pdf` (not read yet).
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).

@@ -33,8 +33,7 @@ Resistors, capacitors and J3 were not looked up one by one.
 |---|---|---|---|
 | FPGA | GW5AT-LV15MG132C2/I1 or C1/I0 | C49064873 / C54067362 | 311 / 321 |
 | Control MCU | RP2040 | C2040 | 95,364 |
-| 5 V input selector | TPS2121RUXR | C485916 | 44,063 |
-| Extra USB-C power input | TYPE-C-31-M-12 | C165948 | 193,486 |
+| PD relay, fallback only | FUSB302BMPX (two) | C132291 | 42,327 |
 | Adjustable 5 V switch | TPS2553DBVR | C55266 | 26,138 |
 | Module current monitor | INA219AIDCNR | C87469 | 5,529 |
 | FPGA configuration flash | W25Q128JVSIQ | C97521 | 69,934 |

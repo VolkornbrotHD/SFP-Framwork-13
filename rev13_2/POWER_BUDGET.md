@@ -1,6 +1,6 @@
 # Whole-card power budget (27 December 2026)
 
-**Result: on the laptop's normal 1.5 A port, the card fits SFP+ Power Class 1 and 2 modules with thin margin. The plan assumes the bridge cannot request 3 A (Leia, 27 December 2026). Class 3, RJ45 copper and the GPON stick therefore need a second 5 V input on the daughterboard (section 1b). The limit is 3.5 W; anything above is left out.**
+**Result: one USB-C port only (Leia, 27 December 2026). At 1.5 A the card runs SFP+ Power Class 1 and 2 modules and a 1.8 W RJ45 module, with thin margin. The GPON stick fits at its 700 mA data sheet figure only if the FPGA stays below about 1.15 W. RJ45 modules of 2.5 W and more need 3 A in practice. The laptop offers 3 A to a device that asks for it; whether the bridge asks is unknown, so the plan assumes it does not (section 1b). The limit is 3.5 W; anything above is left out.**
 
 This is a paper estimate. Nothing was measured. The FPGA figure is an allowance, not a datasheet value, and it decides how much margin there really is.
 
@@ -12,6 +12,7 @@ Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share on
 
 - Design for 1.5 A. The 3 A mode may already be taken, for example by another device.
 - 3 A must be requested over PD. The ASM2464PD can negotiate PD at 5 V, but no document read says how much current it requests (section 1a).
+- Framework's published controller source for this laptop [26] shows how it works. Each port **first offers 5 V at 3 A over PD**. If the device requests 1.5 A or less, or another port already holds 3 A, the port is cut back to 1.5 A. Without a PD contract it stays at 1.5 A. The version installed on Leia's laptop may differ.
 - Framework gives no official trip or inrush limit. One user saw the port reset when a phone drew 2 A [2].
 
 ## 1a. Can the ASM2464PD ask for 3 A?
@@ -26,35 +27,34 @@ Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share on
 
 **Planning assumption (Leia, 27 December 2026): it cannot.** No enclosure or PD meter is available, only a UT4G. The UT4G does not help here: it uses the ASM2464PDX and is meant to run with its own power supply [23]. It stays useful for testing the FPGA daughterboard over PCIe, as planned in rev 12.
 
-## 1b. More power without 3 A from the bridge
+## 1b. Everything from one port
 
-A separate PD chip cannot simply be added next to the ASM2464PD. Both would talk on the same CC wire, and the bridge needs it to enter USB4 mode. ASMedia's application guide shows the ASM2464PD only with its internal PD, and an external PD chip only with the ASM2464PDX [24].
+A second USB-C socket was proposed and **rejected by Leia (27 December 2026)**. The card must run from the laptop port alone.
 
-| Option | What it takes | Verdict |
-|---|---|---|
-| **A. Second 5 V input on the daughterboard** | USB-C socket, two 5.1 kOhm resistors, a TPS2121 selector [25]. No PD chip, no firmware dependency, all in stock at JLCPCB | **Recommended** |
-| B. ASM2464PDX with an external PD controller | Different bridge and firmware, a USB4-capable PD controller with its own firmware. JLCPCB has no PDX stock. The laptop's single 3 A slot may still be taken | Not recommended |
-| C. Leave out class 3, most RJ45 and the GPON stick | Nothing | Fallback |
+**The laptop side is ready for 3 A** (section 1). Only the bridge's request is unknown. If it requests more than 1.5 A and no other port holds the 3 A slot, every module up to 3.5 W works with no extra parts.
 
-**How option A works**
-- The laptop port keeps feeding the bridge: about 0.64 A at 5 V. When the second input is connected, it feeds the whole daughterboard.
-- Without the second input, everything runs from the laptop as before and only class 1 and 2 modules are enabled.
+**If it does not, the FPGA must stay below these figures.** They are the power left for the FPGA at 1.5 A, using the maximum bridge figures from section 2. The current allowance is 1.5 W.
 
-| Module | Daughterboard power | Second input at 5.0 V | At 4.5 V (long cable) |
+| Module | FPGA limit at 5.0 V | At 4.75 V | Verdict at 1.5 A |
 |---|---|---|---|
-| Class 3, 2.0 W | 4.3 W | 0.87 A | 0.97 A |
-| GPON stick, 700 mA | 4.6 W | 0.94 A | 1.05 A |
-| RJ45, 2.5 W | 4.8 W | 0.99 A | 1.10 A |
-| GPON stick, 3.1 W | 5.5 W | 1.12 A | 1.25 A |
+| Class 2, 1.5 W | 1.90 W | 1.59 W | Fits |
+| RJ45, 1.8 W (FS SFP-10G-T100) | 1.63 W | 1.31 W | Fits at 5.0 V, thin |
+| Class 3, 2.0 W | 1.44 W | 1.12 W | Just misses with the allowance |
+| GPON stick, 700 mA (2.31 W) | 1.15 W | 0.84 W | Possible: the stick needs only the 2.5G or 1G mode, so PCIe and logic can run slower |
+| RJ45, 2.5 W | 0.98 W | 0.66 W | Unlikely at 10G |
+| GPON stick at 3.1 W | 0.43 W | 0.11 W | No |
 
-So **a normal 1.5 A USB-C port is enough**: a phone charger that offers at least 1.5 A, or a second USB-C port on the laptop through a short cable.
+Ways to lower the draw, in order of use:
+1. In 2.5G and 1G mode, run PCIe at x1 or a lower speed and switch unused transceivers off.
+2. Measure the bridge. Its 3.18 W is the data sheet maximum; PCIe Gen3 x2 may need less.
+3. More efficient regulators. This gives only a few hundredths of an ampere.
+
+**Can a PD chip sit in front of the bridge?** Not a standard one. The ASM2464PD speaks PD itself over the CC wire and needs it to enter USB4 mode, and ASMedia shows an external PD chip only with the ASM2464PDX [24], which JLCPCB does not stock. There is one fallback, **not proven**: a relay made of two FUSB302B chips and a small MCU. One FUSB302B talks to the laptop and requests 3 A, the other talks to the bridge, and the MCU passes the USB4 messages through. The parts are in stock at JLCPCB, but it needs custom, timing-critical firmware and could break the USB4 connection. Do not build it unless a test shows that the bridge does not request 3 A.
 
 **Rules for the design**
-- One 5.1 kOhm resistor on each CC pin. The MCU measures the CC voltage to see whether the source offers 0.5, 1.5 or 3 A. That is valid here because no PD contract is made on this input. USB-A to C cables usually show only 0.5 A, so heavy modules stay off with them.
-- The TPS2121 blocks reverse current [25], so neither source feeds the other. Set its current limit, and confirm at 5 V with its data sheet.
-- Switch the daughterboard off when the laptop's 5 V is missing, so it does not drive an unpowered mainboard through J2.
-- Do not allow the second input to be lost silently: if it disappears, switch heavy modules off before the load moves to the laptop port. The start-up peaks in section 3 apply to it as well.
-- **Space is not checked.** The socket needs a place and an opening in the part of the card outside the laptop.
+- Bring CC and the bridge's UART to test points on the first mainboard, and read the PD contract there. This answers the 3 A question even without an enclosure.
+- Measure the card's input current and let the MCU switch the module off above the limit.
+- Treat the port as 1.5 A until the contract is known. Heavy modules stay off and the reason is reported.
 
 ## 2. Load
 
@@ -101,9 +101,9 @@ So on a 1.5 A port, **start the module first and load the FPGA 500 ms later**. I
 | SR, LR fibre | 1.0 W in Cisco's list [8] | Supported |
 | ER, ZR fibre | 1.5 W in Cisco's list [8] | Supported; other vendors can be higher (Moxa lists an ER part at 2.2 W, which is above class 3) |
 | Active DAC, AOC | 1 W in Cisco's list [8] | Supported |
-| Any class 3 module | up to 2.0 W | Only with the second 5 V input (section 1b) |
+| Any class 3 module | up to 2.0 W | Only with 3 A, or with the FPGA below 1.44 W (section 1b) |
 | 10GBASE-T copper (RJ45) | 1.8 W for FS SFP-10G-T100 [15]; 2.5 W for Cisco SFP-10G-T-X [8]; up to 2.7 W [9] | Wanted. See section 5b |
-| FS GPON stick (GPON-SFP-ONT-MAC-I, SKU 351565) | 700 mA, 2.3 W at 3.3 V [17]; FS's shop page says 3.1 W [18] | Wanted. Needs the second 5 V input. See section 5a |
+| FS GPON stick (GPON-SFP-ONT-MAC-I, SKU 351565) | 700 mA, 2.3 W at 3.3 V [17]; FS's shop page says 3.1 W [18] | Wanted. Needs 3 A, or the FPGA below 1.15 W (section 1b). See section 5a |
 | XGS-PON sticks | not checked | Left out |
 
 Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A steady and 2.3 A for 500 ms. Copper modules need this headroom. Firmware then decides what may be switched on.
@@ -133,7 +133,7 @@ Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A 
 
 | Topic | Finding for SKU 351565 | What the card must do |
 |---|---|---|
-| Power | 700 mA maximum in the data sheet, 2.3 W at 3.3 V [17]. FS's guide says below 2.5 W [19], the shop page 3.1 W [18] | **Needs the second 5 V input (section 1b).** Card total is 1.58 A at 5 V with 700 mA, and 1.76 A with 3.1 W. Plan for 3.1 W until measured |
+| Power | 700 mA maximum in the data sheet, 2.3 W at 3.3 V [17]. FS's guide says below 2.5 W [19], the shop page 3.1 W [18] | **Needs 3 A, or the FPGA below 1.15 W (section 1b).** Card total is 1.58 A at 5 V with 700 mA, and 1.76 A with 3.1 W. Plan for 3.1 W until measured |
 | Declared class | Not found | Do not trust it; the older stick declares 1 W. Use the exception list and measure the module's real current (section 5c). The list only raises the budget and never blocks a module |
 | Link speed | **Not stated in any FS document read.** Not 10G | Needs the 2.5G or the 1G FPGA mode. Find out which before writing FPGA code |
 | Start-up | Time not stated | Keep retrying the ID for 90 s, as the older stick needs up to 80 s [13] |
@@ -149,9 +149,9 @@ The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provide
 
 | Example | Module power | Card total at 5.0 V | At 4.75 V | Power source |
 |---|---|---|---|---|
-| FS SFP-10G-T100, 100 m [15] | 1.8 W (545 mA) | 1.46 A | 1.54 A | Borderline; use the second input |
-| Cisco SFP-10G-T-X, 30 m [8] | 2.5 W | 1.62 A | 1.71 A | Second input |
-| Highest seen, FS 80 m industrial [9] | 2.7 W | 1.67 A | 1.76 A | Second input |
+| FS SFP-10G-T100, 100 m [15] | 1.8 W (545 mA) | 1.46 A | 1.54 A | Fits at 5.0 V, thin |
+| Cisco SFP-10G-T-X, 30 m [8] | 2.5 W | 1.62 A | 1.71 A | 3 A |
+| Highest seen, FS 80 m industrial [9] | 2.7 W | 1.67 A | 1.76 A | 3 A |
 
 - **Choose low-power modules** (about 1.8 W). They ease both the power limit and the heat.
 - **Copper speed matters.** The FS module changes its host-side speed with the copper speed: 10G, 5G, 2.5G or 1G [15]. The 10G FPGA mode works only when the cable runs at 10G. Its 2.5G mode (2500BASE-X) has the same line rate as the GPON stick's HSGMII, so one 2.5G FPGA mode may serve both if the stick uses 2.5G. Some other modules may keep the host side at 10G; not checked.
@@ -179,7 +179,7 @@ The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provide
 ## 6. Risks and required changes
 
 1. **DAC signal quality.** Gowin's datasheet says that above 8 Gbit/s the GW5AT-15's transceivers support on-board connections only, not backplanes [6]. A DAC runs at 10.3 Gbit/s over cable. A Gowin test on the larger GW5AT-60 did pass 10 to 11 Gbit/s over 2 m HDMI and DisplayPort cables, and 12 Gbit/s through a fibre module [11]. That is encouraging, but it is not SFP+ compliance and not this chip. Treat fibre as the safe path and passive DAC as experimental, short cables first. A retimer would help but costs power and space. Ask Gowin.
-2. **Second 5 V input (section 1b)** has to be added to the daughterboard design, including its place in the enclosure.
+2. **The card does not know whether it has 1.5 A or 3 A.** J2 carries no such signal: its I2C, UART, GPIO and power-good pins are unconnected. Connect at least one path, for example the bridge's UART.
 3. **TPS2069C does not protect the port.** Its current limit is 1.6 to 2.7 A [5], above what a 1.5 A port has left after the bridge. Its fault output (pin 3) is also unconnected. Consider an adjustable switch such as the TPS2553 (in stock at JLCPCB, data sheet not checked), and connect the fault pin.
 4. **FPGA power is unknown.** At 5.0 V, class 2 leaves about 0.5 W spare from the port, about 0.4 W at the FPGA. At 4.75 V it leaves about 0.1 W.
 5. **Heat.** Up to about 7 W ends up in a very small case, and 8 W with a 2.5 W copper module. No thermal check exists.
@@ -189,8 +189,8 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 ## 7. Next checks
 - Gowin EDA power report for a PCIe Gen3 x2 + 10G design (waiting for the licence).
 - Measure an ASM2464PD board at 5 V, idle and under load. The bridge is the largest load, and its figures here are datasheet maxima.
-- Find a place for the second USB-C socket (section 1b).
-- Optional: the PD meter test in section 1a, if an ASM2464PD enclosure turns up.
+- Settle the 3 A question: the PD meter test in section 1a, or the test points on the first mainboard (section 1b).
+- Get a Gowin power report for the 2.5G and 1G modes and compare it with the limits in section 1b.
 - Settle how to buy the ASM2464PD (`PARTS_JLCPCB.md`).
 
 ## Sources
@@ -218,4 +218,5 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 22. ASMedia, Improvement of the VBUS Peak Current, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
 23. ADT-Link, [UT4G](https://www.adt.link/product/UT4G.html). It asks for a separate power supply; whether it draws anything from the laptop is not stated
 24. ASMedia, ASM2464PD/PDX Application Guide, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
-25. TI, [TPS2121](https://www.ti.com/lit/ds/symlink/tps2121.pdf) SLVSEA3F
+25. (removed, was the TPS2121 for the rejected second socket)
+26. Framework, [EmbeddedController](https://github.com/FrameworkComputer/EmbeddedController/blob/fwk-lotus-azalea-19573/zephyr/program/framework/src/cypress_pd_common.c), branch `fwk-lotus-azalea-19573`, functions `cypd_pdo_init` and `cypd_set_typec_profile`
