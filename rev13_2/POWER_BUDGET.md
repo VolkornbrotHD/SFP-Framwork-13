@@ -1,10 +1,10 @@
 # Whole-card power budget (27 December 2026)
 
-**Result: the architecture fits the laptop's normal 1.5 A port limit for SFP+ Power Class 1 and 2 modules, with thin margin. Class 3 and RJ45 copper modules need the port's 3 A mode; a 1.8 W copper module is borderline without it. Modules above 2.7 W are left out.**
+**Result: the architecture fits the laptop's normal 1.5 A port limit for SFP+ Power Class 1 and 2 modules, with thin margin. Class 3 and RJ45 copper modules need the port's 3 A mode; a 1.8 W copper module is borderline without it. Leia's GPON stick also needs 3 A. The limit is 3.5 W (class 4 current); anything above is left out.**
 
 This is a paper estimate. Nothing was measured. The FPGA figure is an allowance, not a datasheet value, and it decides how much margin there really is.
 
-Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors, plus the FS GPON sticks Leia already owns (section 5a) RJ45 copper modules (section 5b), Flexoptix modules, and gigabit (1G) links (section 5c).
+Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors, plus the FS GPON sticks Leia already owns (section 5a), RJ45 copper modules (section 5b), Flexoptix modules, and gigabit (1G) links (section 5c).
 
 ## 1. What the laptop supplies
 
@@ -37,7 +37,7 @@ Steady state, everything at its maximum:
 | 1 | 1.0 W | 6.4 W | 1.29 A | 1.36 A | fits | fits |
 | 2 | 1.5 W | 7.0 W | 1.40 A | 1.47 A | **fits, 2 to 7 % margin** | fits |
 | 3 | 2.0 W | 7.6 W | 1.51 A | 1.59 A | no | fits |
-| 4 | 3.5 W | 9.3 W | 1.85 A | 1.95 A | no | fits; only RJ45 copper up to 2.7 W is planned |
+| 4 | 3.5 W | 9.3 W | 1.85 A | 1.95 A | no | fits; planned for RJ45 copper and the GPON stick |
 | 5 | 5.0 W | 11.0 W | 2.20 A | 2.32 A | no | exceeds the TPS2069C's 1.5 A rating |
 
 ### Start-up peak
@@ -61,7 +61,7 @@ So on a 1.5 A port, **start the module first and load the FPGA 500 ms later**. I
 | Active DAC, AOC | 1 W in Cisco's list [8] | Supported |
 | Any class 3 module | up to 2.0 W | Only when 3 A is confirmed |
 | 10GBASE-T copper (RJ45) | 1.8 W for FS SFP-10G-T100 [15]; 2.5 W for Cisco SFP-10G-T-X [8]; up to 2.7 W [9] | Wanted. See section 5b |
-| FS GPON stick (GPON-ONU-34-20BI) | 2 W, 600 mA [13] | Wanted. Treat as class 3 although it does not declare it. See section 5a |
+| FS GPON stick (GPON-SFP-ONT-MAC-I, SKU 351565) | 700 mA, 2.3 W at 3.3 V [17]; FS's shop page says 3.1 W [18] | Wanted. Needs 3 A. See section 5a |
 | XGS-PON sticks | not checked | Left out |
 
 Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A steady and 2.3 A for 500 ms. Copper modules need this headroom. Firmware then decides what may be switched on.
@@ -69,11 +69,11 @@ Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A 
 ## 5. What "any vendor" needs
 
 **Hardware (daughterboard)**
-- A separate I2C bus from the MCU to the module only. Modules always use 0x50 and 0x51 (A0h and A2h) [4]. The standard requires every module to handle 100 kHz without clock stretching, but the FS GPON stick allows only 80 kHz [13]. Run it at 50 kHz.
+- A separate I2C bus from the MCU to the module only. Modules always use 0x50 and 0x51 (A0h and A2h) [4]. The standard requires every module to handle 100 kHz without clock stretching, but FS's older GPON stick allows only 80 kHz [13]. Run it at 50 kHz.
 - I2C pull-ups to the module's 3.3 V: at most 8 kOhm at 100 kHz and 100 pF [4]; 4.7 kOhm is a sensible start.
 - Host pull-ups on Tx_Fault and Rx_LOS (open collector [4]) and on Mod_ABS (grounded inside the module).
 - Tx_Disable is pulled up inside the module, so **the laser stays off until the card pulls the pin low**.
-- RS0 (pin 7) and RS1 (pin 9) controlled by the MCU through series resistors, never hard-driven or tied: the FS GPON stick uses pin 9 as an output and pin 7 for another purpose (section 5a).
+- RS0 (pin 7) and RS1 (pin 9) controlled by the MCU through series resistors, never hard-driven or tied: Leia's GPON stick connects pin 9 to ground, and the older FS stick uses it as an output (section 5a).
 - A switched 3.3 V supply for the module, within 3.135 to 3.465 V at the connector [4], with VccT and VccR rising within 100 ms of each other.
 - No signal may exceed the module supply by more than 0.5 V [4]. Do not drive pins into an unpowered module.
 
@@ -87,19 +87,21 @@ Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A 
 
 ## 5a. FS GPON stick
 
-Based on FS's data sheet for the GPON-ONU-34-20BI [13] and the hack-gpon page for the same stick [14]. **Which exact stick Leia has is not confirmed.** hack-gpon says newer FS versions use a different chip, so check the label first.
+**Leia's stick is FS SKU 351565, model GPON-SFP-ONT-MAC-I** (label read by Leia, 27 December 2026). It is not the older GPON-ONU-34-20BI. hack-gpon says the new one uses a GC1601 chip, so instructions for the old Lantiq stick do not apply [14].
 
-| Topic | Finding | What the card must do |
+| Topic | Finding for SKU 351565 | What the card must do |
 |---|---|---|
-| Power | 2 W, 600 mA | Needs 3 A by the worst-case budget. On 1.5 A it fits at 1.41 A only if the FPGA stays at or below 1.1 W, which is plausible at the lower link speed but unproven |
-| Declared class | ID byte 64 is 0, which reads as class 1 (1 W) | Do not trust the declared class. Keep a small list of known power exceptions by part number, and measure the module's real current (section 5c). The list only raises the budget and never blocks a module |
-| Link speed | 2.5G HSGMII by default, 1G SGMII selectable [14]. **Not 10G** | A second FPGA mode, for example a separate bitstream. HSGMII is normally 3.125 Gbit/s on the wire, which is 20 times the planned 156.25 MHz clock. Gowin IP and fit not checked |
-| Start-up | No I2C access for the first 70 to 80 s | Wait and retry; do not report a fault |
-| Pin 2 | Tx_Fault, shared with the serial console output [14] | Do not shut down on Tx_Fault for this stick |
-| Pin 7 | Dying-gasp input, 1.5 V threshold, can reset the stick when low; also serial input [14] | Hold it high at 3.3 V by default |
-| Pin 9 | Pulse output, where SFP+ expects the RS1 input | Never drive it against the stick |
+| Power | 700 mA maximum in the data sheet, 2.3 W at 3.3 V [17]. FS's guide says below 2.5 W [19], the shop page 3.1 W [18] | **Needs 3 A.** Card total is 1.58 A at 5 V with 700 mA, and 1.76 A with 3.1 W. Plan for 3.1 W until measured |
+| Declared class | Not found | Do not trust it; the older stick declares 1 W. Use the exception list and measure the module's real current (section 5c). The list only raises the budget and never blocks a module |
+| Link speed | **Not stated in any FS document read.** Not 10G | Needs the 2.5G or the 1G FPGA mode. Find out which before writing FPGA code |
+| Start-up | Time not stated | Keep retrying the ID for 90 s, as the older stick needs up to 80 s [13] |
+| Pin 7 | Not used, pulled down inside with 100 kOhm | No action |
+| Pin 9 | **Connected to ground** [17] | Never drive RS1 high without a series resistor; a direct drive would be a short circuit |
+| Settings | Web page, SSH and Telnet over the network link, default address 192.168.101.1 [19] | The host can manage it through the card. No serial console is documented |
 
-The planned UART switch to pins 2 and 7 suits programming the stick. The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provider's line accepts the stick is a separate question.
+The older GPON-ONU-34-20BI differs: 2 W and 600 mA, 2.5G by default, serial console on pins 2 and 7, a dying-gasp input on pin 7 and a pulse output on pin 9 [13][14]. The series resistors on RS0 and RS1 make the socket safe for both. The planned UART switch to pins 2 and 7 has no confirmed use with Leia's stick.
+
+The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provider's line accepts the stick is a separate question.
 
 ## 5b. RJ45 copper modules
 
@@ -110,7 +112,7 @@ The planned UART switch to pins 2 and 7 suits programming the stick. The stick h
 | Highest seen, FS 80 m industrial [9] | 2.7 W | 1.67 A | 1.76 A | 3 A |
 
 - **Choose low-power modules** (about 1.8 W). They ease both the power limit and the heat.
-- **Copper speed matters.** The FS module changes its host-side speed with the copper speed: 10G, 5G, 2.5G or 1G [15]. The 10G FPGA mode works only when the cable runs at 10G. Its 2.5G mode (2500BASE-X) has the same line rate as the GPON stick's HSGMII, so one 2.5G FPGA mode may serve both. Some other modules may keep the host side at 10G; not checked.
+- **Copper speed matters.** The FS module changes its host-side speed with the copper speed: 10G, 5G, 2.5G or 1G [15]. The 10G FPGA mode works only when the cable runs at 10G. Its 2.5G mode (2500BASE-X) has the same line rate as the GPON stick's HSGMII, so one 2.5G FPGA mode may serve both if the stick uses 2.5G. Some other modules may keep the host side at 10G; not checked.
 - **Do not trust the declared class.** The FS module draws 1.8 W, but its ID byte 64 is 0, which reads as class 1 (1 W) [15]. Use the same exception list and current measurement as for the GPON stick.
 - **Heat.** The FS module is rated for a 70 C case. This is the hardest case for the enclosure, which has no thermal check yet. Read the module temperature where available and switch it off when too hot.
 - Plain 1G RJ45 modules need the 1G FPGA mode in section 5c.
@@ -122,8 +124,8 @@ The planned UART switch to pins 2 and 7 suits programming the stick. The stick h
 | Mode | Line rate | Coding | Used by | From a 156.25 MHz clock |
 |---|---|---|---|---|
 | 10GBASE-R | 10.3125 Gbit/s | 64b/66b | 10G fibre, DAC, copper at 10G | x 66 |
-| 2.5G (HSGMII / 2500BASE-X) | 3.125 Gbit/s | 8b/10b | FS GPON stick, copper at 2.5G | x 20 |
-| 1G (1000BASE-X / SGMII) | 1.25 Gbit/s | 8b/10b | 1G fibre, 1G RJ45, copper at 1G, GPON stick set to 1G | x 8 |
+| 2.5G (HSGMII / 2500BASE-X) | 3.125 Gbit/s | 8b/10b | copper at 2.5G; GPON stick if it uses 2.5G | x 20 |
+| 1G (1000BASE-X / SGMII) | 1.25 Gbit/s | 8b/10b | 1G fibre, 1G RJ45, copper at 1G, GPON stick if it uses 1G | x 8 |
 
 - Gowin's data sheet gives the transceivers 270 Mbit/s as their lowest rate, lists SGMII at 1.25 Gbit/s, and gives the GW5AT-15 both codings [6]. So 1G is possible in principle.
 - **Not checked:** whether the clock circuits accept these exact multipliers next to PCIe, whether one design can switch rates, and whether everything fits in 15k LUTs. The fallback is one bitstream per mode, chosen by the MCU at start-up. That is slower to switch but smaller, so size the FPGA configuration flash for three bitstreams.
@@ -164,3 +166,6 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 14. hack-gpon, [FS.com GPON ONU Stick with MAC](https://hack-gpon.org/ont-fs-com-gpon-onu-stick-with-mac) (community documentation)
 15. FS, [SFP-10G-T100 data sheet](https://img-en.fs.com/file/datasheet/sfp-10g-t100-datasheet.pdf), sections I, III, V and VII
 16. Stordis, [Flexoptix programmable transceiver listing](https://stordis.com/product/flexoptix-t-c96-04-kf-10g-t-programmable-sfp-transceiver), read through search excerpts only
+17. FS, [GPON-SFP-ONT-MAC-I data sheet](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-datasheet-20260119160210.pdf), January 2026, sections II and III
+18. FS, [product page 351565](https://www.fs.com/uk/products/351565.html), read through search excerpts only
+19. FS, [GPON-SFP-ONT-MAC-I configuration guide](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-configuration-guide-20250929122052.pdf)

@@ -11,8 +11,8 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 60-pin flex/mezzanine interface proposed; parts not chosen.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
-- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks, which need a separate 2.5G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
-- **The FPGA must support 1G as well as 10G**; 2.5G is needed for the GPON sticks (section 5c).
+- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need 3 A and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
+- **The FPGA must support 1G as well as 10G**; 2.5G is needed for some copper links and possibly the GPON sticks (section 5c).
 - No hot-swapping the daughterboard. Physical debug connector reachable with top lid removed and PCB still in the tub.
 - Compact, but reliability, assembly and clearances come first.
 - User cannot install software on their PC: always give a legible PDF plus editable KiCad source.
