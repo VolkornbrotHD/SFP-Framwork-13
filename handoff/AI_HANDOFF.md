@@ -11,8 +11,10 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 60-pin flex/mezzanine interface proposed; parts not chosen.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
-- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need 3 A and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
+- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need a second 5 V input and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
 - **The FPGA must support 1G as well as 10G**; 2.5G is needed for some copper links and possibly the GPON sticks (section 5c).
+- **Use only chips that JLCPCB carries** (27 December 2026). Status per part: `rev13_2/PARTS_JLCPCB.md`. The ASM2464PD itself is out of stock there.
+- Plan as if the bridge cannot request 3 A from the laptop (27 December 2026).
 - No hot-swapping the daughterboard. Physical debug connector reachable with top lid removed and PCB still in the tub.
 - Compact, but reliability, assembly and clearances come first.
 - User cannot install software on their PC: always give a legible PDF plus editable KiCad source.
@@ -25,7 +27,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 121 components; all have footprints with matching pads except J2.
 
 ## Next work, in order
-1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3 and RJ45 copper need 3 A. Follow up its section 6: real FPGA power, DAC signal quality, a PD meter test of whether the bridge requests 3 A (section 1a), a way to report 1.5 A or 3 A over J2, and a better 5 V switch.
+1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3, RJ45 copper and GPON need a second 5 V input (proposed, section 1b). Follow up its section 6: real FPGA power, DAC signal quality, a place for the second 5 V input, and a better 5 V switch.
 2. Inrush limiting on 5 V. `ASM2464PD_VBUS_Current_Peak_Improvement_0828.pdf` (read 27 December 2026) covers running peaks, not plug-in inrush: ASMedia cut an SSD's 5 V peak from 3.36 A to 2.57 A by adding about 900 uF on the 3.3 V load rail. That much capacitance makes inrush control more important.
 3. Review J1 wiring against the USB Type-C spec and `ASM2464PD_Type_C_PCB_guideline_R100.pdf` (not read yet).
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).
@@ -40,7 +42,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 Orderable part for every component; J1 and J2 part numbers and orientation proven; reviewed footprints; power rationale for every rail. ERC success is not evidence of hardware or firmware compatibility or signal integrity.
 
 ## Files
-- `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, `POWER_BUDGET.md`, generator `gen.py` + `parse.py`.
+- `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, `POWER_BUDGET.md`, `PARTS_JLCPCB.md`, generator `gen.py` + `parse.py`.
 - `rev13/`, `baseline_rev12/`, `visuals/`, `agent_instructions/`: history from the previous package. `rev13/schematic/` is superseded. Visuals are concept art, not CAD evidence.
 - `handoff/`: this file, the superseded 13.1 handoff, `MANIFEST_SHA256.csv`.
 
