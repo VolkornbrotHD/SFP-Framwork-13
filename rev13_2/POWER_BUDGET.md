@@ -4,7 +4,7 @@
 
 This is a paper estimate. Nothing was measured. The FPGA figure is an allowance, not a datasheet value, and it decides how much margin there really is.
 
-Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors, plus the FS GPON sticks Leia already owns (section 5a) and RJ45 copper modules (section 5b).
+Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors, plus the FS GPON sticks Leia already owns (section 5a) RJ45 copper modules (section 5b), Flexoptix modules, and gigabit (1G) links (section 5c).
 
 ## 1. What the laptop supplies
 
@@ -83,7 +83,7 @@ Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A 
 3. If the budget allows, set A2h byte 118 bit 0 to enable class 2 or 3. If not, leave the module in 1 W mode and report why.
 4. Byte 8 tells cables apart: bit 2 is a passive cable, bit 3 an active one [10]. Use it to choose transmitter and receiver settings.
 5. **No vendor lock:** never accept or reject on vendor name, part number or vendor code. Log them only. A bad checksum gives a warning, not a refusal. If the ID cannot be read, treat the module as class 1, but keep retrying for 90 s, because GPON sticks start slowly.
-6. The first FPGA design runs at 10G only. GPON sticks need the second mode in section 5a. Ordinary 1G modules are not planned.
+6. The FPGA needs 10G, 2.5G and 1G modes (section 5c). 10G comes first.
 
 ## 5a. FS GPON stick
 
@@ -92,7 +92,7 @@ Based on FS's data sheet for the GPON-ONU-34-20BI [13] and the hack-gpon page fo
 | Topic | Finding | What the card must do |
 |---|---|---|
 | Power | 2 W, 600 mA | Needs 3 A by the worst-case budget. On 1.5 A it fits at 1.41 A only if the FPGA stays at or below 1.1 W, which is plausible at the lower link speed but unproven |
-| Declared class | ID byte 64 is 0, which reads as class 1 (1 W) | Do not trust the declared class. Keep a small list of known power exceptions by part number. It only raises the budget and never blocks a module |
+| Declared class | ID byte 64 is 0, which reads as class 1 (1 W) | Do not trust the declared class. Keep a small list of known power exceptions by part number, and measure the module's real current (section 5c). The list only raises the budget and never blocks a module |
 | Link speed | 2.5G HSGMII by default, 1G SGMII selectable [14]. **Not 10G** | A second FPGA mode, for example a separate bitstream. HSGMII is normally 3.125 Gbit/s on the wire, which is 20 times the planned 156.25 MHz clock. Gowin IP and fit not checked |
 | Start-up | No I2C access for the first 70 to 80 s | Wait and retry; do not report a fault |
 | Pin 2 | Tx_Fault, shared with the serial console output [14] | Do not shut down on Tx_Fault for this stick |
@@ -110,10 +110,27 @@ The planned UART switch to pins 2 and 7 suits programming the stick. The stick h
 | Highest seen, FS 80 m industrial [9] | 2.7 W | 1.67 A | 1.76 A | 3 A |
 
 - **Choose low-power modules** (about 1.8 W). They ease both the power limit and the heat.
-- **Copper speed matters.** The FS module changes its host-side speed with the copper speed: 10G, 5G, 2.5G or 1G [15]. The first FPGA design works only when the cable runs at 10G. Its 2.5G mode (2500BASE-X) has the same line rate as the GPON stick's HSGMII, so one 2.5G FPGA mode may serve both. Some other modules may keep the host side at 10G; not checked.
-- **Do not trust the declared class.** The FS module draws 1.8 W, but its ID byte 64 is 0, which reads as class 1 (1 W) [15]. Use the same exception list as for the GPON stick.
+- **Copper speed matters.** The FS module changes its host-side speed with the copper speed: 10G, 5G, 2.5G or 1G [15]. The 10G FPGA mode works only when the cable runs at 10G. Its 2.5G mode (2500BASE-X) has the same line rate as the GPON stick's HSGMII, so one 2.5G FPGA mode may serve both. Some other modules may keep the host side at 10G; not checked.
+- **Do not trust the declared class.** The FS module draws 1.8 W, but its ID byte 64 is 0, which reads as class 1 (1 W) [15]. Use the same exception list and current measurement as for the GPON stick.
 - **Heat.** The FS module is rated for a 70 C case. This is the hardest case for the enclosure, which has no thermal check yet. Read the module temperature where available and switch it off when too hot.
-- Plain 1G RJ45 modules need a 1G FPGA mode, which is not planned.
+- Plain 1G RJ45 modules need the 1G FPGA mode in section 5c.
+
+## 5c. FPGA link modes and Flexoptix
+
+**Gigabit is a requirement for the FPGA (Leia, 27 December 2026).** The module side needs three modes:
+
+| Mode | Line rate | Coding | Used by | From a 156.25 MHz clock |
+|---|---|---|---|---|
+| 10GBASE-R | 10.3125 Gbit/s | 64b/66b | 10G fibre, DAC, copper at 10G | x 66 |
+| 2.5G (HSGMII / 2500BASE-X) | 3.125 Gbit/s | 8b/10b | FS GPON stick, copper at 2.5G | x 20 |
+| 1G (1000BASE-X / SGMII) | 1.25 Gbit/s | 8b/10b | 1G fibre, 1G RJ45, copper at 1G, GPON stick set to 1G | x 8 |
+
+- Gowin's data sheet gives the transceivers 270 Mbit/s as their lowest rate, lists SGMII at 1.25 Gbit/s, and gives the GW5AT-15 both codings [6]. So 1G is possible in principle.
+- **Not checked:** whether the clock circuits accept these exact multipliers next to PCIe, whether one design can switch rates, and whether everything fits in 15k LUTs. The fallback is one bitstream per mode, chosen by the MCU at start-up. That is slower to switch but smaller, so size the FPGA configuration flash for three bitstreams.
+- 1G and 2.5G use the same coding, so build them as one block. 1000BASE-X (fibre) and SGMII (most copper) negotiate differently, so the 1G mode needs both.
+- The MCU picks the mode from the module's ID, with a manual override for modules that describe themselves wrongly.
+
+**Flexoptix.** These modules can be recoded with the vendor's own FLEXBOX tool to identify as another brand [16]. The card ignores the brand, so any coding should work. But a recoded module may also show a different part number, so the power exception list alone is not enough. **Fit the current monitor planned as U23 in rev 12 on the module's 3.3 V supply**, and switch the module off if it draws more than the budget allows.
 
 ## 6. Risks and required changes
 
@@ -146,3 +163,4 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 13. FS, [GPON-ONU-34-20BI data sheet](https://img-en.fs.com/file/datasheet/gpon-stick-datasheet.pdf), operating environment, pin description and memory map tables
 14. hack-gpon, [FS.com GPON ONU Stick with MAC](https://hack-gpon.org/ont-fs-com-gpon-onu-stick-with-mac) (community documentation)
 15. FS, [SFP-10G-T100 data sheet](https://img-en.fs.com/file/datasheet/sfp-10g-t100-datasheet.pdf), sections I, III, V and VII
+16. Stordis, [Flexoptix programmable transceiver listing](https://stordis.com/product/flexoptix-t-c96-04-kf-10g-t-programmable-sfp-transceiver), read through search excerpts only
