@@ -20,5 +20,6 @@ Running notes: things to remember, and things put off until later. Newest facts 
   - HCTL, C2897292: on JLCPCB, but its legs need trimming.
   - Amphenol U77-A1114: no trimming, but only found at DigiKey and Mouser.
 - May the ASM2464PD be bought from another seller? JLCPCB had none in stock on 27 December 2026.
-- Gowin license: applied for, not loaded yet. Needed for the test build that shows whether the FPGA design fits and what it draws.
+- Gowin license: applied for, not loaded yet. Needed for the test build that shows whether the FPGA design fits, what it draws, and whether PCIe x2 and 10G work together on the lanes used in `daughterboard/`.
+- Daughterboard schematic: first draft of 27 December 2026, waiting for Leia's review. Open points in `daughterboard/REPORT.md`.
 - Confirm before layout: 10G on the FPGA package. See `rev13_2/REPORT.md`, item 12. (Items 10 and 11, bridge supply voltage and ESD parts, were fixed on 27 December 2026.)

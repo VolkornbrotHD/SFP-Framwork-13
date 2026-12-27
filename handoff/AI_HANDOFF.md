@@ -38,13 +38,14 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
 9. Placement in 26 x 30 mm (flash SOIC-8 may need a smaller package), debug header access, thermal stack. Then route, DRC, SI/PI.
-10. Daughterboard schematic and GW5AT gates (see `agent_instructions/`; it predates the PD-only decision).
+10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Next: Gowin EDA build for lanes and clocks, cage choice, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
 
 ## Acceptance criteria not yet met
 Orderable part for every component; J1 and J2 part numbers and orientation proven; reviewed footprints; power rationale for every rail. ERC success is not evidence of hardware or firmware compatibility or signal integrity.
 
 ## Files
 - `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, `POWER_BUDGET.md`, `PARTS_JLCPCB.md`, generator `gen.py` + `parse.py`.
+- `daughterboard/`: FPGA daughterboard KiCad project, `Rev13_Daughterboard_schematic.pdf`, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, generator `gen.py`, `build.sh`, `check.py`.
 - `rev13/`, `baseline_rev12/`, `visuals/`, `agent_instructions/`: history from the previous package. `rev13/schematic/` is superseded. Visuals are concept art, not CAD evidence.
 - `handoff/`: this file, the superseded 13.1 handoff, `MANIFEST_SHA256.csv`.
 

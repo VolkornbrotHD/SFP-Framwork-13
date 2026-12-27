@@ -30,7 +30,7 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 6. **Size.** Flash is in SOIC-8 and nothing has been placed within 26 x 30 mm.
 7. Passives and inductors have no orderable part numbers; capacitor DC bias and voltage ratings unchecked.
 8. Flash needs ASM2464PD firmware. Operation with an FPGA endpoint instead of NVMe is untested.
-9. FPGA daughterboard schematic does not exist yet; GW5AT lane, clock and resource questions remain open.
+9. FPGA daughterboard: first schematic draft is in `../daughterboard/` (27 December 2026), with its own open points in `REPORT.md` there. GW5AT lane, clock and resource questions still need a Gowin EDA build.
 
 ### From ASM2464PD datasheet Rev 0.4 (added 27 December 2026)
 The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023 ([unofficial copy](https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/2213192675579/file/subPdf_866954_378961_20240708-204655098.pdf), sections 5 and 6.2) changes two things. Both are now in the schematic.

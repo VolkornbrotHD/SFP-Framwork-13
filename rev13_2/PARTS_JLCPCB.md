@@ -30,18 +30,24 @@ Not swapped. Options: buy the ASM2464PD elsewhere and consign it to JLCPCB for a
 
 The other resistors, the capacitors and J3 were not looked up one by one.
 
-## Daughterboard, candidates
-| Use | Part | JLCPCB | Stock (index) |
+## Daughterboard, in the schematic
+Every fitted part with its number is in `../daughterboard/BOM.csv`. The chips and connectors:
+
+| Ref | Part | JLCPCB | Stock (index) |
 |---|---|---|---|
 | P2, mates with J2 | DF40C-60DP-0.4V(51), header | C424647 | 15,300 |
-| FPGA | GW5AT-LV15MG132C2/I1 or C1/I0 | C49064873 / C54067362 | 311 / 321 |
-| Control MCU | RP2040 | C2040 | 95,364 |
-| PD relay, fallback only | FUSB302BMPX (two) | C132291 | 42,327 |
-| Adjustable 5 V switch | TPS2553DBVR | C55266 | 26,138 |
-| Module current monitor | INA219AIDCNR | C87469 | 5,529 |
-| FPGA configuration flash | W25Q128JVSIQ | C97521 | 69,934 |
-| 156.25 MHz LVDS oscillator | SX3DF156.250B20F30DNN | C5179993 | 3,048 |
-| SFP+ connector | TE 1888247-1 or Molex 74441-0010 | C305914 / C277674 | 7,555 / 8,060 |
-| SFP+ cage | Molex 74754-0103 (rev 12 choice) not found; others are stocked, for example U77A11133001 | C5355132 | 760 |
+| U2, FPGA | GW5AT-LV15MG132C2/I1 (or C1/I0) | C49064873 (C54067362) | 311 (321) |
+| U3, FPGA flash | W25Q128JVPIQ | C190862 | 19,658 |
+| U12, control MCU | RP2040 | C2040 | 95,364 |
+| U13, MCU flash | W25Q16JVUXIQ | C2843335 | 19,688 |
+| U20 to U22, regulators | TLV62569DBVR | C141836 | 515,957 |
+| U23, 0.92 V | TPS74801DRCR | C105263 | 74,149 |
+| U24, 1.8 V | TLV75518PDBVR | C2877863 | 2,823 |
+| U25, current monitor | INA219AIDCNR | C87469 | 5,529 |
+| Y1, 12 MHz | X322512MSB4SI | C9002 | 426,373 |
+| Y2, 156.25 MHz LVDS | SX3DF156.250B20F30DNN | C5179993 | 3,048 |
+| J3, SFP+ connector | HC-SFP-20P | C2897291 | 15,801 |
+| J4, debug | SM06B-SRSS-TB | C160405 | 76,975 |
+| Cage | **not chosen.** HCTL HC-SFP-01L or Amphenol U77-A111x | C2897292 / none | no figure shown / not listed |
 
-Candidates were matched by function only. Their data sheets, footprints and 10G ratings still need checking.
+Other candidates, not used in the draft: FUSB302BMPX (C132291, 42,327) as USB-PD fallback and TPS2553DBVR (C55266, 26,138) as adjustable 5 V switch for the mainboard.
