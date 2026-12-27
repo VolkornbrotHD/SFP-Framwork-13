@@ -23,21 +23,23 @@ except NameError:
 # ---------------------------------------------------------------- parameters
 # status: [F] Framework, [K] KiCad footprint, [G] Gowin UG983, [H] HCTL drawings, [R] repo, [?] unverified
 W = 30.0                 # [R] maximum width in the slot
-FLOOR_BOT, FLOOR = -2.0, -1.0   # [R] 2 mm downward extension, 1 mm floor
+FLOOR_BOT, FLOOR = -2.0, -1.0   # [R] 2 mm downward extension, 1 mm floor in the slot
+FLOOR_OUT = 2.0                 # floor outside the laptop: thicker, so the pocket is less deep
 MAIN_Z, MAIN_T = 3.05, 0.8      # [F] board height, [R] thickness
-STACK = 0.8                     # [?] mated height of the board-to-board pair, part not chosen (DF40 needs 1.5)
+STACK = 1.5                     # DF40C-60 mated height: J2 on the mainboard's top, P2 on the daughterboard's underside
 DB_T = 1.6                      # daughterboard thickness; HCTL cage asks for 1.57 or more
-DB_TOP = MAIN_Z - STACK         # daughterboard plugs straight into the mainboard
-DB_BOT = DB_TOP - DB_T
+DB_BOT = MAIN_Z + MAIN_T + STACK   # daughterboard sits above a tongue of the mainboard, outside the laptop
+DB_TOP = DB_BOT + DB_T
 FPGA_H = 1.35                   # [G] MG132 maximum height (1.27 nominal); 0.5 mm Minus Pad Extreme 2 below it
+FPGA_PAD = 0.30                 # gap to the heat block at maximum height
 U1_H = 0.982                    # ASM2464PD maximum height, from the research notes
 U1_PAD = 0.7                    # compressed gap for a 1.0 mm thermal pad
 CAGE_L, CAGE_OVER = 48.7, 7.1   # [H] HCTL HC-SFP-01L (C2897292): length, overhang past the board edge
 CAGE_W, CAGE_H = 14.6, 9.7      # [H] body; 15.6 x 10.55 over the springs
 MOUTH_W, MOUTH_LOW, MOUTH_HIGH = 15.25, 0.4, 10.0   # [H] bezel opening, relative to the board top
 CAGE_KEEPOUT = 16.25            # [H] no parts beside the cage within this width
-CAGE_REAR = -1.5
-FRONT = -50.2
+CAGE_REAR = -3.0                # leaves 1.2 mm of board behind the last cage posts
+FRONT = CAGE_REAR - CAGE_L
 CAGE_POST = 3.0                 # [H] post length from the cage seat
 PIN_BELOW = CAGE_POST - DB_T    # untrimmed
 TOP = DB_TOP + MOUTH_HIGH     # underside of the outer lid
@@ -48,9 +50,11 @@ DB_FRONT = CAGE_REAR - (CAGE_L - CAGE_OVER)
 USB_Z = 3.515                   # [F] USB-C opening centre
 PLUG_TIP = 38.6                 # [?] plug tip position
 # (x, y, screw) positions
-M2 = [(3.4, -46.7), (26.6, -46.7), (3.3, -2.9), (26.7, -2.9)]
-DB_SCREWS = [(3.6, -40.7), (26.4, -40.7), (3.6, -8.3), (26.4, -8.3)]   # M2x4 pan head, daughterboard
+M2 = [(3.4, FRONT + 3.5), (26.6, FRONT + 3.5), (3.3, -2.9), (26.7, -2.9)]
+DB_SCREWS = [(3.6, -42.2), (26.4, -42.2), (3.6, -8.3), (26.4, -8.3)]   # M2x4 pan head, daughterboard
 MB_SCREWS = [(4.1, 14.5), (25.9, 8.5), (25.9, 23.8)]                    # M2x3 pan head, mainboard
+TONGUE = (9.0, 21.0, -19.4)     # mainboard tongue under the daughterboard: x from, x to, end
+J2_BOX = (13.31, -18.85, 16.69, -4.25)   # DF40 envelope, long side along y, between the cage posts
 HEAD_D, HEAD_H = 4.0, 1.6       # M2 pan head, ISO 7045
 M16 = [(4.0, 28.4), (26.0, 28.4)]
 
@@ -134,14 +138,14 @@ solid = fuse("Tub_outside", [
     box("Outer_body", 0, FRONT, FLOOR_BOT, W, 0.01, TOP)])
 
 rail = rail_tool()
-slots = Part.makeCompound([Part.makeBox(32, 2.5, 5, V(-1, -41.0 + i * 7, DB_TOP + 2)) for i in range(5)])
+slots = Part.makeCompound([Part.makeBox(32, 2.5, 5, V(-1, -42.5 + i * 7, DB_TOP + 2)) for i in range(5)])
 usb = capsule(29.6, 33, 8.49, 2.63, USB_Z).fuse(Part.makeBox(8.49, 3.4, 5, V(10.755, 29.6, USB_Z)))
 hollow = fuse("Tub_cavity", [
     box("Slot_cavity_top", 1.5, 1.5, 1.5, 28.5, 30.5, 7),
     box("Slot_cavity_low", 1.5, 1.5, FLOOR, 28.5, 27.0, 1.6),
-    box("Outer_cavity", 1.2, -45.2, FLOOR, 28.8, -1.2, TOP + 1),
-    box("Board_passage", 6.1, -1.3, FLOOR, 23.9, 1.6, TOP + 1),
-    box("Cage_mouth", 15 - MOUTH_W / 2, FRONT - 1, DB_TOP - MOUTH_LOW, 15 + MOUTH_W / 2, -45.1, TOP + 1),
+    box("Outer_cavity", 1.2, FRONT + 5, FLOOR_OUT, 28.8, -1.2, TOP + 1),
+    box("Board_passage", 6.1, -1.3, FLOOR_OUT, 23.9, 1.6, TOP + 1),
+    box("Cage_mouth", 15 - MOUTH_W / 2, FRONT - 1, DB_TOP - MOUTH_LOW, 15 + MOUTH_W / 2, FRONT + 5.1, TOP + 1),
     box("Slot_end_step", -1, 28.8, -.01, 31, 33, 0.6),
     feat("USB_C_opening", usb),
     feat("Cooling_slots", slots)])
@@ -152,27 +156,28 @@ inside = fuse("Tub_supports", [
     box("Main_screw_block_L", 1.4, 12.0, FLOOR - .01, 6.5, 17.0, MAIN_Z),
     box("Main_screw_block_R1", 23.9, 6.2, FLOOR - .01, 28.6, 10.9, MAIN_Z),
     box("Main_screw_block_R2", 24.1, 21.4, FLOOR - .01, 28.6, 27.1, MAIN_Z),
-    box("Daughter_screw_block_FL", 1.1, DB_FRONT - .3, FLOOR - .01, 6.1, -38.2, DB_BOT),
-    box("Daughter_screw_block_FR", 23.9, DB_FRONT - .3, FLOOR - .01, 28.9, -38.2, DB_BOT),
-    box("Daughter_screw_block_RL", 1.1, -10.8, FLOOR - .01, 6.1, -5.6, DB_BOT),
-    box("Daughter_screw_block_RR", 23.9, -10.8, FLOOR - .01, 28.9, -5.6, DB_BOT),
+    box("Daughter_screw_block_FL", 1.1, DB_FRONT - .3, FLOOR_OUT - .01, 6.1, -39.7, DB_BOT),
+    box("Daughter_screw_block_FR", 23.9, DB_FRONT - .3, FLOOR_OUT - .01, 28.9, -39.7, DB_BOT),
+    box("Daughter_screw_block_RL", 1.1, -10.8, FLOOR_OUT - .01, 6.1, -5.6, DB_BOT),
+    box("Daughter_screw_block_RR", 23.9, -10.8, FLOOR_OUT - .01, 28.9, -5.6, DB_BOT),
     box("Bridge_heat_block", 10, 12, FLOOR - .01, 20, 22, MAIN_Z - U1_H - U1_PAD),
-    box("Daughter_ledge_L", 1.1, DB_FRONT - .3, FLOOR - .01, 2.35, -5.6, DB_BOT),
-    box("Daughter_ledge_R", 27.65, DB_FRONT - .3, FLOOR - .01, 28.9, -5.6, DB_BOT),
-    box("Connector_support", 9.5, 2.4, FLOOR - .01, 20.5, 6.0, DB_BOT),
+    box("Daughter_ledge_L", 1.1, DB_FRONT - .3, FLOOR_OUT - .01, 2.35, -5.6, DB_BOT),
+    box("Daughter_ledge_R", 27.65, DB_FRONT - .3, FLOOR_OUT - .01, 28.9, -5.6, DB_BOT),
+    box("Tongue_support", 11, -29.5, FLOOR_OUT - .01, 19, 1.49, MAIN_Z),
+    box("FPGA_heat_block", 11, -29.5, MAIN_Z - .01, 19, -21.5, DB_BOT - FPGA_H - FPGA_PAD),
     box("Card_lid_post_L", 1.4, 27.0, 0.61, 5.9, 30.6, 5.3),
     box("Card_lid_post_R", 24.1, 27.0, 0.61, 28.6, 30.6, 5.3),
-    box("Boss_front_L", 1.1, -49.1, FLOOR - .01, 6.1, DB_FRONT - .2, TOP),
-    box("Boss_front_R", 23.9, -49.1, FLOOR - .01, 28.9, DB_FRONT - .2, TOP),
-    box("Boss_rear_L", 1.1, -5.7, FLOOR - .01, 6.1, -1.1, TOP),
-    box("Boss_rear_R", 23.9, -5.7, FLOOR - .01, 28.9, -1.1, TOP)])
+    box("Boss_front_L", 1.1, FRONT + 1.1, FLOOR_OUT - .01, 6.1, DB_FRONT - .2, TOP),
+    box("Boss_front_R", 23.9, FRONT + 1.1, FLOOR_OUT - .01, 28.9, DB_FRONT - .2, TOP),
+    box("Boss_rear_L", 1.1, -5.7, FLOOR_OUT - .01, 6.1, -1.1, TOP),
+    box("Boss_rear_R", 23.9, -5.7, FLOOR_OUT - .01, 28.9, -1.1, TOP)])
 
 tools = fuse("Tub_finish_cuts", [
     feat("Framework_rail_L", rail),
     feat("Framework_rail_R", rail.mirror(V(15, 0, 0), V(1, 0, 0)))]
     + [cyl("Tap_M2_%d" % i, x, y, TOP - 7, TOP + 1, 1.6) for i, (x, y) in enumerate(M2)]
     + [cyl("Tap_M16_%d" % i, x, y, 1.6, 6, 1.25) for i, (x, y) in enumerate(M16)]
-    + [cyl("Tap_board_DB_%d" % i, x, y, FLOOR_BOT - 1, DB_BOT + .5, 1.6) for i, (x, y) in enumerate(DB_SCREWS)]
+    + [cyl("Tap_board_DB_%d" % i, x, y, DB_BOT - 4, DB_BOT + .5, 1.6) for i, (x, y) in enumerate(DB_SCREWS)]
     + [cyl("Tap_board_MB_%d" % i, x, y, FLOOR_BOT - 1, MAIN_Z + .5, 1.6) for i, (x, y) in enumerate(MB_SCREWS)])
 tub_body = fuse("Tub_body", [cut("Tub_hollowed", solid, hollow), inside])
 tub_body.Refine = True
@@ -210,8 +215,7 @@ corner_cuts = feat("Card_lid_corner_cuts", Part.makeCompound([
 card_lid = cut("Card_lid", fuse("Card_lid_body", [
     box("Card_lid_plate", 1.75, 1.75, 5.3, 28.25, 30.25, 6.8),
     box("Card_lid_front_tab", 6.4, -0.8, 5.3, 23.6, 1.8, 6.8),
-    box("Card_lid_usb_tab", 11.005, 30.2, USB_Z, 18.995, 32, 6.8),
-    box("Card_lid_connector_rib", 8, 2.6, MAIN_Z + MAIN_T + .05, 22, 5.8, 5.31)]),
+    box("Card_lid_usb_tab", 11.005, 30.2, USB_Z, 18.995, 32, 6.8)]),
     fuse("Card_lid_cuts", [feat("USB_C_opening_lid", usb_lid), corner_cuts]
          + [cyl("Tool_relief_%d" % i, x + sx * .7 * TOOL_R, y + sy * .7 * TOOL_R, 3, 8, 2 * TOOL_R) for i, (x, y, sx, sy) in enumerate(
              [(6.4, 1.75, -1, -1), (23.6, 1.75, 1, -1), (11.005, 30.25, -1, 1), (18.995, 30.25, 1, 1)])]
@@ -226,10 +230,10 @@ top_lid = cut("Outer_lid", fuse("Outer_lid_body", [
 
 # -------------------------------------------------------------------- boards
 y0, ysh = 1.6, 28.5      # plug shoulder of the board, [R]
-main_pts = [(2, y0), (28, y0), (28, 26.9), (23.9, 26.9), (23.9, 30.4), (19.7, 30.4), (19.7, ysh),
+main_pts = [(2, y0), (TONGUE[0], y0), (TONGUE[0], TONGUE[2]), (TONGUE[1], TONGUE[2]), (TONGUE[1], y0), (28, y0), (28, 26.9), (23.9, 26.9), (23.9, 30.4), (19.7, 30.4), (19.7, ysh),
             (18.05, ysh), (18.05, ysh + .96), (11.95, ysh + .96), (11.95, ysh), (10.3, ysh),
             (10.3, 30.4), (6.1, 30.4), (6.1, 26.9), (2, 26.9)]
-db_pts = [(1.3, DB_FRONT), (28.7, DB_FRONT), (28.7, -5.9), (23.7, -5.9), (23.7, 7), (6.3, 7), (6.3, -5.9), (1.3, -5.9)]
+db_pts = [(1.3, DB_FRONT), (28.7, DB_FRONT), (28.7, -5.9), (23.7, -5.9), (23.7, -1.3), (6.3, -1.3), (6.3, -5.9), (1.3, -5.9)]
 
 
 def chamfer(pts, corners, c):
@@ -245,7 +249,7 @@ def chamfer(pts, corners, c):
     return out
 
 
-main_pts = chamfer(main_pts, [(2, y0), (28, y0), (28, 26.9), (2, 26.9), (23.9, 30.4), (6.1, 30.4)], CORNER)
+main_pts = chamfer(main_pts, [(2, y0), (28, y0), (TONGUE[0], TONGUE[2]), (TONGUE[1], TONGUE[2]), (28, 26.9), (2, 26.9), (23.9, 30.4), (6.1, 30.4)], CORNER)
 db_pts = chamfer(db_pts, [(1.3, DB_FRONT), (28.7, DB_FRONT), (28.7, -5.9), (1.3, -5.9)], CORNER)
 
 
@@ -273,23 +277,25 @@ def m2_screws(name, pos, z_top, length):
         Part.makeCylinder(HEAD_D / 2, HEAD_H, V(x, y, z_top))) for x, y in pos]))
 
 
-main_board = feat("PCB_main", plate(main_pts, MAIN_Z, MAIN_T).cut(screw_holes(MB_SCREWS, MAIN_Z)))
+main_board = feat("PCB_main", plate(main_pts, MAIN_Z, MAIN_T).cut(screw_holes(MB_SCREWS, MAIN_Z)).cut(
+    # room for the three rear cage posts, which end just above the tongue
+    Part.makeCompound([Part.makeCylinder(.95, 2, V(x, y, MAIN_Z - .5)) for x, y in PINXY if y == CAGE_REAR])))
 db_board = feat("PCB_daughter", plate(db_pts, DB_BOT, DB_T).cut(holes).cut(screw_holes(DB_SCREWS, DB_BOT)))
 
 # part envelopes: ref, x, y, w, d, h
 MT = [("J3_debug", 2.7, 7, 6, 4, 1.4), ("U4_5V_switch", 3.5, 18, 4, 4, 1), ("Y1", 22, 12, 3.2, 2.5, 1), ("U6_flash", 21, 17, 5, 4, 1.4)]
 MB = [("U1_ASM2464PD", 10, 12, 10, 10, U1_H), ("PS1_regulators", 3.4, 18.2, 6.5, 8, 1.5)]
-DT = [("U21_3V3", 1.6, -38.2, 5.2, 15, 3), ("U20a_rail", 1.6, -21.5, 5.2, 9, 3), ("J4_test", 23.3, -38.2, 5, 12, 3),
-      ("U23", 23.4, -25.8, 4, 4, 1), ("U20b_rail", 23.2, -21.4, 5.2, 9, 3)]
-DB = [("U2_GW5AT15", 11, -28, 8, 8, FPGA_H), ("U12_RP2040", 11.5, -36.5, 7, 7, .9),
-      ("U3_flash", 10, -16.5, 5, 4, .8), ("Y2_156M25", 16.5, -16.5, 3.2, 2.5, 1),
-      ("U11", 2.5, -35.5, 4, 5.4, 1), ("U22", 2.5, -29.5, 4, 5, 1), ("U14", 23.5, -35.5, 4, 4, 1), ("U15", 23.5, -31, 3, 3, 1)]
+DT = [("U21_3V3", 1.6, -39.7, 5.2, 15, 3), ("U20a_rail", 1.6, -23, 5.2, 9, 3), ("J4_test", 23.3, -39.7, 5, 12, 3),
+      ("U23", 23.4, -27.3, 4, 4, 1), ("U20b_rail", 23.2, -22.9, 5.2, 9, 3)]
+DB = [("U2_GW5AT15", 11, -29.5, 8, 8, FPGA_H), ("U12_RP2040", 11.5, -38, 7, 7, .9),
+      ("U3_flash", 8.8, -18, 4, 5, .8), ("Y2_156M25", 17.4, -17.5, 2.5, 3.2, 1),
+      ("U11", 2.5, -37, 4, 5.4, 1), ("U22", 2.5, -31, 4, 5, 1), ("U14", 23.5, -37, 4, 4, 1), ("U15", 23.5, -32.5, 3, 3, 1)]
 parts = {}
 for lst, z, sgn in ((MT, MAIN_Z + MAIN_T, 1), (MB, MAIN_Z, -1), (DT, DB_TOP, 1), (DB, DB_BOT, -1)):
     for r, x, y, w, d, h in lst:
         parts[r] = box(r, x, y, z if sgn > 0 else z - h, x + w, y + d, z + h if sgn > 0 else z)
 
-parts["J2_P2_connector"] = box("J2_P2_connector", 7.7, 2.51, DB_TOP, 22.3, 5.89, MAIN_Z)
+parts["J2_P2_connector"] = box("J2_P2_connector", J2_BOX[0], J2_BOX[1], MAIN_Z + MAIN_T, J2_BOX[2], J2_BOX[3], DB_BOT)
 cb = Part.makeBox(CAGE_W, CAGE_L, CAGE_H, V(15 - CAGE_W / 2, CAGE_REAR - CAGE_L, DB_TOP))
 cb = cb.cut(Part.makeBox(14.0, 38.5, 8.95, V(15 - 7.0, FRONT - .1, DB_TOP + .5)))
 parts["Screws_daughter_M2x4"] = m2_screws("Screws_daughter_M2x4", DB_SCREWS, DB_TOP, 4)
@@ -297,9 +303,9 @@ parts["Screws_main_M2x3"] = m2_screws("Screws_main_M2x3", MB_SCREWS, MAIN_Z + MA
 parts["SFP_cage"] = feat("SFP_cage", cb)
 parts["SFP_cage_posts"] = feat("SFP_cage_posts", posts)
 parts["J1_USB_C_plug"] = feat("J1_USB_C_plug", capsule(ysh + .96, PLUG_TIP, 8.25, 2.4, MAIN_Z + MAIN_T / 2))
-parts["Pad_FPGA"] = box("Pad_FPGA", 11, -28, FLOOR, 19, -20, DB_BOT - FPGA_H)
+parts["Pad_FPGA"] = box("Pad_FPGA", 11, -29.5, DB_BOT - FPGA_H - FPGA_PAD, 19, -21.5, DB_BOT - FPGA_H)
 parts["Pad_bridge"] = box("Pad_bridge", 10, 12, MAIN_Z - U1_H - U1_PAD, 20, 22, MAIN_Z - U1_H)
-parts["Pad_cage_top"] = box("Pad_cage_top", 9, -48, DB_TOP + CAGE_H, 21, -8, TOP)
+parts["Pad_cage_top"] = box("Pad_cage_top", 9, -49.5, DB_TOP + CAGE_H, 21, -8, TOP)
 doc.recompute()
 
 # -------------------------------------------------------------------- groups
@@ -346,13 +352,13 @@ def sweep(shapes, fixed, dz):
 
 
 D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x4"]]
-M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3"]]
+M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3", "J2_P2_connector"]]
 log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-0.85 - CAGE_REAR))
 for r, x, y, w, d, h in DT:
     if min(abs(x + w - 15), abs(x - 15)) < CAGE_KEEPOUT / 2:
         log.append("KEEPOUT %s is inside the cage keep-out" % r)
-log.append("lower daughterboard into tub, worst overlap %.4f mm3" % sweep(D, [tub.Shape], 14))
-log.append("lower mainboard onto daughterboard, worst overlap %.4f mm3" % sweep(M, [tub.Shape] + D, 8))
+log.append("lower mainboard into tub, worst overlap %.4f mm3" % sweep(M, [tub.Shape], 19))
+log.append("lower daughterboard onto mainboard, worst overlap %.4f mm3" % sweep(D, [tub.Shape] + M, 14))
 log.append("lower card lid, worst overlap %.4f mm3" % sweep([card_lid.Shape], [tub.Shape] + D + M, 8))
 log.append("lower outer lid, worst overlap %.4f mm3" % sweep([top_lid.Shape], [tub.Shape, card_lid.Shape] + D + M, 8))
 
@@ -364,10 +370,11 @@ def gap(a, b):
 for a, b in ((main_board, tub), (db_board, tub), (parts["SFP_cage"], tub), (parts["SFP_cage"], top_lid),
              (parts["SFP_cage_posts"], tub), (parts["U2_GW5AT15"], tub), (parts["U1_ASM2464PD"], tub),
              (parts["J1_USB_C_plug"], tub), (parts["J1_USB_C_plug"], card_lid), (parts["J3_debug"], card_lid),
-             (card_lid, tub), (top_lid, card_lid), (main_board, parts["SFP_cage"]),
+             (card_lid, tub), (top_lid, card_lid), (parts["SFP_cage_posts"], main_board), (parts["SFP_cage_posts"], parts["J2_P2_connector"]), (db_board, card_lid), (db_board, top_lid),
              (parts["Screws_main_M2x3"], card_lid), (parts["Screws_daughter_M2x4"], parts["SFP_cage"])):
     log.append("gap %-18s %-10s %.2f mm" % (a.Name, b.Name, gap(a, b)))
 for n in [p[0] for p in DB]:
+    log.append("gap %-18s tongue %.2f mm, connector %.2f mm" % (n, gap(parts[n], main_board), gap(parts[n], parts["J2_P2_connector"])))
     log.append("gap %-18s cage posts %.2f mm" % (n, gap(parts[n], parts["SFP_cage_posts"])))
 bb = tub.Shape.BoundBox
 log.append("daughterboard %.1f mm, connector %.1f mm: board %.2f to %.2f, screw tips at %.2f, tub bottom at %.2f" % (DB_T, STACK, DB_BOT, DB_TOP, DB_TOP - 4, FLOOR_BOT))
