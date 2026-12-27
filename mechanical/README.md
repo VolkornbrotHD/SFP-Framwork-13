@@ -17,7 +17,7 @@
 
 ## Design
 - 30 mm wide, 83.7 mm long without the plug. 20.45 mm high outside the laptop including the 2 mm below the slot, 8.8 mm in the slot.
-- One-piece aluminium tub (about 38 g), two lids. The card lid's front edge is trapped under the outer lid.
+- One-piece aluminium tub (about 40 g), two lids. Under the mainboard the floor is 3 mm thick and ends 0.3 mm below the tallest part there (flash U6, 1.75 mm); Leia asked to fill the deeper pocket. The card lid's front edge is trapped under the outer lid.
 - Taller card chosen by Leia (27 December 2026), so that a 1.6 mm daughterboard, the DF40 connectors and no flex cable fit together.
 - The daughterboard (z 5.35 to 6.95) sits above a 12 mm wide tongue of the mainboard (z 3.05 to 3.85), outside the laptop. J2 is on the mainboard's top, P2 on the daughterboard's underside, 1.5 mm apart. The long side of the connector runs along the card, between the two rows of cage posts.
 - Both boards are screwed to the tub, and a raised strip of the tub carries the tongue.
@@ -34,11 +34,11 @@
 Order: mainboard and its screws, then plug the daughterboard on from above and screw it down, then the card lid, then the outer lid. The daughterboard holes are blind, with room for screws up to 5 mm.
 
 ## CNC notes
-- Inside corners have a 1.6 mm radius for a 3 mm end mill. Outside the laptop the pocket is 15 mm deep. The slot part next to it goes 18 mm below the top of the tub, so near the step the tool needs about 19 mm of reach and a slim holder.
+- Inside corners have a 1.6 mm radius for a 3 mm end mill. Outside the laptop the pocket is 15 mm deep. The slot part next to it goes 16 mm below the top of the tub, so near the step the tool needs about 17 mm of reach and a slim holder.
 - Drill 1.6 mm for M2 and 1.25 mm for M1.6 cut threads.
 - The tub needs several setups: top, both long sides (Framework rails, latch pockets, cooling slots), the plug end (USB-C opening), and the underside step at the plug end.
 - The rail grooves have a sloped floor of about 45 degrees: use a 90 degree V cutter.
-- Thinnest walls: 1.0 mm floor in the slot (4.0 mm outside), 1.2 mm sides outside the laptop, about 0.7 mm behind the rail grooves (same as Framework's).
+- Thinnest walls: 3.0 mm floor in the slot (4.0 mm outside), 1.2 mm sides outside the laptop, about 0.7 mm behind the rail grooves (same as Framework's).
 
 ## SFP+ cage
 Chosen by Leia: HCTL HC-SFP-01L (JLCPCB/LCSC C2897292) with connector HC-SFP-20P (C2897291), from the manufacturer's drawings. The hole pattern is the same as KiCad's `Connector_SFP_and_Cage`.
@@ -64,7 +64,7 @@ All 297 parts of both KiCad boards are in the model, in the groups `Parts_mainbo
 ## Checked
 - No overlaps between any two parts except J3; both boards and both lids can be lowered in from above, in order.
 - A 3 mm end mill reaches all pockets of all three parts from above and below; only drilled holes and countersinks need other tools.
-- Slot walls compared with Framework's own `ExpansionCard.scad` at about 30,000 points: same shape except for one 0.3 mm fillet left out.
+- Slot walls compared with Framework's own `ExpansionCard.scad` at about 30,000 points: same shape except for one 0.3 mm fillet left out. That test had also hit a 0.05 mm thick leftover film on each latch pocket; Leia spotted it and it is removed. The lip that stays there is Framework's and holds the card in the laptop.
 
 ## Not confirmed
 - USB-C plug tip position (no drawing read yet).

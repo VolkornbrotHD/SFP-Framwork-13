@@ -25,7 +25,7 @@ except NameError:
 # ---------------------------------------------------------------- parameters
 # status: [F] Framework, [K] KiCad footprint, [G] Gowin UG983, [H] HCTL drawings, [R] repo, [?] unverified
 W = 30.0                 # [R] maximum width in the slot
-FLOOR_BOT, FLOOR = -2.0, -1.0   # [R] 2 mm downward extension, 1 mm floor in the slot
+FLOOR_BOT, FLOOR = -2.0, 1.0    # [R] 2 mm downward extension; floor just below the mainboard's parts (up to 1.75 mm high)
 FLOOR_OUT = 2.0                 # floor outside the laptop: thicker, so the pocket is less deep
 MAIN_Z, MAIN_T = 3.05, 0.8      # [F] board height, [R] thickness
 STACK = 1.5                     # DF40C-60 mated height: J2 on the mainboard's top, P2 on the daughterboard's underside
@@ -124,7 +124,7 @@ def capsule(y0, y1, w, h, zc):
 def rail_tool():
     """Framework side rail and latch pocket, left side."""
     s = prism([(.81, 3.93), (-.566, 2.479), (-2.017, 3.855), (-1.642, 4.25), (.81, 4.25)], 1.5, 32.0)
-    s = s.fuse(Part.makeBox(1.75, 4.16, 1.75, V(.05, 27.94, 2.5)))
+    s = s.fuse(Part.makeBox(1.9, 4.16, 1.75, V(-.1, 27.94, 2.5)))
     s = s.fuse(Part.makeBox(1.9, 2.67, 2.85, V(-.1, 27.94, 1.4)))
 
     def sq(h, y):
