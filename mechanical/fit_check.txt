@@ -1,6 +1,7 @@
 Tub        valid=True solids=1 volume=7770 mm3 (21.0 g aluminium)
-Card_lid   valid=True solids=1 volume=1245 mm3 (3.4 g aluminium)
-Outer_lid  valid=True solids=1 volume=2319 mm3 (6.3 g aluminium)
+Card_lid   valid=True solids=1 volume=1238 mm3 (3.3 g aluminium)
+Outer_lid  valid=True solids=1 volume=2291 mm3 (6.2 g aluminium)
+outer lid flap is 0.65 mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer
 lower daughterboard into tub, worst overlap 0.0000 mm3
 lower mainboard onto daughterboard, worst overlap 0.0000 mm3
 lower card lid, worst overlap 0.0000 mm3

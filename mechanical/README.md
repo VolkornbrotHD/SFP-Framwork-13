@@ -41,7 +41,7 @@ Do not use screws longer than 3 mm on the daughterboard: a 4 mm screw sticks out
 Modelled on HCTL HC-SFP-01L (JLCPCB/LCSC C2897292) with connector HC-SFP-20P (C2897291), from the manufacturer's drawings. The hole pattern is the same as KiCad's `Connector_SFP_and_Cage`.
 - **Board thickness conflict:** the drawing asks for a board of at least 1.57 mm (2.36 mm recommended). The daughterboard has to be 0.8 mm here, because a thicker one leaves no room for the FPGA. The cage is a solder type, so it can probably be soldered to 0.8 mm, but that is outside the manufacturer's recommendation.
 - The posts are 3.0 mm long and must be trimmed to about 1 mm below the board after soldering. Untrimmed they would hit the tub floor.
-- Another cage is being looked for; the script takes its size as parameters.
+- **Better candidate: Amphenol U77-A1112 (1.2 mm posts) or U77-A1114 (1.8 mm posts).** Same hole pattern and front opening, and it fits this enclosure (48.98 mm long, 15.0 mm wide). On a 0.8 mm board the posts end 0.4 or 1.0 mm below it, so no trimming. Its drawing (P-U77-A111X-XX0X, rev H) also shows a minimum board of 1.45 mm, one figure for all post lengths, so ask Amphenol about 0.8 mm. Not found at JLCPCB/LCSC yet: C5355132 there is the 3.2 mm version U77-A1113.
 
 ## What this asks of the boards
 - Daughterboard: 0.8 mm thick, ends 7.1 mm behind the cage front, 2.2 mm holes for M2 screws. The Rev 12 positions of P2, U2 and U12 clash with the cage posts; new part positions are in the script. The regulator and test header envelopes were made smaller or split to fit the screws.

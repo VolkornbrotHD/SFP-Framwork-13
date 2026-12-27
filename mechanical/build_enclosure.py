@@ -208,7 +208,7 @@ corner_cuts = feat("Card_lid_corner_cuts", Part.makeCompound([
     for x, sx in ((1.75, 1), (28.25, -1)) for y, sy in ((1.75, 1), (30.25, -1))]))
 card_lid = cut("Card_lid", fuse("Card_lid_body", [
     box("Card_lid_plate", 1.75, 1.75, 5.3, 28.25, 30.25, 6.8),
-    box("Card_lid_front_tab", 6.4, -1.1, 5.3, 23.6, 1.8, 6.8),
+    box("Card_lid_front_tab", 6.4, -0.8, 5.3, 23.6, 1.8, 6.8),
     box("Card_lid_usb_tab", 11.005, 30.2, USB_Z, 18.995, 32, 6.8),
     box("Card_lid_connector_rib", 8, 2.6, MAIN_Z + MAIN_T + .05, 22, 5.8, 5.31)]),
     fuse("Card_lid_cuts", [feat("USB_C_opening_lid", usb_lid), corner_cuts]
@@ -219,7 +219,7 @@ card_lid = cut("Card_lid", fuse("Card_lid_body", [
 
 top_lid = cut("Outer_lid", fuse("Outer_lid_body", [
     box("Outer_lid_plate", 0, FRONT, TOP, W, 0, TOP + LID_T),
-    box("Outer_lid_flap", 6.4, -1.2, 6.85, 23.6, 0, TOP + .01)]),
+    box("Outer_lid_flap", 6.4, -0.85, 6.85, 23.6, 0, TOP + .01)]),
     fuse("Outer_lid_cuts", [csk("Csk_M2_%d" % i, x, y, TOP + LID_T, LID_T, 4.0, 2.2)
                             for i, (x, y) in enumerate(M2)]))
 
@@ -346,6 +346,7 @@ def sweep(shapes, fixed, dz):
 
 D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x3"]]
 M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3"]]
+log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-0.85 - CAGE_REAR))
 for r, x, y, w, d, h in DT:
     if min(abs(x + w - 15), abs(x - 15)) < CAGE_KEEPOUT / 2:
         log.append("KEEPOUT %s is inside the cage keep-out" % r)
