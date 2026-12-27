@@ -62,6 +62,7 @@ These checks prove that the drawing agrees with itself, not that the circuit wor
 12. The 1 uH module filters are smaller than the 4.7 uH I remember from the SFP+ specification, chosen for low voltage loss. Check supply noise.
 13. Y2: pin numbers and pad sizes come from the data sheet, but I assumed the usual counter-clockwise pin order. Compare the footprint with the drawing before layout.
 14. **Cage:** the stock index shows no stock figure for C2897292, so check JLCPCB's page before ordering. Its drawing also forbids parts and traces on the top side under the cage (42.3 x 16.25 mm), apart from the connector.
+15. **FPGA pin K3 (CLKHOLD_N) is open.** Gowin's guide UG720E suggests 4.7 kOhm to 3.3 V, and the similar project usbc-sfp fits it. Not changed yet, see `../fpga/README.md`.
 
 ## Rebuilding
 `./build.sh` runs `gen.py`, exports everything and runs `check.py`. **It overwrites the sheets**, so stop using it once anyone edits them in KiCad.

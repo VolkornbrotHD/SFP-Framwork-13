@@ -42,6 +42,7 @@ Leia has not reviewed the schematics, the placement or the test adapter yet. The
 ## 3. Next steps, in order
 1. **Gowin licence (Leia).** Applied for, not loaded yet. Load it in Gowin's License Manager with "Use Local License File".
 2. **Gowin test build, before the daughterboard is wired.** PCIe x2 on lanes 0 and 1, together with 10G on lane 3. It must show that both work at the same time, that the clocks are possible, that everything fits, and what the FPGA draws. The 1.5 W in the power budget is only an allowance. A "no" changes the lanes or the FPGA.
+   Leia wants [usbc-sfp](https://github.com/nicko170/usbc-sfp) as the basis (27 December 2026). It has the 10G part and an RP2040 program for the same FPGA, but no PCIe. Read `fpga/README.md` first.
 3. **Ask Gowin** (send only with Leia's OK):
    - Is 10GBASE-R allowed on GW5AT-15 MG132? The data sheet's limit of 10.3125 Gbit/s is exactly the needed rate, with no margin, and covers on-board links only.
    - Does it hold for a DAC cable?
