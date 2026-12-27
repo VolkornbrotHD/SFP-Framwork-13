@@ -1,0 +1,64 @@
+J2_pin,signal,connect_to
+1,GND,ground plane
+2,GND,ground plane
+3,TX0+,B14
+4,RX0+,A16
+5,TX0-,B15
+6,RX0-,A17
+7,GND,ground plane
+8,GND,ground plane
+9,TX1+,B19
+10,RX1+,A21
+11,TX1-,B20
+12,RX1-,A22
+13,GND,ground plane
+14,GND,ground plane
+15,TX2+,B23
+16,RX2+,A25
+17,TX2-,B24
+18,RX2-,A26
+19,GND,ground plane
+20,GND,ground plane
+21,TX3+,B27
+22,RX3+,A29
+23,TX3-,B28
+24,RX3-,A30
+25,GND,ground plane
+26,GND,ground plane
+27,REFCLK+,A13
+28,I2C_SCL,B5
+29,REFCLK-,A14
+30,I2C_SDA,B6
+31,GND,ground plane
+32,I2C_INT#,test header
+33,PERST#,A11
+34,GND,ground plane
+35,CLKREQ#,B12
+36,UART_TX,test header
+37,WAKE#,B11
+38,UART_RX,test header
+39,GND,ground plane
+40,GND,ground plane
+41,USB_D+,USB 2.0 header D+
+42,DB_PRESENT#,buck enable circuit (active low)
+43,USB_D-,USB 2.0 header D-
+44,DB_PWR_GOOD,LED / test point
+45,GND,ground plane
+46,GPIO0,test point
+47,5V,output of 12 V to 5 V buck
+48,GPIO1,test point
+49,5V,output of 12 V to 5 V buck
+50,3V3,slot 3.3 V: A9 A10 B8
+51,5V,output of 12 V to 5 V buck
+52,3V3,slot 3.3 V: A9 A10 B8
+53,5V,output of 12 V to 5 V buck
+54,GND,ground plane
+55,5V,output of 12 V to 5 V buck
+56,GND,ground plane
+57,5V,output of 12 V to 5 V buck
+58,GND,ground plane
+59,5V,output of 12 V to 5 V buck
+60,GND,ground plane
+-,slot 12V,B1 B2 B3 A2 A3 -> buck input
+-,slot GND,B4 B7 B13 B16 B18 B21 B22 B25 B26 B29 B32 A4 A12 A15 A18 A20 A23 A24 A27 A28 A31
+-,x4 presence,link A1 to B31

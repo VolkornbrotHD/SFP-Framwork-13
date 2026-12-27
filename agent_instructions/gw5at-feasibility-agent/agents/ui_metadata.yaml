@@ -1,0 +1,3 @@
+interface:
+  display_name: "GW5AT Feasibility Agent"
+  short_description: "Validate SerDes, clocks, FPGA resources and MG132 mechanics"

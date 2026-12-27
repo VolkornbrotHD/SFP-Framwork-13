@@ -1,0 +1,28 @@
+# Mainboard Rev 13.2: status report (27 December 2026)
+
+**Not ready to fabricate.** This is a schematic draft that passes KiCad's electrical rules check. No layout, simulation or bench test exists.
+
+## What was checked (KiCad 9.0.3)
+- ERC with `--severity-all`: 0 violations (`ERC.rpt`). The Rev 13.1 file had 81. Rails driven through inductors or connectors carry PWR_FLAG symbols, and most IC signal pins are typed passive, so ERC is a weak test.
+- Exported netlist matches the generator's intended pin/net table (`PIN_NETS.csv`): 0 mismatches, no single-pin nets.
+- U1 has all 273 balls. The Rev 13.1 draft's 232 balls agree with the canmi21 Altium library (ignoring pin number suffixes); the other 41 are NC.
+- Every assigned footprint has pads for its symbol pins. J2 has no footprint.
+
+## Design choices
+Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03 (decoupling, strapping, AC coupling, 220k bleeds, REXT, crystal capacitor, flash pull-ups, VBUS sense divider). Departures:
+- Regulators are my substitutes: TLV62569 (3V3, 1V8) and TPS62823 (1V05). Feedback values assume a 0.6 V reference; **check against TI datasheets**, along with inductors and capacitors.
+- Core rail set to 1.05 V per datasheet Rev 0.2. The reference sheet labels it VDD095; confirm which applies to your silicon and firmware.
+- Sequencing: 3V3 starts first and enables 1V8 and 1V05. Not simulated or measured.
+- Daughterboard 5 V goes through a TPS2069C switch (1.5 A class), enabled by HDDPC.
+- **J1 is a plug, the reference uses a receptacle, so TX/RX and SBU are crossed** relative to the reference. CC1 to A5, CC2 open. This is my reading of Type-C cable wiring and needs independent review. The Rev 13.1 SBU assignment was the other way round.
+
+## Open items, most serious first
+1. **Power budget.** Datasheet maxima: 1.81 A at 1.05 V, 456 mA at 1.8 V, 9 mA at 3.3 V, about 2.75 W. At an assumed 85 % efficiency that is about 0.65 A at 5 V for the bridge alone, before FPGA and SFP+ module. Total budget and what the Framework port supplies are unverified.
+2. **Inrush.** Capacitance on 5 V is far above the usual USB 10 uF limit and there is no input inrush limiter. See ASMedia's VBUS current peak note.
+3. **J2 and flex cable** not selected; pinout is logical only. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
+4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
+5. **ESD** only on the two transmit pairs, as populated in the reference. None on receive, CC, SBU or D+/D-.
+6. **Size.** Flash is in SOIC-8 and nothing has been placed within 26 x 30 mm.
+7. Passives and inductors have no orderable part numbers; capacitor DC bias and voltage ratings unchecked.
+8. Flash needs ASM2464PD firmware. Operation with an FPGA endpoint instead of NVMe is untested.
+9. FPGA daughterboard schematic does not exist yet; GW5AT lane, clock and resource questions remain open.

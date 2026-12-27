@@ -1,0 +1,13 @@
+Sheet,Net group,From,To,Verification
+USB4,USB4 high-speed lanes,J1 Molex 105444,U1 ASM2464PD,"Exact U1 ball mapping, connector pad mapping and orientation OPEN"
+USB4,CC / VBUS / GND,J1,U1 and power input,CC/PD firmware and protection OPEN
+PCIe,PCIe TX/RX lanes 0-3,U1,J2,Exact U1 ball mapping and channel SI OPEN
+PCIe,100 MHz REFCLK differential,U1,"J2 pins 27,29",Output source and topology OPEN
+PCIe,PERST#/CLKREQ#/WAKE#,U1 / reset logic,"J2 pins 33,35,37",Firmware and voltage domains OPEN
+Power,5V switched,VBUS via protection and load switch,"J2 pins 47,49,51,53,55,57,59",USB-C budget and current rating OPEN
+Power,3V3 auxiliary,Main board auxiliary regulator,"J2 pins 50,52",Power and startup budget OPEN
+Power,VCCH/VCCL/VDD,Main board regulators,U1,"Rail values, sequence and decoupling OPEN"
+Firmware,25MHz clock,Y1,U1,Crystal load network OPEN
+Firmware,SPI flash,U3,U1,Firmware pinout and flash compatibility OPEN
+Debug,Physical UART connector,JDBG,U1 UART (if enabled),Logic voltage and firmware support OPEN
+Management,I2C/UART/USB2/GPIO,U1 or optional hub,J2,Functions firmware-dependent; leave unconnected until proven

@@ -1,0 +1,347 @@
+Reference,Physical pin,Pin name,Assigned net,Evidence / state
+U1,M1,UDP,USB_D+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,M2,UDM,USB_D-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T1,UTXP0,USB4_TX0+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T2,UTXN0,USB4_TX0-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V2,UTXP1,USB4_TX1+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V1,UTXN1,USB4_TX1-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P1,URXP0,USB4_RX0+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P2,URXN0,USB4_RX0-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y2,URXP1,USB4_RX1+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y1,URXN1,USB4_RX1-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,G1,VBUS,USB_VBUS_SENSE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA6,CC1,USB_CC1,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y6,CC2,USB_CC2,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,K1,SBU1,USB_SBU1,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J1,SBU2,USB_SBU2,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y8,REFCLKN0,REFCLK-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA8,REFCLKP0,REFCLK+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,W20,PRXN1,RX1-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,W21,PRXP1,RX1+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N20,PRXN0,RX0-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N21,PRXP0,RX0+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U21,PTXN1,TX1-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U20,PTXP1,TX1+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,R21,PTXN0,TX0-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,R20,PTXP0,TX0+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y13,PRXN3,RX3-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA13,PRXP3,RX3+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA19,PRXN2,RX2-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y19,PRXP2,RX2+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA15,PTXN3,TX3-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y15,PTXP3,TX3+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA17,PTXN2,TX2-,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y17,PTXP2,TX2+,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,G21,PERST0#,PERST#,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H1,RST#,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H21,TEST_EN,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F1,I2C_DATA_P,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E1,I2C_CLK_P,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D1,GPIO0,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,C1,GPIO1,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,B1,GPIO2,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A1,GPIO3,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A2,SPI_CS#,FLASH_CS#,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A3,SPI_DO,FLASH_MOSI,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A5,SPI_CLK,FLASH_SCK,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A4,SPI_DI,FLASH_MISO,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A19,GPIO8,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A20,GPIO14,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,B21,UART_TX,DBG_TX,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A21,UART_RX,DBG_RX,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,C21,HDDPC,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA3,REXT,REXT_TOP,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA4,XI,XTAL_XI,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y4,XO,XTAL_XO,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H5,VCCA33,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A6,GPIO15,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A7,GPIO16,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A8,GPIO17,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A9,GPIO18,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A10,GPIO19,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A11,GPIO20,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A12,GPIO21,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A13,GPIO22,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A14,GPIO23,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A15,GPIO24,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A16,GPIO25,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A17,GPIO26,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,A18,GPIO27,,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J21,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J20,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,K21,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,K20,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J18,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J17,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J16,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H16,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F16,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E16,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D16,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J13,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H13,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L11,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T14,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P13,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T13,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E11,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F11,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H11,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T11,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F9,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H9,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J9,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T9,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U9,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U8,VDD,1V05_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L21,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L20,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L18,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L17,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L16,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N16,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P16,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T16,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U16,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U14,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U13,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U11,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U6,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T6,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P6,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N6,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L6,VCCL,1V8_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D13,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E13,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F13,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D9,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E9,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D8,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E8,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D6,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E6,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F6,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H6,VCCH,3V3_BRIDGE,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,K2,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D4,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E4,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F4,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H4,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J4,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D5,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E5,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F5,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J5,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J6,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F8,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H8,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L9,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N9,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P9,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D11,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,J11,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N11,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P11,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L13,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N13,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D17,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E17,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F17,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H17,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,D18,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,E18,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,F18,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,H18,GND,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,M21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,M20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA21,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA20,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y16,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y14,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y12,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y9,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,Y3,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA16,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA14,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA12,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA9,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N17,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P17,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T17,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U17,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V18,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V17,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V16,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V14,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V13,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V11,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V9,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V8,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V6,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,P4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,T4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V5,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,V4,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,AA2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,W1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,W2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,U2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,R1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,R2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,N2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L1,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+U1,L2,GNDA,GND,"ASM2464PD Rev0.2 section 5, transcribed"
+J2,1,GND,GND,Rev12 draft2 proposed
+J2,2,GND,GND,Rev12 draft2 proposed
+J2,3,TX0+,TX0+,Rev12 draft2 proposed
+J2,4,RX0+,RX0+,Rev12 draft2 proposed
+J2,5,TX0-,TX0-,Rev12 draft2 proposed
+J2,6,RX0-,RX0-,Rev12 draft2 proposed
+J2,7,GND,GND,Rev12 draft2 proposed
+J2,8,GND,GND,Rev12 draft2 proposed
+J2,9,TX1+,TX1+,Rev12 draft2 proposed
+J2,10,RX1+,RX1+,Rev12 draft2 proposed
+J2,11,TX1-,TX1-,Rev12 draft2 proposed
+J2,12,RX1-,RX1-,Rev12 draft2 proposed
+J2,13,GND,GND,Rev12 draft2 proposed
+J2,14,GND,GND,Rev12 draft2 proposed
+J2,15,TX2+,TX2+,Rev12 draft2 proposed
+J2,16,RX2+,RX2+,Rev12 draft2 proposed
+J2,17,TX2-,TX2-,Rev12 draft2 proposed
+J2,18,RX2-,RX2-,Rev12 draft2 proposed
+J2,19,GND,GND,Rev12 draft2 proposed
+J2,20,GND,GND,Rev12 draft2 proposed
+J2,21,TX3+,TX3+,Rev12 draft2 proposed
+J2,22,RX3+,RX3+,Rev12 draft2 proposed
+J2,23,TX3-,TX3-,Rev12 draft2 proposed
+J2,24,RX3-,RX3-,Rev12 draft2 proposed
+J2,25,GND,GND,Rev12 draft2 proposed
+J2,26,GND,GND,Rev12 draft2 proposed
+J2,27,REFCLK+,REFCLK+,Rev12 draft2 proposed
+J2,28,I2C_SCL,J2_I2C_SCL,Rev12 draft2 proposed
+J2,29,REFCLK-,REFCLK-,Rev12 draft2 proposed
+J2,30,I2C_SDA,J2_I2C_SDA,Rev12 draft2 proposed
+J2,31,GND,GND,Rev12 draft2 proposed
+J2,32,I2C_INT#,J2_I2C_INT#,Rev12 draft2 proposed
+J2,33,PERST#,PERST#,Rev12 draft2 proposed
+J2,34,GND,GND,Rev12 draft2 proposed
+J2,35,CLKREQ#,J2_CLKREQ#,Rev12 draft2 proposed
+J2,36,UART_TX,J2_UART_TX,Rev12 draft2 proposed
+J2,37,WAKE#,J2_WAKE#,Rev12 draft2 proposed
+J2,38,UART_RX,J2_UART_RX,Rev12 draft2 proposed
+J2,39,GND,GND,Rev12 draft2 proposed
+J2,40,GND,GND,Rev12 draft2 proposed
+J2,41,USB_D+,J2_USB_D+,Rev12 draft2 proposed
+J2,42,DB_PRESENT#,J2_DB_PRESENT#,Rev12 draft2 proposed
+J2,43,USB_D-,J2_USB_D-,Rev12 draft2 proposed
+J2,44,DB_PWR_GOOD,J2_DB_PWR_GOOD,Rev12 draft2 proposed
+J2,45,GND,GND,Rev12 draft2 proposed
+J2,46,GPIO0,J2_GPIO0,Rev12 draft2 proposed
+J2,47,5V,DB_5V,Rev12 draft2 proposed
+J2,48,GPIO1,J2_GPIO1,Rev12 draft2 proposed
+J2,49,5V,DB_5V,Rev12 draft2 proposed
+J2,50,3V3,DB_3V3,Rev12 draft2 proposed
+J2,51,5V,DB_5V,Rev12 draft2 proposed
+J2,52,3V3,DB_3V3,Rev12 draft2 proposed
+J2,53,5V,DB_5V,Rev12 draft2 proposed
+J2,54,GND,GND,Rev12 draft2 proposed
+J2,55,5V,DB_5V,Rev12 draft2 proposed
+J2,56,GND,GND,Rev12 draft2 proposed
+J2,57,5V,DB_5V,Rev12 draft2 proposed
+J2,58,GND,GND,Rev12 draft2 proposed
+J2,59,5V,DB_5V,Rev12 draft2 proposed
+J2,60,GND,GND,Rev12 draft2 proposed
+J1,A1,GND,GND,Provisional component symbol / not cross-checked
+J1,A2,TX1+,,Provisional component symbol / not cross-checked
+J1,A3,TX1-,,Provisional component symbol / not cross-checked
+J1,A4,VBUS,USB_5V,Provisional component symbol / not cross-checked
+J1,A5,CC,USB_CC1,Provisional component symbol / not cross-checked
+J1,A6,D+,USB_D+,Provisional component symbol / not cross-checked
+J1,A7,D-,USB_D-,Provisional component symbol / not cross-checked
+J1,A8,SBU1,USB_SBU1,Provisional component symbol / not cross-checked
+J1,A9,VBUS,USB_5V,Provisional component symbol / not cross-checked
+J1,A10,RX2-,,Provisional component symbol / not cross-checked
+J1,A11,RX2+,,Provisional component symbol / not cross-checked
+J1,A12,GND,GND,Provisional component symbol / not cross-checked
+J1,B1,GND,GND,Provisional component symbol / not cross-checked
+J1,B2,TX2+,,Provisional component symbol / not cross-checked
+J1,B3,TX2-,,Provisional component symbol / not cross-checked
+J1,B4,VBUS,USB_5V,Provisional component symbol / not cross-checked
+J1,B5,VCONN,,Provisional component symbol / not cross-checked
+J1,B8,SBU2,USB_SBU2,Provisional component symbol / not cross-checked
+J1,B9,VBUS,USB_5V,Provisional component symbol / not cross-checked
+J1,B10,RX1-,,Provisional component symbol / not cross-checked
+J1,B11,RX1+,,Provisional component symbol / not cross-checked
+J1,B12,GND,GND,Provisional component symbol / not cross-checked
+U3,1,CS#,FLASH_CS#,Provisional component symbol / not cross-checked
+U3,2,SO,FLASH_MISO,Provisional component symbol / not cross-checked
+U3,3,WP#,,Provisional component symbol / not cross-checked
+U3,4,GND,GND,Provisional component symbol / not cross-checked
+U3,5,SI,FLASH_MOSI,Provisional component symbol / not cross-checked
+U3,6,SCK,FLASH_SCK,Provisional component symbol / not cross-checked
+U3,7,HOLD#,,Provisional component symbol / not cross-checked
+U3,8,VCC,3V3_BRIDGE,Provisional component symbol / not cross-checked
+Y1,1,X1,XTAL_XI,Provisional component symbol / not cross-checked
+Y1,2,X2,XTAL_XO,Provisional component symbol / not cross-checked
+JDBG,1,GND,GND,Provisional component symbol / not cross-checked
+JDBG,2,UART_TX,DBG_TX,Provisional component symbol / not cross-checked
+JDBG,3,UART_RX,DBG_RX,Provisional component symbol / not cross-checked
+JDBG,4,VREF,3V3_BRIDGE,Provisional component symbol / not cross-checked
+R1,1,1,REXT_TOP,Provisional component symbol / not cross-checked
+R1,2,2,GND,Provisional component symbol / not cross-checked
+U4,1,IN,USB_5V,Provisional component symbol / not cross-checked
+U4,2,OUT,DB_5V,Provisional component symbol / not cross-checked
+U4,3,EN,SW_EN_TBD,Provisional component symbol / not cross-checked
+U4,4,GND,GND,Provisional component symbol / not cross-checked
+PS1,1,VIN,USB_5V,Provisional component symbol / not cross-checked
+PS1,2,VOUT,3V3_BRIDGE,Provisional component symbol / not cross-checked
+PS1,3,EN,REG_EN_TBD,Provisional component symbol / not cross-checked
+PS1,4,GND,GND,Provisional component symbol / not cross-checked
+PS2,1,VIN,USB_5V,Provisional component symbol / not cross-checked
+PS2,2,VOUT,1V8_BRIDGE,Provisional component symbol / not cross-checked
+PS2,3,EN,REG_EN_TBD,Provisional component symbol / not cross-checked
+PS2,4,GND,GND,Provisional component symbol / not cross-checked
+PS3,1,VIN,USB_5V,Provisional component symbol / not cross-checked
+PS3,2,VOUT,1V05_BRIDGE,Provisional component symbol / not cross-checked
+PS3,3,EN,REG_EN_TBD,Provisional component symbol / not cross-checked
+PS3,4,GND,GND,Provisional component symbol / not cross-checked
