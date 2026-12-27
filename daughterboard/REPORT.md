@@ -1,6 +1,6 @@
 # FPGA daughterboard Rev 13.2: status report (27 December 2026)
 
-**First schematic draft. Not ready to fabricate.** No layout, simulation or bench test exists. The FPGA choice of lanes and clocks has not been built in Gowin EDA yet, because the licence is still missing.
+**First schematic draft. Not ready to fabricate.** The parts are placed (`Rev13_Daughterboard.kicad_pcb`, see `../layout/README.md`), but nothing is wired. No simulation or bench test exists. The FPGA choice of lanes and clocks has not been built in Gowin EDA yet, because the licence is still missing.
 
 Open `Rev13_Daughterboard.kicad_pro` in KiCad 10, or read `Rev13_Daughterboard_schematic.pdf` (9 pages).
 
@@ -49,7 +49,7 @@ These checks prove that the drawing agrees with itself, not that the circuit wor
 
 ## Open points, most serious first
 1. **PCIe x2 and 10G at the same time is unproven.** It rests on Gowin's IP files. One 10G guide (IPUG1024E) names only the larger GW5AT-60 for this mode, while the data sheet DS981E and the IP file list include this chip. Needs a test build in Gowin EDA.
-2. **Both boards change places in height.** Leia chose a 1.6 mm daughterboard and a taller card, about 20.5 mm (27 December 2026). The daughterboard now sits above the mainboard, outside the laptop. J2 goes on the mainboard's top and P2 on the daughterboard's underside. Parts and pin numbers stay the same: all 60 pads still meet pin to pin, checked with KiCad's two footprints. The enclosure is modelled for this (`../mechanical/README.md`). Room for chips under the daughterboard: 1.2 mm above the mainboard's tongue, about 3.3 mm elsewhere. Nothing has been placed or routed on this basis yet.
+2. **Both boards change places in height.** Leia chose a 1.6 mm daughterboard and a taller card, about 20.5 mm (27 December 2026). The daughterboard now sits above the mainboard, outside the laptop. J2 goes on the mainboard's top and P2 on the daughterboard's underside. Parts and pin numbers stay the same: all 60 pads still meet pin to pin, checked with KiCad's two footprints. The enclosure is modelled for this (`../mechanical/README.md`). Room for chips under the daughterboard: 1.2 mm above the mainboard's tongue, about 3.3 mm elsewhere. All parts are placed within these limits; nothing is wired yet.
 3. **Decoupling is my own choice** (100 nF per supply ball plus 10 uF per rail). Gowin's guides give no values for this package.
 4. **The mainboard does not connect the sidebands yet.** J2 pins for I2C, INT#, UART, WAKE#, USB, power good and GPIO are open there, so the bridge and the RP2040 cannot talk.
 5. **Start-up time.** The FPGA must be loaded before the computer looks for PCIe devices. Whether the bridge waits long enough is not known.
@@ -57,8 +57,8 @@ These checks prove that the drawing agrees with itself, not that the circuit wor
 7. **FPGA pins powered before the core.** 3.3 V reaches the FPGA while its core is off. Check with Gowin that this may last.
 8. **Ripple.** Gowin allows 3 % on the core. The TLV62569 saves power at light load, which raises ripple. Not calculated.
 9. **RP2040 firmware does not exist.** It must switch on the supplies, handle the module and measure current. The current monitor needs an I2C port made from the RP2040's programmable I/O, because both built-in ports are used.
-10. **Space is tight.** The parts need about 710 mm2, against roughly 1,100 mm2 usable on both sides beside the socket (rough estimate). The regulators in SOT-23 are up to 1.45 mm high: they fit under the board, but not above the mainboard's tongue.
-11. The enclosure model still shows the Rev 12 parts U11, U14 and U15. It needs the new part list once parts are placed.
+10. **Space is tight, but all parts fit** (first placement, 27 December 2026). The capacitors cannot sit behind the FPGA because the cage is there: typically 3.2 mm from a supply ball to its nearest capacitor. Whether the board can be wired is not known yet. The regulators in SOT-23 are up to 1.45 mm high: they fit under the board, but not above the mainboard's tongue.
+11. The enclosure model still shows the Rev 12 parts U11, U14 and U15. It needs the new positions from `Rev13_Daughterboard.kicad_pcb`. J4 is now the upright BM06B-SRSS-TB (C160392), 4.25 mm high, because the flat type is too deep for the strip beside the cage.
 12. The 1 uH module filters are smaller than the 4.7 uH I remember from the SFP+ specification, chosen for low voltage loss. Check supply noise.
 13. Y2: pin numbers and pad sizes come from the data sheet, but I assumed the usual counter-clockwise pin order. Compare the footprint with the drawing before layout.
 14. **Cage:** the stock index shows no stock figure for C2897292, so check JLCPCB's page before ordering. Its drawing also forbids parts and traces on the top side under the cage (42.3 x 16.25 mm), apart from the connector.

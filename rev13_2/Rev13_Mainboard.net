@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/leia/Cloude/SFP-Framwork-13/rev13_2/Rev13_Mainboard.kicad_sch")
-		(date "2026-12-27T18:23:47")
+		(date "2026-12-27T19:17:15")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -4531,7 +4531,7 @@
 					(name "A")
 					(pins
 						(pin
-							(num "S1")
+							(num "SH")
 						)
 						(pin
 							(num "A12")
@@ -8295,7 +8295,7 @@
 					(type "passive")
 				)
 				(pin
-					(num "S1")
+					(num "SH")
 					(name "SHIELD")
 					(type "passive")
 				)
@@ -12231,8 +12231,8 @@
 			)
 			(node
 				(ref "J1")
-				(pin "S1")
-				(pinfunction "SHIELD_S1")
+				(pin "SH")
+				(pinfunction "SHIELD_SH")
 				(pintype "passive")
 			)
 			(node

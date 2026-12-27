@@ -74,7 +74,7 @@ for net,l in [('+1V05',[('2.2uF',11,'C'),('10uF',3,'C4'),('220nF',4,'C')]),('+3V
         for _ in range(n):C(S,v,net,'GND',f)
 R(S,'0R','+3V3','+3V3A')
 S='usb4'
-vb={p:'VBUS_5V' for p in ('A4','A9','B4','B9')};g={p:'GND' for p in ('A1','A12','B1','B12','S1')}
+vb={p:'VBUS_5V' for p in ('A4','A9','B4','B9')};g={p:'GND' for p in ('A1','A12','B1','B12','SH')}
 # captive PLUG: crossed relative to the reference receptacle
 J={'A2':'C_URX0+','A3':'C_URX0-','B11':'C_UTX0+','B10':'C_UTX0-','B2':'C_URX1+','B3':'C_URX1-','A11':'C_UTX1+','A10':'C_UTX1-','A5':'CC1','B5':None,'A6':'USB_D+','A7':'USB_D-','B8':'SBU1','A8':'SBU2'}
 add(S,'J1','Connector','USB_C_Plug','Molex 105444','Connector_USB:USB_C_Plug_Molex_105444',{**vb,**g,**J})

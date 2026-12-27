@@ -1,14 +1,16 @@
 # Mainboard Rev 13.2: status report (27 December 2026)
 
-**Not ready to fabricate.** This is a schematic draft that passes KiCad's electrical rules check. No layout, simulation or bench test exists.
+**Not ready to fabricate.** This is a schematic draft that passes KiCad's electrical rules check. The parts are placed (`Rev13_Mainboard.kicad_pcb`, see `../layout/README.md`), but nothing is wired. No simulation or bench test exists.
 
 ## What was checked (KiCad 9.0.3)
 - ERC with `--severity-all`: 0 violations (`ERC.rpt`). The Rev 13.1 file had 81. Rails driven through inductors or connectors carry PWR_FLAG symbols, and most IC signal pins are typed passive, so ERC is a weak test.
 - Exported netlist matches the generator's intended pin/net table (`PIN_NETS.csv`): 0 mismatches, no single-pin nets.
 - U1 has all 273 balls. The Rev 13.1 draft's 232 balls agree with the canmi21 Altium library (ignoring pin number suffixes); the other 41 are NC.
-- After the changes of items 10 and 11, ERC was rerun with KiCad 10.0.9: 0 errors and 80 `lib_symbol_mismatch` warnings, the same 80 as before the changes. They come from newer symbol libraries. `ERC.rpt` is this run. The new netlist matches `PIN_NETS.csv` on every pin.
+- After the changes of items 10 and 11, ERC was rerun with KiCad 10.0.9: 0 errors and 79 `lib_symbol_mismatch` warnings (80 before the J1 fix below). They come from newer symbol libraries. `ERC.rpt` is this run. The new netlist matches `PIN_NETS.csv` on every pin.
 - `gen.py` was updated by hand to match, but cannot be run here: it needs input files from the machine it was written on.
 - Every assigned footprint has pads for its symbol pins. J2 has one since 27 December 2026 (see item 3).
+
+- **Fixed 27 December 2026:** the shield pin of J1 was called S1 in the symbol but SH in the footprint, so the plug's shield had no ground connection. The symbol now uses SH. All 124 parts were compared again: every pad has its pin.
 
 ## Design choices
 Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03 (decoupling, strapping, AC coupling, 220k bleeds, REXT, crystal capacitor, flash pull-ups, VBUS sense divider). Departures:
@@ -27,7 +29,7 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
    - Still open: no PCIe Gen3 rating found for DF40, and the pinout's signal quality is not simulated. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
 4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
 5. **ESD** only on the two transmit pairs, as populated in the reference. None on receive, CC, SBU or D+/D-.
-6. **Size.** Flash is in SOIC-8 and nothing has been placed within 26 x 30 mm.
+6. **Size: all parts fit** (first placement, 27 December 2026), including the SOIC-8 flash. The debug header J3 is too tall for the 1.4 mm under the card lid: leave it out or choose a low one.
 7. Passives and inductors have no orderable part numbers; capacitor DC bias and voltage ratings unchecked.
 8. Flash needs ASM2464PD firmware. Operation with an FPGA endpoint instead of NVMe is untested.
 9. FPGA daughterboard: first schematic draft is in `../daughterboard/` (27 December 2026), with its own open points in `REPORT.md` there. GW5AT lane, clock and resource questions still need a Gowin EDA build.

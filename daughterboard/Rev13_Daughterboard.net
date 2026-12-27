@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/leia/Cloude/SFP-Framwork-13/daughterboard/Rev13_Daughterboard.kicad_sch")
-		(date "2026-12-27T18:50:33")
+		(date "2026-12-27T19:17:22")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -10255,13 +10255,13 @@
 		)
 		(comp
 			(ref "J4")
-			(value "SM06B-SRSS-TB")
-			(footprint "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
+			(value "BM06B-SRSS-TB")
+			(footprint "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical")
 			(fields
 				(field
-					(name "LCSC") "C160405")
+					(name "LCSC") "C160392")
 				(field
-					(name "Footprint") "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
+					(name "Footprint") "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -10276,7 +10276,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C160405")
+				(value "C160392")
 			)
 			(property
 				(name "Sheetname")

@@ -1,4 +1,4 @@
-ERC report (2026-12-27T18:23:50, Encoding UTF8)
+ERC report (2026-12-27T19:30:40, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -134,9 +134,6 @@ Report includes: Errors, Warnings, Exclusions
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(350.52 mm, 44.45 mm): Symbol C3 [C_Small]
-[lib_symbol_mismatch]: Symbol 'USB_C_Plug' doesn't match copy in library 'Connector'
-    ; warning
-    @(88.90 mm, 67.31 mm): Symbol J1 [USB_C_Plug]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(104.14 mm, 140.97 mm): Symbol C49 [C_Small]
@@ -253,7 +250,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /port_debug/
 
- ** ERC messages: 80  Errors 0  Warnings 80
+ ** ERC messages: 79  Errors 0  Warnings 79
 
  ** Ignored checks:
     - Global label only appears once in the schematic

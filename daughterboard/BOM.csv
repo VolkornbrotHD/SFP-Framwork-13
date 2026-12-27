@@ -10,7 +10,7 @@
 "C87,C88","33pF","Capacitor_SMD:C_0402_1005Metric","C1562","2",""
 "FB1-FB8","120R@100MHz 2A","Inductor_SMD:L_0402_1005Metric","C88970","8",""
 "J3","HC-SFP-20P","Connector:Connector_SFP_and_Cage","C2897291","1",""
-"J4","SM06B-SRSS-TB","Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal","C160405","1",""
+"J4","BM06B-SRSS-TB","Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical","C160392","1",""
 "L1-L3","2.2uH","Inductor_SMD:L_1008_2520Metric","C5832372","3",""
 "L4,L5","1uH","Inductor_SMD:L_1008_2520Metric","C5832370","2",""
 "MP1","SFP+ cage HC-SFP-01L","","C2897292","1",""

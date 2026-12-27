@@ -2,7 +2,7 @@
 **Revision 13.2, 27 December 2026. Read this first. Not ready to fabricate.**
 
 ## State in one paragraph
-The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiCad 9.0.3 ERC with `--severity-all` (0 violations). No PCB layout, DRC, SI/PI simulation, firmware test or hardware exists. The daughterboard has no schematic. Details and ranked open items: `rev13_2/REPORT.md`.
+The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiCad 9.0.3 ERC with `--severity-all` (0 violations). The daughterboard has a schematic draft too (`daughterboard/`). Parts are placed on both boards (`layout/README.md`), nothing is wired. No SI/PI simulation, firmware test or hardware exists. Details and ranked open items: `rev13_2/REPORT.md`.
 
 ## User's confirmed decisions (carried over, do not change without asking)
 - Framework Laptop 13 AMD 7040; two-board SFP+ expansion card.
@@ -37,7 +37,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 6. Review U1 footprint (third-party; datasheet asks for 7 x 13 mil oblong pads on outer rows, page 20, including the AA1 note).
 7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
-9. Placement in 26 x 30 mm (flash SOIC-8 may need a smaller package), debug header access, thermal stack. Then route, DRC, SI/PI.
+9. First placement is done for both boards (`layout/`, 27 December 2026). Next: a low debug header, thermal stack, layer build-up and JLCPCB limits. Then route, DRC, SI/PI.
 10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
 
 ## Acceptance criteria not yet met
@@ -46,6 +46,7 @@ Orderable part for every component; J1 and J2 part numbers and orientation prove
 ## Files
 - `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, `POWER_BUDGET.md`, `PARTS_JLCPCB.md`, generator `gen.py` + `parse.py`.
 - `daughterboard/`: FPGA daughterboard KiCad project, `Rev13_Daughterboard_schematic.pdf`, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, generator `gen.py`, `build.sh`, `check.py`.
+- `layout/`: placement scripts, checks, `placement.pdf`. The board files are in the two project folders.
 - `rev13/`, `baseline_rev12/`, `visuals/`, `agent_instructions/`: history from the previous package. `rev13/schematic/` is superseded. Visuals are concept art, not CAD evidence.
 - `handoff/`: this file, the superseded 13.1 handoff, `MANIFEST_SHA256.csv`.
 
