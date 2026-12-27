@@ -25,7 +25,7 @@ except NameError:
 # ---------------------------------------------------------------- parameters
 # status: [F] Framework, [K] KiCad footprint, [G] Gowin UG983, [H] HCTL drawings, [R] repo, [?] unverified
 W = 30.0                 # [R] maximum width in the slot
-FLOOR_BOT, FLOOR = -2.0, 1.0    # [R] 2 mm downward extension; floor just below the mainboard's parts (up to 1.75 mm high)
+FLOOR_BOT, FLOOR = -1.0, 1.0    # 1 mm downward extension (Leia); floor just below the mainboard's parts (up to 1.75 mm high)
 FLOOR_OUT = 2.0                 # floor outside the laptop: thicker, so the pocket is less deep
 MAIN_Z, MAIN_T = 3.05, 0.8      # [F] board height, [R] thickness
 STACK = 1.5                     # DF40C-60 mated height: J2 on the mainboard's top, P2 on the daughterboard's underside
@@ -45,7 +45,13 @@ FRONT = CAGE_REAR - CAGE_L
 CAGE_POST = 3.0                 # [H] post length from the cage seat
 PIN_BELOW = CAGE_POST - DB_T    # untrimmed
 TOP = DB_TOP + MOUTH_HIGH     # underside of the outer lid
-LID_T = 1.5
+LID_T = 1.0                     # both lids: 1 mm aluminium sheet, cut and bent (Leia)
+BEND_R = 1.0                    # inside bend radius
+BEND_K = 0.44                   # neutral line for the flat pattern, ask the sheet metal shop
+RELIEF = 0.6                    # width of the bend relief slots
+CARD_LID_Z = 6.8 - LID_T        # underside of the card lid
+CARD_LID_Y = 0.5                # its front edge
+HOLE_D = 3.0                    # drilled cooling holes in the sides
 TOOL_R = 1.6                    # inside corner radius of the tub, for a 3 mm end mill
 CORNER = 1.5                    # corner chamfer on boards and card lid to clear that radius
 DB_FRONT = CAGE_REAR - (CAGE_L - CAGE_OVER)
@@ -140,7 +146,7 @@ solid = fuse("Tub_outside", [
     box("Outer_body", 0, FRONT, FLOOR_BOT, W, 0.01, TOP)])
 
 rail = rail_tool()
-slots = Part.makeCompound([Part.makeBox(32, 2.5, 5, V(-1, -42.5 + i * 7, DB_TOP + 2)) for i in range(5)])
+slots = Part.makeCompound([Part.makeCylinder(HOLE_D / 2, 32, V(-1, -40.5 + i * 5, DB_TOP + z), V(1, 0, 0)) for i in range(7) for z in (3, 7)])
 usb = capsule(29.6, 33, 8.49, 2.63, USB_Z).fuse(Part.makeBox(8.49, 3.4, 5, V(10.755, 29.6, USB_Z)))
 hollow = fuse("Tub_cavity", [
     box("Slot_cavity_top", 1.5, 1.5, 1.5, 28.5, 30.5, 7),
@@ -150,7 +156,7 @@ hollow = fuse("Tub_cavity", [
     box("Cage_mouth", 15 - MOUTH_W / 2, FRONT - 1, DB_TOP - MOUTH_LOW, 15 + MOUTH_W / 2, FRONT + 5.1, TOP + 1),
     box("Slot_end_step", -1, 28.8, -.01, 31, 33, 0.6),
     feat("USB_C_opening", usb),
-    feat("Cooling_slots", slots)])
+    feat("Cooling_holes", slots)])
 
 inside = fuse("Tub_supports", [
     box("Main_rail_L", 1.4, 8, FLOOR - .01, 3.15, 22, MAIN_Z),
@@ -167,14 +173,17 @@ inside = fuse("Tub_supports", [
     box("Daughter_ledge_R", 27.65, DB_FRONT - .3, FLOOR_OUT - .01, 28.9, -5.6, DB_BOT),
     box("Tongue_support", 11, -29.5, FLOOR_OUT - .01, 19, 1.49, MAIN_Z),
     box("FPGA_heat_block", 11, -29.5, MAIN_Z - .01, 19, -21.5, DB_BOT - FPGA_H - FPGA_PAD),
-    box("Card_lid_post_L", 1.4, 27.0, 0.61, 5.9, 30.6, 5.3),
-    box("Card_lid_post_R", 24.1, 27.0, 0.61, 28.6, 30.6, 5.3),
+    box("Card_lid_post_L", 1.4, 27.0, 0.61, 5.9, 30.6, CARD_LID_Z),
+    box("Card_lid_post_R", 24.1, 27.0, 0.61, 28.6, 30.6, CARD_LID_Z),
     box("Boss_front_L", 1.1, FRONT + 1.1, FLOOR_OUT - .01, 6.1, DB_FRONT - .2, TOP),
     box("Boss_front_R", 23.9, FRONT + 1.1, FLOOR_OUT - .01, 28.9, DB_FRONT - .2, TOP),
     box("Boss_rear_L", 1.1, -5.7, FLOOR_OUT - .01, 6.1, -1.1, TOP),
     box("Boss_rear_R", 23.9, -5.7, FLOOR_OUT - .01, 28.9, -1.1, TOP)])
 
+ledge = Part.makeBox(27, 5, 2, V(1.5, 0.25, CARD_LID_Z))     # the card lid's front edge rests on this step
+ledge = ledge.makeFillet(TOOL_R, [e for e in ledge.Edges if abs(e.Length - 2) < 1e-6 and e.CenterOfMass.y < 1])
 tools = fuse("Tub_finish_cuts", [
+    feat("Card_lid_ledge", ledge),
     feat("Framework_rail_L", rail),
     feat("Framework_rail_R", rail.mirror(V(15, 0, 0), V(1, 0, 0)))]
     + [cyl("Tap_M2_%d" % i, x, y, TOP - 7, TOP + 1, 1.6) for i, (x, y) in enumerate(M2)]
@@ -210,25 +219,33 @@ rounded.Edges = [(i, TOOL_R, TOOL_R) for i in concave_vertical(tub_body.Shape)]
 tub = cut("Tub", rounded, tools)
 
 # ---------------------------------------------------------------------- lids
-usb_lid = capsule(29, 33, 8.49, 2.63, USB_Z)
+# Sheet metal, LID_T thick. The card lid is flat; its tab towards the laptop side is trapped under the outer lid's flap.
 corner_cuts = feat("Card_lid_corner_cuts", Part.makeCompound([
     Part.Face(Part.makePolygon([V(x, y, 3), V(x + sx * CORNER, y, 3), V(x, y + sy * CORNER, 3), V(x, y, 3)])).extrude(V(0, 0, 5))
-    for x, sx in ((1.75, 1), (28.25, -1)) for y, sy in ((1.75, 1), (30.25, -1))]))
-card_lid = cut("Card_lid", fuse("Card_lid_body", [
-    box("Card_lid_plate", 1.75, 1.75, 5.3, 28.25, 30.25, 6.8),
-    box("Card_lid_front_tab", 6.4, -0.8, 5.3, 23.6, 1.8, 6.8),
-    box("Card_lid_usb_tab", 11.005, 30.2, USB_Z, 18.995, 32, 6.8)]),
-    fuse("Card_lid_cuts", [feat("USB_C_opening_lid", usb_lid), corner_cuts]
-         + [cyl("Tool_relief_%d" % i, x + sx * .7 * TOOL_R, y + sy * .7 * TOOL_R, 3, 8, 2 * TOOL_R) for i, (x, y, sx, sy) in enumerate(
-             [(6.4, 1.75, -1, -1), (23.6, 1.75, 1, -1), (11.005, 30.25, -1, 1), (18.995, 30.25, 1, 1)])]
-         + [cyl("Screw_head_pocket_%d" % i, x, y, 5.0, MAIN_Z + MAIN_T + HEAD_H + .3, HEAD_D + .8) for i, (x, y) in enumerate(MB_SCREWS)]
-         + [csk("Csk_M16_%d" % i, x, y, 6.8, 1.5, 3.2, 1.8) for i, (x, y) in enumerate(M16)]))
+    for x, sx in ((1.75, 1), (28.25, -1)) for y, sy in ((CARD_LID_Y, 1), (30.25, -1))]))
+card_body = fuse("Card_lid_body", [
+    box("Card_lid_plate", 1.75, CARD_LID_Y, CARD_LID_Z, 28.25, 30.25, 6.8),
+    box("Card_lid_front_tab", 6.4, -0.8, CARD_LID_Z, 23.6, 1.8, 6.8),
+    box("Card_lid_usb_tab", 11.005, 30.2, CARD_LID_Z, 18.995, 32, 6.8)])
+card_body.Refine = True
+card_lid = cut("Card_lid", card_body, fuse("Card_lid_cuts", [corner_cuts]
+               + [csk("Csk_M16_%d" % i, x, y, 6.8, LID_T, 3.2, 1.8) for i, (x, y) in enumerate(M16)]))
 
-top_lid = cut("Outer_lid", fuse("Outer_lid_body", [
-    box("Outer_lid_plate", 0, FRONT, TOP, W, 0, TOP + LID_T),
-    box("Outer_lid_flap", 6.4, -0.85, 6.85, 23.6, 0, TOP + .01)]),
-    fuse("Outer_lid_cuts", [csk("Csk_M2_%d" % i, x, y, TOP + LID_T, LID_T, 4.0, 2.2)
-                            for i, (x, y) in enumerate(M2)]))
+FLAP = (6.4, 23.6, 6.85)         # x from, x to, lower edge
+bend_o = BEND_R + LID_T
+bend = Part.makeCylinder(bend_o, FLAP[1] - FLAP[0], V(FLAP[0], -bend_o, TOP + LID_T - bend_o), V(1, 0, 0))
+bend = bend.cut(Part.makeCylinder(BEND_R, 40, V(0, -bend_o, TOP + LID_T - bend_o), V(1, 0, 0)))
+bend = bend.common(Part.makeBox(40, bend_o, bend_o, V(0, -bend_o, TOP + LID_T - bend_o)))
+top_body = fuse("Outer_lid_body", [
+    box("Outer_lid_plate", 0, FRONT, TOP, W, -bend_o, TOP + LID_T),
+    box("Outer_lid_ear_L", 0, -bend_o - .5, TOP, FLAP[0] - RELIEF, 0, TOP + LID_T),
+    box("Outer_lid_ear_R", FLAP[1] + RELIEF, -bend_o - .5, TOP, W, 0, TOP + LID_T),
+    feat("Outer_lid_bend", bend),
+    box("Outer_lid_flap", FLAP[0], -LID_T, FLAP[2], FLAP[1], 0, TOP + LID_T - bend_o)])
+top_body.Refine = True
+top_lid = cut("Outer_lid", top_body, fuse("Outer_lid_cuts", [
+    csk("Csk_M2_%d" % i, x, y, TOP + LID_T, LID_T, 4.0, 2.2) for i, (x, y) in enumerate(M2)]
+    + [box("Bend_relief_%d" % i, x, -bend_o - .5, TOP - 1, x + RELIEF, 1, TOP + 3) for i, x in enumerate((FLAP[0] - RELIEF, FLAP[1]))]))
 
 # -------------------------------------------------------------------- boards
 y0, ysh = 1.6, 28.5      # plug shoulder of the board, [R]
@@ -424,7 +441,7 @@ for key, pts in (("MB", main_pts), ("DB", db_pts)):
     o = BOARDS[key]["outline"]
     far = max(min(math.dist(a, b) for b in o) for a in pts)
     log.append("%s outline: enclosure and KiCad corners differ by at most %.3f mm, thickness %.2f" % (key, far, BOARDS[key]["thickness"]))
-log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-0.85 - CAGE_REAR))
+log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-LID_T - CAGE_REAR))
 log.append("lower mainboard into tub, worst overlap %.4f mm3" % sweep(M, [tub.Shape], 19))
 log.append("lower daughterboard onto mainboard, worst overlap %.4f mm3" % sweep(D, [tub.Shape] + M, 14))
 log.append("lower card lid, worst overlap %.4f mm3" % sweep([card_lid.Shape], [tub.Shape] + D + M, 8))
@@ -465,6 +482,33 @@ doc.saveAs(os.path.join(OUT, "SFP_Card_Enclosure.FCStd"))
 for o in (tub, card_lid, top_lid):
     Part.export([o], os.path.join(OUT, o.Name + ".step"))
     o.Shape.exportStl(os.path.join(OUT, o.Name + ".stl"), 0.02)
+
+
+def dxf(name, outline, holes, bends=()):
+    """Flat pattern: outline and holes on layer CUT, bend lines on layer BEND. mm, seen from outside."""
+    e = []
+    for a, b in zip(outline, outline[1:] + outline[:1]):
+        e += ["0", "LINE", "8", "CUT", "10", "%.4f" % a[0], "20", "%.4f" % a[1], "11", "%.4f" % b[0], "21", "%.4f" % b[1]]
+    for x, y, d in holes:
+        e += ["0", "CIRCLE", "8", "CUT", "10", "%.4f" % x, "20", "%.4f" % y, "40", "%.4f" % (d / 2)]
+    for a, b in bends:
+        e += ["0", "LINE", "8", "BEND", "10", "%.4f" % a[0], "20", "%.4f" % a[1], "11", "%.4f" % b[0], "21", "%.4f" % b[1]]
+    with open(os.path.join(OUT, name), "w") as f:
+        f.write("\n".join(["0", "SECTION", "2", "HEADER", "9", "$INSUNITS", "70", "4", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"] + e + ["0", "ENDSEC", "0", "EOF"]) + "\n")
+
+
+c = CORNER
+dxf("Card_lid_flat.dxf",
+    [(1.75 + c, CARD_LID_Y), (6.4, CARD_LID_Y), (6.4, -.8), (23.6, -.8), (23.6, CARD_LID_Y), (28.25 - c, CARD_LID_Y), (28.25, CARD_LID_Y + c), (28.25, 30.25 - c),
+     (28.25 - c, 30.25), (18.995, 30.25), (18.995, 32), (11.005, 32), (11.005, 30.25), (1.75 + c, 30.25), (1.75, 30.25 - c), (1.75, CARD_LID_Y + c)],
+    [(x, y, 1.8) for x, y in M16])
+arc = math.pi / 2 * (BEND_R + BEND_K * LID_T)
+flat_end = -bend_o + arc + (TOP + LID_T - bend_o - FLAP[2])
+yr = -bend_o - .5
+dxf("Outer_lid_flat.dxf",
+    [(0, FRONT), (W, FRONT), (W, 0), (FLAP[1] + RELIEF, 0), (FLAP[1] + RELIEF, yr), (FLAP[1], yr), (FLAP[1], flat_end), (FLAP[0], flat_end),
+     (FLAP[0], yr), (FLAP[0] - RELIEF, yr), (FLAP[0] - RELIEF, 0), (0, 0)],
+    [(x, y, 2.2) for x, y in M2], [((FLAP[0], -bend_o + arc / 2), (FLAP[1], -bend_o + arc / 2))])
 # the small resistors, capacitors, coils and diodes stay out of the STEP file, it would be 14 MB with them
 Part.export([o for o in FINAL if o.Name not in epart or epart[o.Name]["ref"].rstrip("0123456789") not in ("R", "C", "L", "FB", "D")],
             os.path.join(OUT, "SFP_Card_Assembly.step"))

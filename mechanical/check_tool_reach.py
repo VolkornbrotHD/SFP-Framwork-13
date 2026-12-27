@@ -1,4 +1,4 @@
-"""Can a flat 3 mm end mill coming straight down cut each part? Height map test on the STL files.
+"""Can a flat 3 mm end mill coming straight down cut the tub? Height map test on the STL files.
 Holes (taps, countersinks) and side features (rails, latch pockets, cooling slots) are separate setups."""
 import os, re
 import numpy as np
@@ -42,7 +42,7 @@ def morph(H, f):
     return O
 
 
-for f, flip in (('Tub', 0), ('Tub', 1), ('Card_lid', 0), ('Card_lid', 1), ('Outer_lid', 0), ('Outer_lid', 1)):
+for f, flip in (('Tub', 0), ('Tub', 1)):     # the lids are sheet metal
     T = tris(os.path.join(HERE, f + '.stl')) * (np.array([-1, 1, -1]) if flip else 1)
     X, Y, H = hmap(T)
     left = morph(morph(H, np.maximum), np.minimum) - H
