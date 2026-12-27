@@ -6,14 +6,15 @@
 - ERC with `--severity-all`: 0 violations (`ERC.rpt`). The Rev 13.1 file had 81. Rails driven through inductors or connectors carry PWR_FLAG symbols, and most IC signal pins are typed passive, so ERC is a weak test.
 - Exported netlist matches the generator's intended pin/net table (`PIN_NETS.csv`): 0 mismatches, no single-pin nets.
 - U1 has all 273 balls. The Rev 13.1 draft's 232 balls agree with the canmi21 Altium library (ignoring pin number suffixes); the other 41 are NC.
-- After the J2 change, ERC was rerun with KiCad 10.0.8: 0 errors and 80 `lib_symbol_mismatch` warnings, the same 80 as before the change. They come from newer symbol libraries. `ERC.rpt` is still the 9.0.3 run.
+- After the changes of items 10 and 11, ERC was rerun with KiCad 10.0.9: 0 errors and 80 `lib_symbol_mismatch` warnings, the same 80 as before the changes. They come from newer symbol libraries. `ERC.rpt` is this run. The new netlist matches `PIN_NETS.csv` on every pin.
+- `gen.py` was updated by hand to match, but cannot be run here: it needs input files from the machine it was written on.
 - Every assigned footprint has pads for its symbol pins. J2 has one since 27 December 2026 (see item 3).
 
 ## Design choices
 Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03 (decoupling, strapping, AC coupling, 220k bleeds, REXT, crystal capacitor, flash pull-ups, VBUS sense divider). Departures:
-- Regulators are my substitutes: TLV62569 (3V3, 1V8) and TPS62823 (1V05). Feedback values assume a 0.6 V reference; **check against TI datasheets**, along with inductors and capacitors.
+- Regulators are my substitutes: TLV62569 (3V3, 1V9) and TPS62823 (1V05). Feedback values assume a 0.6 V reference; **check against TI datasheets**, along with inductors and capacitors.
 - Core rail set to 1.05 V per datasheet Rev 0.2. The reference sheet labels it VDD095; confirm which applies to your silicon and firmware.
-- Sequencing: 3V3 starts first and enables 1V8 and 1V05. Not simulated or measured.
+- Sequencing: 3V3 starts first and enables 1V9 and 1V05. Not simulated or measured.
 - Daughterboard 5 V goes through a TPS2069C switch (1.5 A class), enabled by HDDPC.
 - **J1 is a plug, the reference uses a receptacle, so TX/RX and SBU are crossed** relative to the reference. CC1 to A5, CC2 open. This is my reading of Type-C cable wiring and needs independent review. The Rev 13.1 SBU assignment was the other way round.
 
@@ -32,8 +33,8 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 9. FPGA daughterboard schematic does not exist yet; GW5AT lane, clock and resource questions remain open.
 
 ### From ASM2464PD datasheet Rev 0.4 (added 27 December 2026)
-The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023 ([unofficial copy](https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/2213192675579/file/subPdf_866954_378961_20240708-204655098.pdf), sections 5 and 6.2) changes two things. Nothing has been changed in the schematic yet.
+The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023 ([unofficial copy](https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/2213192675579/file/subPdf_866954_378961_20240708-204655098.pdf), sections 5 and 6.2) changes two things. Both are now in the schematic.
 
-10. **Bridge 1.8 V rail (VCCL) is set too low. Fix before layout.** Rev 0.4 asks for 1.85 / 1.90 / 1.95 V (min / typ / max); the design gives 1.80 V. Changing R14 from 200k to 215k, with R15 at 100k, gives 1.89 V. Use 0.1 % resistors: the TLV62569's own 2 % tolerance then gives 1.85 to 1.93 V, while 1 % resistors could reach 1.83 to 1.95 V and miss the minimum. Core rail unchanged at 1.05 V.
-11. **D1 goes against the datasheet.** Rev 0.4 says not to use a multi-line ESD package on the USB4 pairs, to limit crosstalk. D1 is a four-channel part, taken from the reference design. Candidate: four single-channel TPD1E01B04DPLR (JLCPCB C1972949, 8,335 in the unofficial index), one per transmit line. Fit and capacitance limits not checked.
+10. **Bridge VCCL rail: fixed 27 December 2026.** Rev 0.4 asks for 1.85 / 1.90 / 1.95 V (min / typ / max); the design gave 1.80 V. R14 is now 39k and R15 18k, both 0.1 % (0402, JLCPCB C852754 and C852579), which gives 1.90 V. With the TLV62569's 2 % feedback tolerance that is about 1.86 to 1.94 V. The rail is now called +1V9. Not measured; ripple and load steps are not included.
+11. **ESD parts: fixed 27 December 2026.** Rev 0.4 says not to use a multi-line ESD package on the USB4 pairs. The four-channel D1 is replaced by four single TPD1E01B04DPLR (D1 to D4, JLCPCB C1972949), one per transmit line: 0.18 pF typical, 0.20 pF maximum, 3.6 V working voltage. The footprint is drawn from TI's land pattern. Rev 0.4's capacitance limit for these lines is not checked.
 12. **10G on the GW5AT-15 MG132 needs confirming with Gowin.** Datasheet DS981-1.1.3E allows up to 10.3125 Gbit/s for wire-bond packages in both speed grades (table 3-47), and MG132 is wire-bond with four transceivers. That is exactly the 10GBASE-R rate, with no margin, and for on-board links only. An older Chinese DS981 (1.0.7, table 3-41, reported by the research thread) limits wire-bond parts to 8 Gbit/s. The June 2026 version is newer and names the higher rate, so 10G looks allowed, but ask Gowin before layout.

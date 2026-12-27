@@ -50,11 +50,11 @@ def u1sym():
     return out
 # ---- parts: ref,lib,name,value,footprint,{pin:net},unit
 sheets={k:[] for k in ('bridge_signals','bridge_power','usb4','power','port_debug')}
-def add(sh,ref,lib,name,val,fp,nets,unit=1,dnp=False):sheets[sh].append((ref,lib,name,val,fp,nets,unit,dnp))
+def add(sh,ref,lib,name,val,fp,nets,unit=1,dnp=False,lcsc=None):sheets[sh].append((ref,lib,name,val,fp,nets,unit,dnp,lcsc))
 cnt={}
 def nxt(p):cnt[p]=cnt.get(p,0)+1;return f'{p}{cnt[p]}'
-F={'R':'Resistor_SMD:R_0201_0603Metric','C':'Capacitor_SMD:C_0201_0603Metric','C4':'Capacitor_SMD:C_0402_1005Metric','C6':'Capacitor_SMD:C_0603_1608Metric'}
-def R(sh,v,a,b):add(sh,nxt('R'),'Device','R_Small',v,F['R'],{'1':a,'2':b})
+F={'R':'Resistor_SMD:R_0201_0603Metric','R4':'Resistor_SMD:R_0402_1005Metric','C':'Capacitor_SMD:C_0201_0603Metric','C4':'Capacitor_SMD:C_0402_1005Metric','C6':'Capacitor_SMD:C_0603_1608Metric'}
+def R(sh,v,a,b,f='R',lcsc=None):add(sh,nxt('R'),'Device','R_Small',v,F[f],{'1':a,'2':b},lcsc=lcsc)
 def C(sh,v,a,b,f='C'):add(sh,nxt('C'),'Device','C_Small',v,F[f],{'1':a,'2':b})
 sig={'PERST0#':'PERST#','REXT':'REXT','SPI_CS#':'FLASH_CS#','SPI_CLK':'FLASH_SCK','SPI_DO':'FLASH_MOSI','SPI_DI':'FLASH_MISO','XI':'XTAL_XI','XO':'XTAL_XO','UART_TX':'UART_TX','UART_RX':'UART_RX','VBUS':'VBUS_SENSE','CC1':'CC1','CC2':None,'UDP':'USB_D+','UDM':'USB_D-','SBU1':'SBU1','SBU2':'SBU2','RST#':'RST#','TEST_EN':'TEST_EN','HDDPC':'DB_PWR_EN','GPIO8':'CLKREQ_SOC','REFCLKP0':'REFCLK+','REFCLKN0':'REFCLK-'}
 for l in range(4):
@@ -65,11 +65,11 @@ for l in range(2):
         s='+' if p=='P' else '-';sig[f'UTX{p}{l}']=f'UTX{l}{s}';sig[f'URX{p}{l}']=f'URX{l}{s}'
 add('bridge_signals','U1','Rev13','ASM2464PD','ASM2464PD','Rev13:ASM2464PD_BGA273',{b:sig.get(ball[b]) for b in units[0]},1)
 add('bridge_signals','U1','Rev13','ASM2464PD','ASM2464PD','Rev13:ASM2464PD_BGA273',{b:None for b in units[1]},2)
-rail={'VDD':'+1V05','VCCL':'+1V8','VCCH':'+3V3','VCCA33':'+3V3A','GND':'GND','GNDA':'GND'}
+rail={'VDD':'+1V05','VCCL':'+1V9','VCCH':'+3V3','VCCA33':'+3V3A','GND':'GND','GNDA':'GND'}
 add('bridge_power','U1','Rev13','ASM2464PD','ASM2464PD','Rev13:ASM2464PD_BGA273',{b:rail[ball[b]] for b in units[2]},3)
 add('bridge_power','U1','Rev13','ASM2464PD','ASM2464PD','Rev13:ASM2464PD_BGA273',{b:'GND' for b in units[3]},4)
 S='bridge_power'
-for net,l in [('+1V05',[('2.2uF',11,'C'),('10uF',3,'C4'),('220nF',4,'C')]),('+3V3',[('2.2uF',4,'C'),('10uF',2,'C4'),('220nF',4,'C')]),('+1V8',[('2.2uF',11,'C'),('10uF',3,'C4')]),('+3V3A',[('22uF',1,'C6'),('220nF',1,'C')])]:
+for net,l in [('+1V05',[('2.2uF',11,'C'),('10uF',3,'C4'),('220nF',4,'C')]),('+3V3',[('2.2uF',4,'C'),('10uF',2,'C4'),('220nF',4,'C')]),('+1V9',[('2.2uF',11,'C'),('10uF',3,'C4')]),('+3V3A',[('22uF',1,'C6'),('220nF',1,'C')])]:
     for v,n,f in l:
         for _ in range(n):C(S,v,net,'GND',f)
 R(S,'0R','+3V3','+3V3A')
@@ -82,24 +82,24 @@ for l in range(2):
     for s in '+-':
         C(S,'220nF',f'UTX{l}{s}',f'C_UTX{l}{s}');C(S,'330nF',f'URX{l}{s}',f'C_URX{l}{s}')
         R(S,'220k',f'C_UTX{l}{s}','GND');R(S,'220k',f'C_URX{l}{s}','GND')
-add(S,nxt('D'),'Power_Protection','TPD4E02B04DQA','TPD4E02B04','Package_SON:USON-10_2.5x1.0mm_P0.5mm',{'1':'C_UTX0+','2':'C_UTX0-','4':'C_UTX1+','5':'C_UTX1-','3':'GND','8':'GND','6':None,'7':None,'9':None,'10':None})
+for n in ('C_UTX0+','C_UTX0-','C_UTX1+','C_UTX1-'):add(S,nxt('D'),'Device','D_TVS','TPD1E01B04DPLR','Rev13:TPD1E01B04_DPL_X2SON-2',{'1':n,'2':'GND'},lcsc='C1972949')
 C(S,'220pF','CC1','GND');R(S,'4k7','VBUS_5V','VBUS_SENSE');R(S,'10k','VBUS_SENSE','GND');C(S,'1uF','VBUS_SENSE','GND','C4')
 for _ in range(2):C(S,'100nF','VBUS_5V','GND')
 S='power'
-def buck(u,lib,name,pins,lv,out,rt,rb,en):
+def buck(u,lib,name,pins,lv,out,rt,rb,en,f='R',lc=(None,None)):
     sw=out+'_SW';fb=out+'_FB'
     add(S,u,lib,name,name,None,{k:{'VIN':'VBUS_5V','EN':en,'SW':sw,'FB':fb,'GND':'GND','PGND':'GND','AGND':'GND','PG':None,'NC':None}[v] for k,v in pins.items()})
     add(S,nxt('L'),'Device','L_Small',lv,'Inductor_SMD:L_1008_2520Metric',{'1':sw,'2':out})
-    R(S,rt,out,fb);R(S,rb,fb,'GND');C(S,'10uF','VBUS_5V','GND','C6');C(S,'22uF',out,'GND','C6');C(S,'22uF',out,'GND','C6')
+    R(S,rt,out,fb,f,lc[0]);R(S,rb,fb,'GND',f,lc[1]);C(S,'10uF','VBUS_5V','GND','C6');C(S,'22uF',out,'GND','C6');C(S,'22uF',out,'GND','C6')
 t={'4':'VIN','1':'EN','2':'GND','3':'SW','5':'FB'};v={'7':'VIN','1':'EN','8':'PG','5':'PGND','3':'AGND','4':'NC','6':'SW','2':'FB'}
 buck('U2','Regulator_Switching','TLV62569DBV',t,'2.2uH','+3V3','453k','100k','EN_3V3')
-buck('U3','Regulator_Switching','TLV62569DBV',t,'2.2uH','+1V8','200k','100k','EN_SEQ')
+buck('U3','Regulator_Switching','TLV62569DBV',t,'2.2uH','+1V9','39k 0.1%','18k 0.1%','EN_SEQ','R4',('C852754','C852579'))
 buck('U4','Regulator_Switching','TPS62823DLC',v,'1uH','+1V05','75k','100k','EN_SEQ')
 R(S,'100k','VBUS_5V','EN_3V3');R(S,'10k','+3V3','EN_SEQ')
 add(S,'U5','Power_Management','TPS2069CDBV','TPS2069C',None,{'5':'VBUS_5V','4':'DB_PWR_EN','2':'GND','3':None,'1':'DB_5V'})
 R(S,'1k','DB_PWR_EN','GND');C(S,'10uF','DB_5V','GND','C6');C(S,'100nF','VBUS_5V','GND')
 R(S,'100k','+3V3','RST#');C(S,'1uF','RST#','GND','C4');R(S,'0R','+3V3','DB_3V3')
-for i,n in enumerate(['VBUS_5V','GND','+3V3','+1V8','+1V05','+3V3A']):add(S,f'#FLG0{i+1}','power','PWR_FLAG','PWR_FLAG','',{'1':n})
+for i,n in enumerate(['VBUS_5V','GND','+3V3','+1V9','+1V05','+3V3A']):add(S,f'#FLG0{i+1}','power','PWR_FLAG','PWR_FLAG','',{'1':n})
 S='port_debug'
 j2={r['Physical pin']:r['Assigned net'] for r in csv.DictReader(open('/w/p/rev13/schematic/PIN_AUDIT.csv',encoding='utf-8-sig')) if r['Reference']=='J2'}
 keep={'J2_CLKREQ#':'CLKREQ#'}
@@ -137,7 +137,7 @@ def label(n,x,y,a,k):
 G=2.54;snap=lambda v:round(v/1.27)*1.27
 for page,(sh,parts) in enumerate(sheets.items(),2):
     body=[];x=60.96;y=30.48;rowh=0;mine={}
-    for ref_,lib,name,val,fp,nets,unit,dnp in parts:
+    for ref_,lib,name,val,fp,nets,unit,dnp,lcsc in parts:
         s=getsym(lib,name);mine[f'{lib}:{name}']=s;P=list(pinsof(s,unit))
         if fp is None:fp=prop(s,'Footprint')
         xs=[p[1] for p in P];ys=[p[2] for p in P]
@@ -151,7 +151,8 @@ for page,(sh,parts) in enumerate(sheets.items(),2):
         tx,ty,ty2=(cx+2,cy-1.2,cy+1.2) if two else (cx,cy-max(ys)-7,cy-max(ys)-4.5)
         just='(effects (justify left))' if two else ''
         ip=f'(instances (project "Rev13_Mainboard" (path "/{root}/{uid("s",sh)}" (reference {Q(ref_)}) (unit {unit}))))'
-        body.append(f'(symbol (lib_id "{lib}:{name}") (at {cx:.2f} {cy:.2f} 0) (unit {unit}) (in_bom yes) (on_board yes) (dnp no) (uuid "{uid(ref_,unit)}") (property "Reference" {Q(ref_)} (at {tx:.2f} {ty:.2f} 0) {just}) (property "Value" {Q(val)} (at {tx:.2f} {ty2:.2f} 0) {just}) (property "Footprint" {Q(fp)} (at {cx:.2f} {cy:.2f} 0) (effects (hide yes))) {ip})')
+        lc=f'(property "LCSC" "{lcsc}" (at {cx:.2f} {cy:.2f} 0) (effects (hide yes))) ' if lcsc else ''
+        body.append(f'(symbol (lib_id "{lib}:{name}") (at {cx:.2f} {cy:.2f} 0) (unit {unit}) (in_bom yes) (on_board yes) (dnp no) (uuid "{uid(ref_,unit)}") (property "Reference" {Q(ref_)} (at {tx:.2f} {ty:.2f} 0) {just}) (property "Value" {Q(val)} (at {tx:.2f} {ty2:.2f} 0) {just}) (property "Footprint" {Q(fp)} (at {cx:.2f} {cy:.2f} 0) (effects (hide yes))) {lc}{ip})')
         done=set()
         for num,px,py,a in P:
             n=nets[num];X=cx+px;Y=cy-py;audit.append((ref_,num,val,n or 'NO CONNECT'))
