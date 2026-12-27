@@ -11,7 +11,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 60-pin flex/mezzanine interface proposed; parts not chosen.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
-- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks, which need a separate 2.5G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a).
+- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks, which need a separate 2.5G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), and RJ45 10GBASE-T copper modules (section 5b).
 - No hot-swapping the daughterboard. Physical debug connector reachable with top lid removed and PCB still in the tub.
 - Compact, but reliability, assembly and clearances come first.
 - User cannot install software on their PC: always give a legible PDF plus editable KiCad source.
@@ -24,7 +24,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 121 components; all have footprints with matching pads except J2.
 
 ## Next work, in order
-1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3 needs 3 A. Follow up its section 6: real FPGA power, DAC signal quality, a way to report 1.5 A or 3 A over J2, and a better 5 V switch.
+1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3 and RJ45 copper need 3 A. Follow up its section 6: real FPGA power, DAC signal quality, a way to report 1.5 A or 3 A over J2, and a better 5 V switch.
 2. Inrush limiting on 5 V. Read `ASM2464PD_VBUS_Current_Peak_Improvement_0828.pdf` (not read yet).
 3. Review J1 wiring against the USB Type-C spec and `ASM2464PD_Type_C_PCB_guideline_R100.pdf` (not read yet).
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).
