@@ -14,6 +14,7 @@
 | `SFP_Card_Assembly.step` | Everything together, without the small resistors, capacitors, coils and diodes |
 | `read_boards.py`, `board_parts.json` | Part positions from the two KiCad boards. Run the script with `/usr/bin/python3` after moving parts, then `build_enclosure.py` |
 | `build_enclosure.py` | Builds all of the above; parameters at the top. **Overwrites the files here** |
+| `render/` | Renderings of the card and the scripts for them: `export_parts.py` (in FreeCAD), then `render.sh` (KiCad and Blender). The lid screws and their hexagon sockets are drawn only for the pictures |
 | `check_tool_reach.py` | Tests whether a 3 mm end mill reaches everything from above and below |
 | `fit_check.txt` | Overlap, assembly and gap checks from the last build |
 
@@ -66,8 +67,8 @@ Chosen by Leia: HCTL HC-SFP-01L (JLCPCB/LCSC C2897292) with connector HC-SFP-20P
 - Mainboard top parts at most 1.6 mm high. The debug header J3 is not fitted for this reason.
 
 ## Electronic parts
-All 293 fitted parts of both KiCad boards are in the model, in the groups `Parts_mainboard` and `Parts_daughterboard`. Test points are left out because they are flat.
-- 282 parts use KiCad's own 3D models. These are generic package shapes, not the exact part ordered. The checks use the larger of the model's height and the height in `layout/board_tools.py`.
+All 305 fitted parts of both KiCad boards are in the model, in the groups `Parts_mainboard` and `Parts_daughterboard`. Test points are left out because they are flat.
+- 294 parts use KiCad's own 3D models. These are generic package shapes, not the exact part ordered. The checks use the larger of the model's height and the height in `layout/board_tools.py`.
 - Plain blocks: ASM2464PD, GW5AT-15, the oscillator, four ESD diodes, the DF40 pair (one block for both halves), the cage, its 20-pin connector and the USB-C plug.
 - Parts marked DNP in KiCad are left out: J3 on the mainboard, R2, R3 and R4 on the daughterboard.
 - **Debug header J3 on the mainboard is not fitted** (Leia, 27 December 2026; marked DNP in KiCad). Its pins would hit the card lid. Its holes stay usable with the lid off.

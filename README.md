@@ -4,6 +4,35 @@ An expansion card for the Framework Laptop 13 (AMD 7040) with an SFP+ socket for
 
 > **Status, 27 December 2026: Rev 13.2, not ready to order.** The schematics are drafts that nobody has reviewed. Both boards have their parts placed, but no wiring. There is no firmware, no simulation and no hardware yet. Only the test adapter is wired.
 
+![Rendering of the closed card, SFP+ side](mechanical/render/assembled_front.jpg)
+
+*Rendering of the planned card, not a photo. Nothing has been built yet except a plastic test print of the case.*
+
+> **Mainly made by AI.** Most of this project (schematics, part placement, case, scripts, documents and these pictures) was done by Claude, an AI made by Anthropic. Leia sets the goals and makes the decisions. Nobody has reviewed the electronics yet, so expect mistakes.
+
+## Criticism wanted
+**Please tell me what is wrong and what I can improve.** Technical criticism is very welcome, and so are small remarks. Open an issue in this repository, and say which file or part you mean.
+
+The points where a second opinion helps most:
+- **10G on this FPGA:** the GW5AT-15 in the MG132 package is specified up to 10.3125 Gbit/s, exactly what 10G needs. Is that realistic, and can it run PCIe x2 at the same time?
+- **USB4 side:** the wiring of the USB-C plug, and using the ASM2464PD with an FPGA instead of an SSD.
+- **Power:** the budget of 5 V at 1.5 A, the regulators, the start-up current and the capacitors.
+- **Board-to-board connector:** PCIe Gen3 through the Hirose DF40.
+- **Case:** cooling, making the tub on a CNC mill, and the bent lids.
+
+The known problems are listed in the reports of the [mainboard](rev13_2/REPORT.md), the [daughterboard](daughterboard/REPORT.md) and the [case](mechanical/README.md).
+
+## Pictures
+All of these are renderings of the 3D model. The boards have their parts, but no wiring yet.
+
+| Laptop side with the USB-C plug | Open, without lids and SFP+ cage |
+|---|---|
+| ![Rendering of the closed card, laptop side](mechanical/render/assembled_back.jpg) | ![Rendering of the open card](mechanical/render/open.jpg) |
+
+<img src="mechanical/render/exploded.jpg" alt="Rendering of the card taken apart" width="520">
+
+From top to bottom: outer lid, thermal pad, SFP+ cage and card lid, daughterboard, mainboard, thermal pads, aluminium tub.
+
 ![Both boards with their parts, not wired](layout/placement.png)
 
 ## How it works
@@ -18,15 +47,13 @@ An expansion card for the Framework Laptop 13 (AMD 7040) with an SFP+ socket for
 
 The card is 30 mm wide, 83.7 mm long without the plug, and 18.95 mm high outside the laptop. The case is an aluminium tub with two sheet metal lids.
 
-![Case](mechanical/enclosure_overview.png)
-
 ## Where things stand
 | Part | Done | Missing |
 |---|---|---|
 | Mainboard | Schematic draft, 136 parts placed | Review, wiring |
 | Daughterboard | Schematic draft, 188 parts placed | Gowin test build, review, wiring |
 | Test adapter | Wired, JLCPCB files made | Tidy the printed labels, check part rotations, order |
-| Case | Modelled with all parts, first test print fits the slot | Final part positions, heat check |
+| Case | Modelled with all parts, first test print fits the slot but is a bit loose | Final part positions, heat check |
 | Firmware and FPGA design | Nothing | Everything |
 
 ## What comes next
