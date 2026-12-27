@@ -4,7 +4,7 @@
 
 This is a paper estimate. Nothing was measured. The FPGA figure is an allowance, not a datasheet value, and it decides how much margin there really is.
 
-Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors.
+Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors, plus the FS GPON sticks Leia already owns (section 5a).
 
 ## 1. What the laptop supplies
 
@@ -61,18 +61,19 @@ So on a 1.5 A port, **start the module first and load the FPGA 500 ms later**. I
 | Active DAC, AOC | not checked | Supported if the module declares class 1 or 2 |
 | Any class 3 module | up to 2.0 W | Only when 3 A is confirmed |
 | 10GBASE-T copper (RJ45) | often 2.5 W, some up to 2.7 W [9] | **Left out** |
-| GPON / XGS-PON sticks | no figure found | **Left out for now.** They were wanted in the rev 12 handoff, so this needs confirming |
+| FS GPON stick (GPON-ONU-34-20BI) | 2 W, 600 mA [13] | Wanted. Treat as class 3 although it does not declare it. See section 5a |
+| XGS-PON sticks | not checked | Left out |
 
 Size the 3.3 V module supply, load switch and filter for class 3 (at least 1.4 A peak). Firmware then decides what may be switched on.
 
 ## 5. What "any vendor" needs
 
 **Hardware (daughterboard)**
-- A separate I2C bus from the MCU to the module only. Modules always use 0x50 and 0x51 (A0h and A2h) [4]. Run it at 100 kHz, the speed every module must handle without clock stretching.
+- A separate I2C bus from the MCU to the module only. Modules always use 0x50 and 0x51 (A0h and A2h) [4]. The standard requires every module to handle 100 kHz without clock stretching, but the FS GPON stick allows only 80 kHz [13]. Run it at 50 kHz.
 - I2C pull-ups to the module's 3.3 V: at most 8 kOhm at 100 kHz and 100 pF [4]; 4.7 kOhm is a sensible start.
 - Host pull-ups on Tx_Fault and Rx_LOS (open collector [4]) and on Mod_ABS (grounded inside the module).
 - Tx_Disable is pulled up inside the module, so **the laser stays off until the card pulls the pin low**.
-- RS0 and RS1 driven by the MCU, not left open.
+- RS0 (pin 7) and RS1 (pin 9) controlled by the MCU through series resistors, never hard-driven or tied: the FS GPON stick uses pin 9 as an output and pin 7 for another purpose (section 5a).
 - A switched 3.3 V supply for the module, within 3.135 to 3.465 V at the connector [4], with VccT and VccR rising within 100 ms of each other.
 - No signal may exceed the module supply by more than 0.5 V [4]. Do not drive pins into an unpowered module.
 
@@ -81,8 +82,24 @@ Size the 3.3 V module supply, load switch and filter for class 3 (at least 1.4 A
 2. Power class is in A0h byte 64: bit 1 is class 2, bit 5 is class 3, bit 6 is above that [10].
 3. If the budget allows, set A2h byte 118 bit 0 to enable class 2 or 3. If not, leave the module in 1 W mode and report why.
 4. Byte 8 tells cables apart: bit 2 is a passive cable, bit 3 an active one [10]. Use it to choose transmitter and receiver settings.
-5. **No vendor lock:** never accept or reject on vendor name, part number or vendor code. Log them only. A bad checksum gives a warning, not a refusal. If the ID cannot be read, treat the module as class 1.
-6. The link runs at 10G only. 1G modules would need a separate FPGA mode, which is not planned.
+5. **No vendor lock:** never accept or reject on vendor name, part number or vendor code. Log them only. A bad checksum gives a warning, not a refusal. If the ID cannot be read, treat the module as class 1, but keep retrying for 90 s, because GPON sticks start slowly.
+6. The first FPGA design runs at 10G only. GPON sticks need the second mode in section 5a. Ordinary 1G modules are not planned.
+
+## 5a. FS GPON stick
+
+Based on FS's data sheet for the GPON-ONU-34-20BI [13] and the hack-gpon page for the same stick [14]. **Which exact stick Leia has is not confirmed.** hack-gpon says newer FS versions use a different chip, so check the label first.
+
+| Topic | Finding | What the card must do |
+|---|---|---|
+| Power | 2 W, 600 mA | Needs 3 A by the worst-case budget. On 1.5 A it fits at 1.41 A only if the FPGA stays at or below 1.1 W, which is plausible at the lower link speed but unproven |
+| Declared class | ID byte 64 is 0, which reads as class 1 (1 W) | Do not trust the declared class. Keep a small list of known power exceptions by part number. It only raises the budget and never blocks a module |
+| Link speed | 2.5G HSGMII by default, 1G SGMII selectable [14]. **Not 10G** | A second FPGA mode, for example a separate bitstream. HSGMII is normally 3.125 Gbit/s on the wire, which is 20 times the planned 156.25 MHz clock. Gowin IP and fit not checked |
+| Start-up | No I2C access for the first 70 to 80 s | Wait and retry; do not report a fault |
+| Pin 2 | Tx_Fault, shared with the serial console output [14] | Do not shut down on Tx_Fault for this stick |
+| Pin 7 | Dying-gasp input, 1.5 V threshold, can reset the stick when low; also serial input [14] | Hold it high at 3.3 V by default |
+| Pin 9 | Pulse output, where SFP+ expects the RS1 input | Never drive it against the stick |
+
+The planned UART switch to pins 2 and 7 suits programming the stick. The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provider's line accepts the stick is a separate question.
 
 ## 6. Risks and required changes
 
@@ -112,3 +129,5 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 10. SNIA, [SFF-8472 Rev 12.4.5 draft](https://members.snia.org/document/dl/27187), tables 8-1 to 8-3 and 10-1. It speaks of power levels; its level 4 means anything above 2 W, unlike class 4 in SFF-8419
 11. Gowin, [WP1153-1.0E](https://www.gowinsemi.com/upload/database_doc/3235/document/688c0e65443ac.pdf), summary table
 12. TI, [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) SLVSDG1C
+13. FS, [GPON-ONU-34-20BI data sheet](https://img-en.fs.com/file/datasheet/gpon-stick-datasheet.pdf), operating environment, pin description and memory map tables
+14. hack-gpon, [FS.com GPON ONU Stick with MAC](https://hack-gpon.org/ont-fs-com-gpon-onu-stick-with-mac) (community documentation)
