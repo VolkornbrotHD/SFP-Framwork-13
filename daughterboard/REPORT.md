@@ -28,6 +28,7 @@ The mainboard's USB4 to PCIe bridge connects through P2 to the FPGA (PCIe x2). T
 | Transceivers 0.92 V | U20 makes 1.2 V, U23 (TPS74801, linear) makes 0.92 V | Same idea as Gowin's development kit. Slightly above the kit's 0.9 V to cover the loss in the filters |
 | Transceivers 1.8 V | U24, TLV75518 from 3.3 V | |
 | Module 3.32 V | U22, TLV62569, up to 2 A, own on/off control | Shunt R26 and U25 measure the module's current |
+| SFP+ cage | HCTL HC-SFP-01L (JLCPCB C2897292), connector HC-SFP-20P (C2897291) | Chosen by Leia. In the parts list as MP1 and J3 |
 | FPGA start | Loads from U3; the RP2040 can also load it over JTAG | |
 | Order of supplies | 3.3 V first, then the RP2040 switches on core and transceivers | Gowin recommends VCCX before the core |
 
@@ -41,13 +42,14 @@ Different from the Rev 12 plan:
 - KiCad's netlist matches the generator's pin table on all 676 pins. No net has only one pin.
 - P2 follows the mainboard's J2 pin table on all 60 pins. PCIe lanes 2 and 3 are left open.
 - All 188 parts have footprints whose pads match the symbol pins.
-- Every fitted part has a JLCPCB number, in `BOM.csv`. Only the cage is missing there, see below.
+- Every fitted part has a JLCPCB number, in `BOM.csv`.
+- J3's footprint (KiCad's `Connector_SFP_and_Cage`) agrees with both HCTL drawings: all 20 pads, 2 peg holes and 20 cage holes, in position and size.
 
 These checks prove that the drawing agrees with itself, not that the circuit works.
 
 ## Open points, most serious first
 1. **PCIe x2 and 10G at the same time is unproven.** It rests on Gowin's IP files. One 10G guide (IPUG1024E) names only the larger GW5AT-60 for this mode, while the data sheet DS981E and the IP file list include this chip. Needs a test build in Gowin EDA.
-2. **The SFP+ cage is not chosen.** J3 uses KiCad's generic connector and cage footprint. HCTL's cage C2897292 has the same hole pattern but showed no stock figure in the index. The Amphenol U77-A111x is not at JLCPCB.
+2. **Board thickness against chip height.** Leia chose HCTL's cage and a thicker board for it (27 December 2026). The cage needs at least 1.57 mm, so plan 1.6 mm instead of 0.8 mm. In the current enclosure draft that leaves only about 0.95 mm under the board, too little for the FPGA (up to 1.35 mm) there. The enclosure stack or the FPGA's position has to change before parts are placed. The enclosure work suggests a lower board-to-board connector, about 0.6 to 0.8 mm mated instead of the DF40's 1.5 mm. **Do not place P2 or J2 until that part is found.**
 3. **Decoupling is my own choice** (100 nF per supply ball plus 10 uF per rail). Gowin's guides give no values for this package.
 4. **The mainboard does not connect the sidebands yet.** J2 pins for I2C, INT#, UART, WAKE#, USB, power good and GPIO are open there, so the bridge and the RP2040 cannot talk.
 5. **Start-up time.** The FPGA must be loaded before the computer looks for PCIe devices. Whether the bridge waits long enough is not known.
@@ -59,6 +61,7 @@ These checks prove that the drawing agrees with itself, not that the circuit wor
 11. The enclosure model still shows the Rev 12 parts U11, U14 and U15. It needs the new part list once parts are placed.
 12. The 1 uH module filters are smaller than the 4.7 uH I remember from the SFP+ specification, chosen for low voltage loss. Check supply noise.
 13. Y2: pin numbers and pad sizes come from the data sheet, but I assumed the usual counter-clockwise pin order. Compare the footprint with the drawing before layout.
+14. **Cage:** the stock index shows no stock figure for C2897292, so check JLCPCB's page before ordering. Its drawing also forbids parts and traces on the top side under the cage (42.3 x 16.25 mm), apart from the connector.
 
 ## Rebuilding
 `./build.sh` runs `gen.py`, exports everything and runs `check.py`. **It overwrites the sheets**, so stop using it once anyone edits them in KiCad.

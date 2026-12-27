@@ -38,7 +38,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
 9. Placement in 26 x 30 mm (flash SOIC-8 may need a smaller package), debug header access, thermal stack. Then route, DRC, SI/PI.
-10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Next: Gowin EDA build for lanes and clocks, cage choice, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
+10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, new height stack, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
 
 ## Acceptance criteria not yet met
 Orderable part for every component; J1 and J2 part numbers and orientation proven; reviewed footprints; power rationale for every rail. ERC success is not evidence of hardware or firmware compatibility or signal integrity.

@@ -13,6 +13,7 @@
 "J4","SM06B-SRSS-TB","Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal","C160405","1",""
 "L1-L3","2.2uH","Inductor_SMD:L_1008_2520Metric","C5832372","3",""
 "L4,L5","1uH","Inductor_SMD:L_1008_2520Metric","C5832370","2",""
+"MP1","SFP+ cage HC-SFP-01L","","C2897292","1",""
 "P2","DF40C-60DP-0.4V(51)","Connector_Hirose_DF40:Hirose_DF40C-60DP-0.4V_2x30-1MP_P0.4mm","C424647","1",""
 "R1","100R","Resistor_SMD:R_0402_1005Metric","C106232","1",""
 "R2-R4","0R","Resistor_SMD:R_0402_1005Metric","C17168","3","DNP"

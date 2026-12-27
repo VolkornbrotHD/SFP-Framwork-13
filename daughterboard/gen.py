@@ -183,8 +183,9 @@ grp('Mainboard I2C pull-ups');R('4k7','DB_3V3','I2C_SCL');R('4k7','DB_3V3','I2C_
 grp('Test points','BOOTSEL to GND at power-up starts the USB loader.');TP('BOOTSEL','RUN','GND')
 
 sheet('sfp','SFP+ socket')
-grp('J3: SFP+ connector and cage','The module has its own AC coupling on both data pairs. Cage is not chosen yet: HCTL C2897292 or Amphenol U77-A111x, same hole pattern.')
+grp('J3: SFP+ connector and cage','The module has its own AC coupling on both data pairs. The J3 footprint holds the connector and the cage; it matches both HCTL drawings.','Board thickness: 1.57 mm or more (cage drawing), planned 1.6 mm. The cage legs are 3 mm long.')
 add('J3','Interface_Optical','SFP+','HC-SFP-20P',{**{i:'GND' for i in ('1','10','11','14','17','20','CAGE')},'2':'SFP_TX_FAULT','3':'SFP_TX_DISABLE','4':'SFP_SDA','5':'SFP_SCL','6':'SFP_MOD_ABS','7':'SFP_RS0','8':'SFP_RX_LOS','9':'SFP_RS1','12':'SFP_RD-','13':'SFP_RD+','15':'SFP_VCCR','16':'SFP_VCCT','18':'SFP_TD+','19':'SFP_TD-'},'Connector:Connector_SFP_and_Cage',lcsc='C2897291')
+add('MP1','Mechanical','Housing','SFP+ cage HC-SFP-01L',{},'',lcsc='C2897292')
 grp('Module supply filters')
 for r in 'TR':
     L('1uH','SFP_3V3','SFP_VCC'+r);C('22uF 6.3V','SFP_VCC'+r,f='C6');C('100nF','SFP_VCC'+r);FLG('SFP_VCC'+r)
@@ -243,6 +244,7 @@ for page,(sh,title,groups) in enumerate(SH,2):
                 t=G+lw(nets[num])
                 l=max(l,-px+(t if a==0 else 0));r=max(r,px+(t if a==180 else 0));u=max(u,py+(t if a==270 else 0));d=max(d,-py+(t if a==90 else 0))
             if name in('TestPoint','PWR_FLAG'):u=max(u,9);l=r=max(3,len(val)*.6+1) if name=='TestPoint' else 3
+            elif name=='Housing':l,r,u,d=6,len(val)*1.15+8,8,8
             elif small:l=max(l,2);r=max(r,2+len(val)*1.15+2)
             else:l=max(l,len(val)*.85);r=max(r,len(val)*.85);hi=u;u+=8
             w=l+r+3
@@ -254,13 +256,14 @@ for page,(sh,title,groups) in enumerate(SH,2):
             for (ref,lib,name,val,fp,nets,unit,dnp,lcsc),s,P,lx,_,_,small,hi in row:
                 cx=snap(x0+lx)
                 if fp is None:fp=prop(s,'Footprint')
-                assert fp or ref[0]=='#',ref
+                assert fp or ref[0]=='#' or ref=='MP1',ref
                 if name in('TestPoint','PWR_FLAG'):tx,t1,t2,j=cx,cy-7.4,cy-5.4,'(effects (font (size 1.27 1.27)))'
+                elif name=='Housing':tx,t1,t2,j=cx+7,cy-1.1,cy+1.1,fnt(1.27)
                 elif small:tx,t1,t2,j=cx+2,cy-1.1,cy+1.1,fnt(1.27)
                 else:tx,t1,t2,j=cx,cy-hi-5,cy-hi-2.4,'(effects (font (size 1.6 1.6) bold))'
                 e=f'(property "LCSC" "{lcsc}" (at {cx:.2f} {cy:.2f} 0) (hide yes) (effects (font (size 1.27 1.27)))) ' if lcsc else ''
                 rh='(hide yes) ' if ref[0]=='#' else ''
-                out.append(f'(symbol (lib_id "{lib}:{name}") (at {cx:.2f} {cy:.2f} 0) (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" or name=="TestPoint" else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid "{uid(ref,unit)}") (property "Reference" {Q(ref)} (at {tx:.2f} {t1:.2f} 0) {rh}{j}) (property "Value" {Q(val)} (at {tx:.2f} {t2:.2f} 0) {rh}{j}) (property "Footprint" {Q(fp)} (at {cx:.2f} {cy:.2f} 0) (hide yes) (effects (font (size 1.27 1.27)))) {e}(instances (project "{PROJ}" (path "/{root}/{uid("s",sh)}" (reference {Q(ref)}) (unit {unit})))))')
+                out.append(f'(symbol (lib_id "{lib}:{name}") (at {cx:.2f} {cy:.2f} 0) (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" or name=="TestPoint" else "yes"}) (on_board {"no" if ref=="MP1" else "yes"}) (dnp {"yes" if dnp else "no"}) (uuid "{uid(ref,unit)}") (property "Reference" {Q(ref)} (at {tx:.2f} {t1:.2f} 0) {rh}{j}) (property "Value" {Q(val)} (at {tx:.2f} {t2:.2f} 0) {rh}{j}) (property "Footprint" {Q(fp)} (at {cx:.2f} {cy:.2f} 0) (hide yes) (effects (font (size 1.27 1.27)))) {e}(instances (project "{PROJ}" (path "/{root}/{uid("s",sh)}" (reference {Q(ref)}) (unit {unit})))))')
                 done={}
                 for num,px,py,a in P:
                     n=nets[num];X=cx+px;Y=cy-py;k=(round(X,2),round(Y,2))

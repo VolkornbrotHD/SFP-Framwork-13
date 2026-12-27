@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/leia/Cloude/SFP-Framwork-13/daughterboard/Rev13_Daughterboard.kicad_sch")
-		(date "2026-12-27T18:31:18")
+		(date "2026-12-27T18:38:08")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -13652,6 +13652,29 @@
 			)
 		)
 		(libpart
+			(lib "Mechanical")
+			(part "Housing")
+			(description "Housing")
+			(footprints
+				(fp "Enclosure*")
+				(fp "Housing*")
+			)
+			(fields
+				(field
+					(name "Reference") "N")
+				(field
+					(name "Value") "Housing")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Housing")
+			)
+		)
+		(libpart
 			(lib "Memory_Flash")
 			(part "W25Q128JVP")
 			(description "128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, WSON-8")
@@ -14710,6 +14733,10 @@
 		(library
 			(logical "MCU_RaspberryPi")
 			(uri "${KICAD10_SYMBOL_DIR}/MCU_RaspberryPi.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
 		)
 		(library
 			(logical "Memory_Flash")
