@@ -86,7 +86,7 @@ def U2(u,nets,rest=None):
     add('U2','Rev13DB','GW5AT-LV15MG132','GW5AT-LV15MG132C2/I1',{b:nets.get(b,rest) for b in bl},unit=u,lcsc='C49064873')
 
 sheet('connector','Mainboard connector and PCIe coupling')
-grp('P2: plugs into J2 on the mainboard, same pin table','TXn = bridge transmits, already AC coupled on the mainboard. RXn = bridge receives, coupled here. Lanes 2 and 3 are not used (PCIe x2).')
+grp('P2: plugs into J2 on the mainboard, same pin table','TXn = bridge transmits, already AC coupled on the mainboard. RXn = bridge receives, coupled here. Lanes 2 and 3 are not used (PCIe x2).','P2 goes on the underside of this board, J2 on the top of the mainboard.')
 g=(1,2,7,8,13,14,19,20,25,26,31,34,39,40,45,54,56,58,60)
 p={str(i):'GND' for i in g}
 p.update({'3':'TX0+','5':'TX0-','4':'RX0+','6':'RX0-','9':'TX1+','11':'TX1-','10':'RX1+','12':'RX1-','15':None,'17':None,'16':None,'18':None,'21':None,'23':None,'22':None,'24':None,

@@ -8,7 +8,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - Framework Laptop 13 AMD 7040; two-board SFP+ expansion card.
 - Laptop rear USB4 -> ASM2464PD (PD only, PDX excluded) -> PCIe -> Gowin GW5AT-15 MG132 daughterboard -> 10G SFP+.
 - J2 exposes 4 PCIe lanes provisionally; first daughterboard uses Gen3 x2. Coexistence with 10GBASE-R is assumed, not verified.
-- **No flex cable** (Leia, 27 December 2026). The daughterboard plugs straight into the mainboard: J2 DF40C-60DS-0.4V(51) on the mainboard's underside, P2 DF40C-60DP-0.4V(51) on the daughterboard's top, 1.5 mm stack, same pin numbers on both. Enclosure: `mechanical/README.md`.
+- **No flex cable** (Leia, 27 December 2026). The daughterboard plugs straight into the mainboard: J2 DF40C-60DS-0.4V(51) on the mainboard's top, P2 DF40C-60DP-0.4V(51) on the daughterboard's underside, 1.5 mm stack, card about 20.5 mm tall, same pin numbers on both. Enclosure: `mechanical/README.md`.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
 - SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need 3 A or an FPGA below about 1.15 W, and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
@@ -38,7 +38,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
 9. Placement in 26 x 30 mm (flash SOIC-8 may need a smaller package), debug header access, thermal stack. Then route, DRC, SI/PI.
-10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, new height stack, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
+10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
 
 ## Acceptance criteria not yet met
 Orderable part for every component; J1 and J2 part numbers and orientation proven; reviewed footprints; power rationale for every rail. ERC success is not evidence of hardware or firmware compatibility or signal integrity.
