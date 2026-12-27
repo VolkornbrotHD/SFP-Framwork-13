@@ -25,6 +25,8 @@ Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share on
 
 **Test, before board layout:** put a USB-C PD meter between the Framework and any ready-made ASM2464PD SSD enclosure and read the contract. 5 V at 3 A settles the question for that firmware. Repeat with another device holding the 3 A slot. If the enclosure exposes the bridge's UART, log the contract message too.
 
+One user report says the firmware asks for 1.5 A by default [27]. Nobody has confirmed it, but it points the same way as the planning assumption.
+
 **Planning assumption (Leia, 27 December 2026): it cannot.** No enclosure or PD meter is available, only a UT4G. The UT4G does not help here: it uses the ASM2464PDX and is meant to run with its own power supply [23]. It stays useful for testing the FPGA daughterboard over PCIe, as planned in rev 12.
 
 ## 1b. Everything from one port
@@ -133,7 +135,7 @@ Size the 3.3 V module supply, load switch and filter for class 4 current: 1.1 A 
 
 | Topic | Finding for SKU 351565 | What the card must do |
 |---|---|---|
-| Power | 700 mA maximum in the data sheet, 2.3 W at 3.3 V [17]. FS's guide says below 2.5 W [19], the shop page 3.1 W [18] | **Needs 3 A, or the FPGA below 1.15 W (section 1b).** Card total is 1.58 A at 5 V with 700 mA, and 1.76 A with 3.1 W. Plan for 3.1 W until measured |
+| Power | 700 mA maximum in the data sheet, 2.3 W at 3.3 V [17]. FS's guide says below 2.5 W [19], the shop page 3.1 W [18], which the research thread could not confirm | **Needs 3 A, or the FPGA below 1.15 W (section 1b).** Card total is 1.58 A at 5 V with 700 mA, and 1.76 A with 3.1 W. Plan for 3.1 W until measured |
 | Declared class | Not found | Do not trust it; the older stick declares 1 W. Use the exception list and measure the module's real current (section 5c). The list only raises the budget and never blocks a module |
 | Link speed | **Not stated in any FS document read.** Not 10G | Needs the 2.5G or the 1G FPGA mode. Find out which before writing FPGA code |
 | Start-up | Time not stated | Keep retrying the ID for 90 s, as the older stick needs up to 80 s [13] |
@@ -220,3 +222,4 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 24. ASMedia, ASM2464PD/PDX Application Guide, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
 25. (removed, was the TPS2121 for the rejected second socket)
 26. Framework, [EmbeddedController](https://github.com/FrameworkComputer/EmbeddedController/blob/fwk-lotus-azalea-19573/zephyr/program/framework/src/cypress_pd_common.c), branch `fwk-lotus-azalea-19573`, functions `cypd_pdo_init` and `cypd_set_typec_profile`
+27. [tinygrad/asm2464pd-firmware, issue 60](https://github.com/tinygrad/asm2464pd-firmware/issues/60), found by the research thread, not read here; unanswered user report
