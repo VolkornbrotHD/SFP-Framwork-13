@@ -25,11 +25,11 @@ except NameError:
 W = 30.0                 # [R] maximum width in the slot
 FLOOR_BOT, FLOOR = -2.0, -1.0   # [R] 2 mm downward extension, 1 mm floor
 MAIN_Z, MAIN_T = 3.05, 0.8      # [F] board height, [R] thickness
-DF40_STACK = 1.5                # [K] DF40C receptacle, 1.5 mm stack
-DB_T = 0.8                      # daughterboard thickness (Rev 12 had 1.57)
-DB_TOP = MAIN_Z - DF40_STACK    # daughterboard plugs straight into the mainboard
+STACK = 0.8                     # [?] mated height of the board-to-board pair, part not chosen (DF40 needs 1.5)
+DB_T = 1.6                      # daughterboard thickness; HCTL cage asks for 1.57 or more
+DB_TOP = MAIN_Z - STACK         # daughterboard plugs straight into the mainboard
 DB_BOT = DB_TOP - DB_T
-FPGA_H = 1.35                   # [G] MG132 maximum height (1.27 nominal)
+FPGA_H = 1.35                   # [G] MG132 maximum height (1.27 nominal); 0.5 mm Minus Pad Extreme 2 below it
 U1_H = 0.982                    # ASM2464PD maximum height, from the research notes
 U1_PAD = 0.7                    # compressed gap for a 1.0 mm thermal pad
 CAGE_L, CAGE_OVER = 48.7, 7.1   # [H] HCTL HC-SFP-01L (C2897292): length, overhang past the board edge
@@ -38,7 +38,8 @@ MOUTH_W, MOUTH_LOW, MOUTH_HIGH = 15.25, 0.4, 10.0   # [H] bezel opening, relativ
 CAGE_KEEPOUT = 16.25            # [H] no parts beside the cage within this width
 CAGE_REAR = -1.5
 FRONT = -50.2
-PIN_BELOW = 1.0                 # cage posts (3.0 from the cage seat) trimmed to this length below the board
+CAGE_POST = 3.0                 # [H] post length from the cage seat
+PIN_BELOW = CAGE_POST - DB_T    # untrimmed
 TOP = DB_TOP + MOUTH_HIGH     # underside of the outer lid
 LID_T = 1.5
 TOOL_R = 1.6                    # inside corner radius of the tub, for a 3 mm end mill
@@ -48,7 +49,7 @@ USB_Z = 3.515                   # [F] USB-C opening centre
 PLUG_TIP = 38.6                 # [?] plug tip position
 # (x, y, screw) positions
 M2 = [(3.4, -46.7), (26.6, -46.7), (3.3, -2.9), (26.7, -2.9)]
-DB_SCREWS = [(3.6, -40.7), (26.4, -40.7), (3.6, -8.3), (26.4, -8.3)]   # M2x3 pan head, daughterboard
+DB_SCREWS = [(3.6, -40.7), (26.4, -40.7), (3.6, -8.3), (26.4, -8.3)]   # M2x4 pan head, daughterboard
 MB_SCREWS = [(4.1, 14.5), (25.9, 8.5), (25.9, 23.8)]                    # M2x3 pan head, mainboard
 HEAD_D, HEAD_H = 4.0, 1.6       # M2 pan head, ISO 7045
 M16 = [(4.0, 28.4), (26.0, 28.4)]
@@ -264,11 +265,11 @@ holes = Part.makeCompound([Part.makeCylinder(.525, DB_T + 1, V(x, y, DB_BOT - .5
 
 
 def screw_holes(pos, z):
-    return Part.makeCompound([Part.makeCylinder(1.1, 2, V(x, y, z - .5)) for x, y in pos])
+    return Part.makeCompound([Part.makeCylinder(1.1, 4, V(x, y, z - .5)) for x, y in pos])
 
 
-def m2x3(name, pos, z_top):
-    return feat(name, Part.makeCompound([Part.makeCylinder(.79, 3.0, V(x, y, z_top - 3)).fuse(
+def m2_screws(name, pos, z_top, length):
+    return feat(name, Part.makeCompound([Part.makeCylinder(.79, length, V(x, y, z_top - length)).fuse(
         Part.makeCylinder(HEAD_D / 2, HEAD_H, V(x, y, z_top))) for x, y in pos]))
 
 
@@ -288,11 +289,11 @@ for lst, z, sgn in ((MT, MAIN_Z + MAIN_T, 1), (MB, MAIN_Z, -1), (DT, DB_TOP, 1),
     for r, x, y, w, d, h in lst:
         parts[r] = box(r, x, y, z if sgn > 0 else z - h, x + w, y + d, z + h if sgn > 0 else z)
 
-parts["J2_P2_DF40"] = box("J2_P2_DF40", 7.7, 2.51, DB_TOP, 22.3, 5.89, MAIN_Z)
+parts["J2_P2_connector"] = box("J2_P2_connector", 7.7, 2.51, DB_TOP, 22.3, 5.89, MAIN_Z)
 cb = Part.makeBox(CAGE_W, CAGE_L, CAGE_H, V(15 - CAGE_W / 2, CAGE_REAR - CAGE_L, DB_TOP))
 cb = cb.cut(Part.makeBox(14.0, 38.5, 8.95, V(15 - 7.0, FRONT - .1, DB_TOP + .5)))
-parts["Screws_daughter_M2x3"] = m2x3("Screws_daughter_M2x3", DB_SCREWS, DB_TOP)
-parts["Screws_main_M2x3"] = m2x3("Screws_main_M2x3", MB_SCREWS, MAIN_Z + MAIN_T)
+parts["Screws_daughter_M2x4"] = m2_screws("Screws_daughter_M2x4", DB_SCREWS, DB_TOP, 4)
+parts["Screws_main_M2x3"] = m2_screws("Screws_main_M2x3", MB_SCREWS, MAIN_Z + MAIN_T, 3)
 parts["SFP_cage"] = feat("SFP_cage", cb)
 parts["SFP_cage_posts"] = feat("SFP_cage_posts", posts)
 parts["J1_USB_C_plug"] = feat("J1_USB_C_plug", capsule(ysh + .96, PLUG_TIP, 8.25, 2.4, MAIN_Z + MAIN_T / 2))
@@ -344,7 +345,7 @@ def sweep(shapes, fixed, dz):
     return hit
 
 
-D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x3"]]
+D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x4"]]
 M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3"]]
 log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-0.85 - CAGE_REAR))
 for r, x, y, w, d, h in DT:
@@ -364,11 +365,12 @@ for a, b in ((main_board, tub), (db_board, tub), (parts["SFP_cage"], tub), (part
              (parts["SFP_cage_posts"], tub), (parts["U2_GW5AT15"], tub), (parts["U1_ASM2464PD"], tub),
              (parts["J1_USB_C_plug"], tub), (parts["J1_USB_C_plug"], card_lid), (parts["J3_debug"], card_lid),
              (card_lid, tub), (top_lid, card_lid), (main_board, parts["SFP_cage"]),
-             (parts["Screws_main_M2x3"], card_lid), (parts["Screws_daughter_M2x3"], parts["SFP_cage"])):
+             (parts["Screws_main_M2x3"], card_lid), (parts["Screws_daughter_M2x4"], parts["SFP_cage"])):
     log.append("gap %-18s %-10s %.2f mm" % (a.Name, b.Name, gap(a, b)))
 for n in [p[0] for p in DB]:
     log.append("gap %-18s cage posts %.2f mm" % (n, gap(parts[n], parts["SFP_cage_posts"])))
 bb = tub.Shape.BoundBox
+log.append("daughterboard %.1f mm, connector %.1f mm: board %.2f to %.2f, screw tips at %.2f, tub bottom at %.2f" % (DB_T, STACK, DB_BOT, DB_TOP, DB_TOP - 4, FLOOR_BOT))
 log.append("tub %.1f x %.1f mm, total height with lid %.2f mm, slot part %.1f mm wide" % (bb.XLength, bb.YLength, TOP + LID_T - FLOOR_BOT, W))
 print("\n".join(log))
 with open(os.path.join(OUT, "fit_check.txt"), "w") as f:

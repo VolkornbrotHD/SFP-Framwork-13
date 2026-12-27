@@ -1,6 +1,6 @@
-Tub        valid=True solids=1 volume=7770 mm3 (21.0 g aluminium)
+Tub        valid=True solids=1 volume=7986 mm3 (21.6 g aluminium)
 Card_lid   valid=True solids=1 volume=1238 mm3 (3.3 g aluminium)
-Outer_lid  valid=True solids=1 volume=2291 mm3 (6.2 g aluminium)
+Outer_lid  valid=True solids=1 volume=2301 mm3 (6.2 g aluminium)
 outer lid flap is 0.65 mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer
 lower daughterboard into tub, worst overlap 0.0000 mm3
 lower mainboard onto daughterboard, worst overlap 0.0000 mm3
@@ -10,8 +10,8 @@ gap PCB_main           Tub        0.00 mm
 gap PCB_daughter       Tub        0.00 mm
 gap SFP_cage           Tub        0.32 mm
 gap SFP_cage           Outer_lid  0.30 mm
-gap SFP_cage_posts     Tub        0.75 mm
-gap U2_GW5AT15         Tub        0.40 mm
+gap SFP_cage_posts     Tub        0.25 mm
+gap U2_GW5AT15         Tub        0.30 mm
 gap U1_ASM2464PD       Tub        0.70 mm
 gap J1_USB_C_plug      Tub        0.05 mm
 gap J1_USB_C_plug      Card_lid   0.16 mm
@@ -20,7 +20,7 @@ gap Card_lid           Tub        0.00 mm
 gap Outer_lid          Card_lid   0.05 mm
 gap PCB_main           SFP_cage   3.10 mm
 gap Screws_main_M2x3   Card_lid   0.30 mm
-gap Screws_daughter_M2x3 SFP_cage   2.10 mm
+gap Screws_daughter_M2x4 SFP_cage   2.10 mm
 gap U2_GW5AT15         cage posts 0.95 mm
 gap U12_RP2040         cage posts 1.65 mm
 gap U3_flash           cage posts 1.65 mm
@@ -29,4 +29,5 @@ gap U11                cage posts 1.58 mm
 gap U22                cage posts 0.92 mm
 gap U14                cage posts 0.93 mm
 gap U15                cage posts 2.49 mm
-tub 30.0 x 82.2 mm, total height with lid 15.05 mm, slot part 30.0 mm wide
+daughterboard 1.6 mm, connector 0.8 mm: board 0.65 to 2.25, screw tips at -1.75, tub bottom at -2.00
+tub 30.0 x 82.2 mm, total height with lid 15.75 mm, slot part 30.0 mm wide
