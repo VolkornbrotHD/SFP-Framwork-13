@@ -1,0 +1,20 @@
+# Project notes
+
+Running notes: things to remember, and things put off until later. Newest facts win. Design details live in `handoff/AI_HANDOFF.md` and `rev13_2/`.
+
+## Later
+**At board layout: check the board with JLCPCB's tools** (Leia, 27 December 2026). Nothing to install yet.
+- [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit): KiCad plugin that exports the board files, parts list and placement file for JLCPCB.
+- [JLCPCB DFM check](https://dfm.jlcpcb.com): online check of the board files for manufacturing problems. Not tried yet.
+
+## What Leia wants
+- Only chips that JLCPCB carries. Status per part: `rev13_2/PARTS_JLCPCB.md`.
+- One USB-C port only. No second power socket.
+- SFP+ modules from any vendor, including Flexoptix: fibre, DAC and RJ45 copper.
+- The FS GPON stick, SKU 351565.
+- 1G support in the FPGA, as well as 10G.
+
+## Open
+- May the ASM2464PD be bought from another seller? JLCPCB had none in stock on 27 December 2026.
+- Gowin license: applied for, not loaded yet. Needed for the test build that shows whether the FPGA design fits and what it draws.
+- Fix before layout: bridge supply voltage, ESD part D1, and 10G on the FPGA package. See `rev13_2/REPORT.md`, items 10 to 12.
