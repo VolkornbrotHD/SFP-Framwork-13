@@ -10,6 +10,8 @@ Card coordinates in mm (same as Rev 12): x 0..30 width, y 0 = laptop side face,
 In-slot shape (rails, latch pockets, USB-C opening, card lid) follows Framework's
 ExpansionCard.scad, (c) 2021 Nirav Patel / Framework Computer, CC BY 4.0, modified.
 """
+import json
+import math
 import os
 import FreeCAD as App
 import Part
@@ -282,22 +284,42 @@ main_board = feat("PCB_main", plate(main_pts, MAIN_Z, MAIN_T).cut(screw_holes(MB
     Part.makeCompound([Part.makeCylinder(.95, 2, V(x, y, MAIN_Z - .5)) for x, y in PINXY if y == CAGE_REAR])))
 db_board = feat("PCB_daughter", plate(db_pts, DB_BOT, DB_T).cut(holes).cut(screw_holes(DB_SCREWS, DB_BOT)))
 
-# part envelopes: ref, x, y, w, d, h
-MT = [("J3_debug", 2.7, 7, 6, 4, 1.4), ("U4_5V_switch", 3.5, 18, 4, 4, 1), ("Y1", 22, 12, 3.2, 2.5, 1), ("U6_flash", 21, 17, 5, 4, 1.4)]
-MB = [("U1_ASM2464PD", 10, 12, 10, 10, U1_H), ("PS1_regulators", 3.4, 18.2, 6.5, 8, 1.5)]
-DT = [("U21_3V3", 1.6, -39.7, 5.2, 15, 3), ("U20a_rail", 1.6, -23, 5.2, 9, 3), ("J4_test", 23.3, -39.7, 5, 12, 3),
-      ("U23", 23.4, -27.3, 4, 4, 1), ("U20b_rail", 23.2, -22.9, 5.2, 9, 3)]
-DB = [("U2_GW5AT15", 11, -29.5, 8, 8, FPGA_H), ("U12_RP2040", 11.5, -38, 7, 7, .9),
-      ("U3_flash", 8.8, -18, 4, 5, .8), ("Y2_156M25", 17.4, -17.5, 2.5, 3.2, 1),
-      ("U11", 2.5, -37, 4, 5.4, 1), ("U22", 2.5, -31, 4, 5, 1), ("U14", 23.5, -37, 4, 4, 1), ("U15", 23.5, -32.5, 3, 3, 1)]
-parts = {}
-for lst, z, sgn in ((MT, MAIN_Z + MAIN_T, 1), (MB, MAIN_Z, -1), (DT, DB_TOP, 1), (DB, DB_BOT, -1)):
-    for r, x, y, w, d, h in lst:
-        parts[r] = box(r, x, y, z if sgn > 0 else z - h, x + w, y + d, z + h if sgn > 0 else z)
+# ----------------------------------------------- parts from the KiCad boards
+# board_parts.json comes from read_boards.py. KiCad's own 3D models where they exist, plain blocks otherwise.
+BOARDS = json.load(open(os.path.join(OUT, "board_parts.json")))
+OWN = {("MB", "J1"), ("MB", "J2"), ("DB", "P2"), ("DB", "J3")}     # modelled by hand below
+parts, epart, models = {}, {}, {}
+for key, zb, zt in (("MB", MAIN_Z, MAIN_Z + MAIN_T), ("DB", DB_BOT, DB_TOP)):
+    for p in BOARDS[key]["parts"]:
+        if (key, p["ref"]) in OWN:
+            continue
+        name = "%s_%s" % (key, p["ref"])
+        if p["model"]:
+            if p["model"] not in models:
+                m = Part.Shape()
+                m.read(p["model"])
+                models[p["model"]] = m
+            pl = App.Placement(V(p["x"], p["y"], zb if p["bottom"] else zt), App.Rotation(V(0, 0, 1), p["rot"]))
+            if p["bottom"]:
+                pl = pl.multiply(App.Placement(V(), App.Rotation(V(0, 1, 0), 180).multiply(App.Rotation(V(0, 0, 1), 180))))
+            o = feat(name, models[p["model"]])
+            o.Placement = pl
+        else:
+            a, b, c, d = p["rect"]
+            h = {"MB_U1": U1_H, "DB_U2": FPGA_H}.get(name, p["height"])
+            o = box(name, a, b, zb - h if p["bottom"] else zt, c, d, zb if p["bottom"] else zt + h)
+        o.Label = "%s %s" % (name, p["value"])
+        parts[name] = o
+        epart[name] = dict(p, board=key)
 
 parts["J2_P2_connector"] = box("J2_P2_connector", J2_BOX[0], J2_BOX[1], MAIN_Z + MAIN_T, J2_BOX[2], J2_BOX[3], DB_BOT)
+sfp = Part.makeBox(11, 7.9, 5.33, V(9.5, CAGE_REAR - 6.2 - 3.8, DB_TOP)).cut(Part.makeBox(9.4, 6.5, 1.1, V(10.3, CAGE_REAR - 10.1, DB_TOP + 2.75)))
+for o in (-4.8, 4.8):
+    sfp = sfp.fuse(Part.makeCylinder(.7, .95, V(15 + o, CAGE_REAR - 6.2, DB_TOP - .9)))
+parts["DB_J3_SFP_connector"] = feat("DB_J3_SFP_connector", sfp)     # [H] HC-SFP-20P drawing
 cb = Part.makeBox(CAGE_W, CAGE_L, CAGE_H, V(15 - CAGE_W / 2, CAGE_REAR - CAGE_L, DB_TOP))
 cb = cb.cut(Part.makeBox(14.0, 38.5, 8.95, V(15 - 7.0, FRONT - .1, DB_TOP + .5)))
+cb = cb.cut(Part.makeBox(14.0, CAGE_REAR - .3 - (FRONT + 38.4), 9.45, V(8, FRONT + 38.4, DB_TOP)))   # room for the connector
 parts["Screws_daughter_M2x4"] = m2_screws("Screws_daughter_M2x4", DB_SCREWS, DB_TOP, 4)
 parts["Screws_main_M2x3"] = m2_screws("Screws_main_M2x3", MB_SCREWS, MAIN_Z + MAIN_T, 3)
 parts["SFP_cage"] = feat("SFP_cage", cb)
@@ -312,8 +334,12 @@ doc.recompute()
 g = doc.addObject("App::DocumentObjectGroup", "Enclosure")
 g.Group = [tub, card_lid, top_lid]
 g = doc.addObject("App::DocumentObjectGroup", "Electronics_reference")
-g.Group = [main_board, db_board] + list(parts.values())
+g.Group = [main_board, db_board] + [o for n, o in parts.items() if n not in epart]
+for key, label in (("MB", "Parts_mainboard"), ("DB", "Parts_daughterboard")):
+    q = doc.addObject("App::DocumentObjectGroup", label)
+    q.Group = [parts[n] for n in epart if epart[n]["board"] == key]
 FINAL = [tub, card_lid, top_lid, main_board, db_board] + list(parts.values())
+PART_COLOR = {"C": (.76, .62, .45), "R": (.2, .2, .22), "L": (.45, .45, .48), "F": (.45, .45, .48), "Y": (.8, .78, .7), "J": (.9, .88, .8)}
 if App.GuiUp:
     import FreeCADGui as Gui
     for o in doc.Objects:
@@ -324,7 +350,7 @@ if App.GuiUp:
         o.ViewObject.ShapeColor = c
         o.ViewObject.Transparency = t
     for n, o in parts.items():
-        o.ViewObject.ShapeColor = (.95, .55, .7) if n.startswith("Pad") else (.8, .8, .82) if n.startswith(("SFP", "J1")) else (.15, .15, .17)
+        o.ViewObject.ShapeColor = (.95, .55, .7) if n.startswith("Pad") else (.8, .8, .82) if n.startswith(("SFP", "J1")) else PART_COLOR.get(n[3], (.15, .15, .17)) if n in epart else (.15, .15, .17)
     Gui.getDocument(DOC).activeView().viewIsometric()
     Gui.SendMsgToActiveView("ViewFit")
 
@@ -334,29 +360,71 @@ log = []
 for o in (tub, card_lid, top_lid):
     s = o.Shape
     log.append("%-10s valid=%s solids=%d volume=%.0f mm3 (%.1f g aluminium)" % (o.Name, s.isValid(), len(s.Solids), s.Volume, s.Volume * 2.7e-3))
-soldered = {"SFP_cage_posts"}
-for a, b in itertools.combinations(FINAL, 2):
-    v = a.Shape.common(b.Shape).Volume
-    if v > 1e-3:
-        log.append("OVERLAP %s / %s: %.3f mm3" % (a.Name, b.Name, v))
+
+
+def touching(a, b, m=0):
+    return a.XMin < b.XMax - m and b.XMin < a.XMax - m and a.YMin < b.YMax - m and b.YMin < a.YMax - m and a.ZMin < b.ZMax - m and b.ZMin < a.ZMax - m
+
+
+def overlap(a, sa, b, sb):
+    v = sa.common(sb)
+    if v.Volume > 1e-3:
+        q = v.BoundBox
+        log.append("OVERLAP %s / %s: %.3f mm3, %.2f x %.2f x %.2f mm at x %.1f y %.1f z %.2f" % (
+            a, b, v.Volume, q.XLength, q.YLength, q.ZLength, q.Center.x, q.Center.y, q.Center.z))
+        return True
+
+
+SH = [(o.Name, o.Shape, o.Shape.BoundBox) for o in FINAL if o.Name not in epart]
+for (a, sa, ba), (b, sb, bb_) in itertools.combinations(SH, 2):
+    if touching(ba, bb_, 1e-4):
+        overlap(a, sa, b, sb)
 
 
 def sweep(shapes, fixed, dz):
+    """Worst overlap while the shapes come down dz mm from above. A plain box is tested as one tall column."""
     hit = 0
-    for i in range(0, int(dz * 4) + 1):
-        for s in shapes:
-            m = s.copy()
-            m.translate(V(0, 0, i / 4.0))
-            hit = max([hit] + [m.common(f).Volume for f in fixed])
+    for s in shapes:
+        q = s.BoundBox
+        if abs(q.XLength * q.YLength * q.ZLength - s.Volume) < 1e-6:
+            steps = [Part.makeBox(q.XLength, q.YLength, q.ZLength + dz, V(q.XMin, q.YMin, q.ZMin))]
+        else:
+            steps = [s.translated(V(0, 0, i / 4.0)) for i in range(0, int(dz * 4) + 1)]
+        for m in steps:
+            hit = max([hit] + [m.common(f).Volume for f in fixed if touching(m.BoundBox, f.BoundBox, 1e-4)])
     return hit
 
 
-D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x4"]]
-M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3", "J2_P2_connector"]]
+# parts in the sweeps are their bounding boxes, at the larger of the 3D model's height and the placement table's height
+def envelope(n):
+    q, p = parts[n].Shape.BoundBox, epart[n]
+    z0, z1 = q.ZMin, q.ZMax
+    if n not in ("MB_U1", "DB_U2"):
+        if p["bottom"]:
+            z0 = min(z0, (MAIN_Z if p["board"] == "MB" else DB_BOT) - p["height"])
+        else:
+            z1 = max(z1, (MAIN_Z + MAIN_T if p["board"] == "MB" else DB_TOP) + p["height"])
+    return Part.makeBox(q.XLength, q.YLength, z1 - z0, V(q.XMin, q.YMin, z0))
+
+
+ENV = {n: envelope(n) for n in epart}
+rest = [(o.Name, o.Shape) for o in FINAL if o.Name not in epart]
+for n, e in ENV.items():
+    own = {"MB": "PCB_main", "DB": "PCB_daughter"}[epart[n]["board"]]
+    for m, t in rest + [(k, v) for k, v in ENV.items() if k > n]:
+        if m == own or not touching(e.BoundBox, t.BoundBox, 1e-3):
+            continue
+        v = e.common(t)
+        # the detailed 3D models are only compared where their boxes touch
+        if v.Volume > 1e-3 and not overlap(n, parts[n].Shape, m, parts[m].Shape if m in epart else t):
+            log.append("ENVELOPE %s / %s: %.2f mm in height" % (n, m, v.BoundBox.ZLength))
+D = [db_board.Shape] + [ENV[n] for n in ENV if n[:2] == "DB"] + [parts[n].Shape for n in ("SFP_cage", "SFP_cage_posts", "DB_J3_SFP_connector", "Screws_daughter_M2x4")]
+M = [main_board.Shape] + [ENV[n] for n in ENV if n[:2] == "MB"] + [parts[n].Shape for n in ("J1_USB_C_plug", "Screws_main_M2x3", "J2_P2_connector")]
+for key, pts in (("MB", main_pts), ("DB", db_pts)):
+    o = BOARDS[key]["outline"]
+    far = max(min(math.dist(a, b) for b in o) for a in pts)
+    log.append("%s outline: enclosure and KiCad corners differ by at most %.3f mm, thickness %.2f" % (key, far, BOARDS[key]["thickness"]))
 log.append("outer lid flap is %.2f mm behind the HCTL cage; Amphenol U77-A111x is 0.28 mm longer" % (-0.85 - CAGE_REAR))
-for r, x, y, w, d, h in DT:
-    if min(abs(x + w - 15), abs(x - 15)) < CAGE_KEEPOUT / 2:
-        log.append("KEEPOUT %s is inside the cage keep-out" % r)
 log.append("lower mainboard into tub, worst overlap %.4f mm3" % sweep(M, [tub.Shape], 19))
 log.append("lower daughterboard onto mainboard, worst overlap %.4f mm3" % sweep(D, [tub.Shape] + M, 14))
 log.append("lower card lid, worst overlap %.4f mm3" % sweep([card_lid.Shape], [tub.Shape] + D + M, 8))
@@ -368,14 +436,23 @@ def gap(a, b):
 
 
 for a, b in ((main_board, tub), (db_board, tub), (parts["SFP_cage"], tub), (parts["SFP_cage"], top_lid),
-             (parts["SFP_cage_posts"], tub), (parts["U2_GW5AT15"], tub), (parts["U1_ASM2464PD"], tub),
-             (parts["J1_USB_C_plug"], tub), (parts["J1_USB_C_plug"], card_lid), (parts["J3_debug"], card_lid),
+             (parts["SFP_cage_posts"], tub), (parts["DB_U2"], tub), (parts["MB_U1"], tub),
+             (parts["J1_USB_C_plug"], tub), (parts["J1_USB_C_plug"], card_lid),
              (card_lid, tub), (top_lid, card_lid), (parts["SFP_cage_posts"], main_board), (parts["SFP_cage_posts"], parts["J2_P2_connector"]), (db_board, card_lid), (db_board, top_lid),
              (parts["Screws_main_M2x3"], card_lid), (parts["Screws_daughter_M2x4"], parts["SFP_cage"])):
     log.append("gap %-18s %-10s %.2f mm" % (a.Name, b.Name, gap(a, b)))
-for n in [p[0] for p in DB]:
-    log.append("gap %-18s tongue %.2f mm, connector %.2f mm" % (n, gap(parts[n], main_board), gap(parts[n], parts["J2_P2_connector"])))
-    log.append("gap %-18s cage posts %.2f mm" % (n, gap(parts[n], parts["SFP_cage_posts"])))
+near = []
+for n, e in ENV.items():
+    for m, t in rest:
+        if m.startswith("Pad") or m == {"MB": "PCB_main", "DB": "PCB_daughter"}[epart[n]["board"]]:
+            continue
+        q = e.BoundBox
+        q.enlarge(.5)
+        if touching(q, t.BoundBox):
+            near.append((e.distToShape(t)[0], n, m))
+for g_, n, m in sorted(near):
+    if g_ < .3:
+        log.append("CLOSE %-8s %-20s %.2f mm" % (n, m, g_))
 bb = tub.Shape.BoundBox
 log.append("daughterboard %.1f mm, connector %.1f mm: board %.2f to %.2f, screw tips at %.2f, tub bottom at %.2f" % (DB_T, STACK, DB_BOT, DB_TOP, DB_TOP - 4, FLOOR_BOT))
 log.append("tub %.1f x %.1f mm, total height with lid %.2f mm, slot part %.1f mm wide" % (bb.XLength, bb.YLength, TOP + LID_T - FLOOR_BOT, W))
@@ -388,4 +465,6 @@ doc.saveAs(os.path.join(OUT, "SFP_Card_Enclosure.FCStd"))
 for o in (tub, card_lid, top_lid):
     Part.export([o], os.path.join(OUT, o.Name + ".step"))
     o.Shape.exportStl(os.path.join(OUT, o.Name + ".stl"), 0.02)
-Part.export(FINAL, os.path.join(OUT, "SFP_Card_Assembly.step"))
+# the small resistors, capacitors, coils and diodes stay out of the STEP file, it would be 14 MB with them
+Part.export([o for o in FINAL if o.Name not in epart or epart[o.Name]["ref"].rstrip("0123456789") not in ("R", "C", "L", "FB", "D")],
+            os.path.join(OUT, "SFP_Card_Assembly.step"))

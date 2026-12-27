@@ -1,15 +1,16 @@
-# Enclosure for the SFP+ card (fourth draft: taller card, 27 December 2026)
+# Enclosure for the SFP+ card (fourth draft: taller card with all electronic parts, 27 December 2026)
 
-**Not ready to machine.** The boards have no layout yet. 3D print the parts first and test the fit in the laptop.
+**Not ready to machine.** The parts are placed on both boards, but nothing is wired yet and they can still move. 3D print the parts first and test the fit in the laptop.
 
 ![Overview](enclosure_overview.png)
 
 | File | Content |
 |---|---|
-| `SFP_Card_Enclosure.FCStd` | FreeCAD model: tub, two lids, both boards, screws, part envelopes |
+| `SFP_Card_Enclosure.FCStd` | FreeCAD model: tub, two lids, both boards with all parts, screws |
 | `Tub`, `Card_lid`, `Outer_lid` (`.step`, `.stl`) | STEP for CNC, STL for 3D printing |
 | `SFP_Card_print.3mf` | All three parts turned the right way up for a slicer, made by `make_print_file.py` |
-| `SFP_Card_Assembly.step` | Everything together |
+| `SFP_Card_Assembly.step` | Everything together, without the small resistors, capacitors, coils and diodes |
+| `read_boards.py`, `board_parts.json` | Part positions from the two KiCad boards. Run the script with `/usr/bin/python3` after moving parts, then `build_enclosure.py` |
 | `build_enclosure.py` | Builds all of the above; parameters at the top. **Overwrites the files here** |
 | `check_tool_reach.py` | Tests whether a 3 mm end mill reaches everything from above and below |
 | `fit_check.txt` | Overlap, assembly and gap checks from the last build |
@@ -52,8 +53,16 @@ Chosen by Leia: HCTL HC-SFP-01L (JLCPCB/LCSC C2897292) with connector HC-SFP-20P
 - Daughterboard underside: parts above the tongue may be up to about 1.2 mm high. Elsewhere there are 3.35 mm down to the tub, except over the FPGA heat block.
 - Mainboard top parts at most 1.4 mm high. The 1.27 mm debug pin header J3 is probably too tall; choose a low one.
 
+## Electronic parts
+All 297 parts of both KiCad boards are in the model, in the groups `Parts_mainboard` and `Parts_daughterboard`. Test points are left out because they are flat.
+- 286 parts use KiCad's own 3D models. These are generic package shapes, not the exact part ordered. The checks use the larger of the model's height and the height in `layout/board_tools.py`.
+- Plain blocks: ASM2464PD, GW5AT-15, the oscillator, four ESD diodes, the DF40 pair (one block for both halves), the cage, its 20-pin connector and the USB-C plug.
+- R2, R3 and R4 on the daughterboard are in the model although they are not to be fitted.
+- **One collision: debug header J3 on the mainboard.** Its pins end 4.0 mm above the board, the card lid starts 1.45 mm above it. The card does not close with it. Leave it unfitted or choose a connector up to 1.4 mm high.
+- Tightest other places: L3 on the mainboard 0.25 mm below the card lid, L4 and L5 on the daughterboard 0.30 mm above the mainboard tongue.
+
 ## Checked
-- No overlaps between any two parts; both boards and both lids can be lowered in from above, in order.
+- No overlaps between any two parts except J3; both boards and both lids can be lowered in from above, in order.
 - A 3 mm end mill reaches all pockets of all three parts from above and below; only drilled holes and countersinks need other tools.
 - Slot walls compared with Framework's own `ExpansionCard.scad` at about 30,000 points: same shape except for one 0.3 mm fillet left out.
 
