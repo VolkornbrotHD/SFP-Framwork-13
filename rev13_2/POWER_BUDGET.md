@@ -19,7 +19,7 @@ Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share on
 
 **Probably, but the data sheet does not settle it. It depends on the firmware and needs a test.**
 
-- The data sheet says the chip has built-in PD logic as a 5 V sink, following PD 3.1 [20]. So it can negotiate, and only at 5 V. It gives no requested current and no setting for it. The public copy read here has only 10 pages; JLCPCB's part page showed no data sheet link to the tool used.
+- The data sheet says the chip has built-in PD logic as a 5 V sink, following PD 3.1 [20]. So it can negotiate, and only at 5 V. It gives no requested current and no setting for it. The copy read here has only 10 pages; JLCPCB's part page showed no data sheet link to the tool used.
 - ASMedia firmware 231204 contains the messages `[Source_Cap]` and `[*** PD contract` [21]. So it reads the laptop's power offer and logs the agreed contract, most likely on the UART. The requested current was not determined.
 - ASMedia's own test boards with SSDs drew peaks of 2.6 to 3.9 A at 5 V [22]. The chip is therefore commonly used above 1.5 A, but this does not prove that it requests 3 A.
 
@@ -215,11 +215,11 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 17. FS, [GPON-SFP-ONT-MAC-I data sheet](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-datasheet-20260119160210.pdf), January 2026, sections II and III
 18. FS, [product page 351565](https://www.fs.com/uk/products/351565.html), read through search excerpts only
 19. FS, [GPON-SFP-ONT-MAC-I configuration guide](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-configuration-guide-20250929122052.pdf)
-20. ASMedia, ASM2464PD data sheet R0.2, [10-page public copy](https://egpu.io/wp-content/uploads/wpforo/attachments/160145/15125-ASM2464PDData-SheetR02-1.pdf), feature list
+20. ASMedia, ASM2464PD data sheet R0.2, 10 pages, feature list (confidential; unofficial copy exists online, deliberately not linked)
 21. [tinygrad/asm2464pd-firmware](https://github.com/tinygrad/asm2464pd-firmware) (2315eb1), text strings in the ASMedia firmware image
-22. ASMedia, Improvement of the VBUS Peak Current, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
+22. ASMedia, Improvement of the VBUS Peak Current (confidential; unofficial copy exists online, deliberately not linked)
 23. ADT-Link, [UT4G](https://www.adt.link/product/UT4G.html). It asks for a separate power supply; whether it draws anything from the laptop is not stated
-24. ASMedia, ASM2464PD/PDX Application Guide, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
+24. ASMedia, ASM2464PD/PDX Application Guide (confidential; unofficial copy exists online, deliberately not linked)
 25. (removed, was the TPS2121 for the rejected second socket)
 26. Framework, [EmbeddedController](https://github.com/FrameworkComputer/EmbeddedController/blob/fwk-lotus-azalea-19573/zephyr/program/framework/src/cypress_pd_common.c), branch `fwk-lotus-azalea-19573`, functions `cypd_pdo_init` and `cypd_set_typec_profile`
 27. [tinygrad/asm2464pd-firmware, issue 60](https://github.com/tinygrad/asm2464pd-firmware/issues/60), found by the research thread, not read here; unanswered user report

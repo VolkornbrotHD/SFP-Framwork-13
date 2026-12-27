@@ -59,9 +59,9 @@
 
 ## Primary sources (download separately; external references not embedded)
 - Framework official Expansion Card CAD: https://github.com/FrameworkComputer/ExpansionCards/blob/main/Mechanical/OpenSCAD/ExpansionCard.scad
-- ASMedia ASM2464PD datasheet Rev 0.2 (public mirror): https://egpu.io/wp-content/uploads/wpforo/attachments/160145/15128-ASM2464PDData-SheetR02-2.pdf
+- ASMedia ASM2464PD datasheet Rev 0.2 (unofficial copy exists online, deliberately not linked)
 - JLCPCB ASM2464PD C7509569 (EasyEDA symbol and footprint listing): https://jlcpcb.com/partdetail/Asmedia-ASM2464PD/C7509569
-- ASMedia technical documents mirrored: https://github.com/xiaowine/chip-docs/tree/main/Asmedia/ASM2464PD
+- ASMedia technical documents: reference schematic and guidelines (unofficial copy exists online, deliberately not linked)
 - Openchips Altium reference design: https://github.com/openchips/ASM2464PD-USB4-to-PCIe4-M.2
 - Canmi21 Altium board and firmware: https://github.com/canmi21/ASM2464PD
 - Experimental KiCad reference (author says SI routing is not validated): https://github.com/a-little-wifi/ASM2464PD-test

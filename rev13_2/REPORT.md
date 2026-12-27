@@ -51,7 +51,9 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 9. FPGA daughterboard: first schematic draft is in `../daughterboard/` (27 December 2026), with its own open points in `REPORT.md` there. GW5AT lane, clock and resource questions still need a Gowin EDA build.
 
 ### From ASM2464PD datasheet Rev 0.4 (added 27 December 2026)
-The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023 ([unofficial copy](https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/2213192675579/file/subPdf_866954_378961_20240708-204655098.pdf), sections 5 and 6.2) changes two things. Both are now in the schematic.
+The schematic was drawn from Rev 0.2. Rev 0.4 of 5 May 2023, sections 5 and 6.2, changes two things. Both are now in the schematic.
+
+> Source: ASMedia, ASM2464PD data sheet Rev 0.4, marked confidential. The facts below were read from an unofficial copy. It exists online, but is deliberately not linked here (Leia, 27 December 2026).
 
 10. **Bridge VCCL rail: fixed 27 December 2026.** Rev 0.4 asks for 1.85 / 1.90 / 1.95 V (min / typ / max); the design gave 1.80 V. R14 is now 39k and R15 18k, both 0.1 % (0402, JLCPCB C852754 and C852579), which gives 1.90 V. With the TLV62569's 2 % feedback tolerance that is about 1.86 to 1.94 V. The rail is now called +1V9. Not measured; ripple and load steps are not included.
 11. **ESD parts: fixed 27 December 2026.** Rev 0.4 says not to use a multi-line ESD package on the USB4 pairs. The four-channel D1 is replaced by four single TPD1E01B04DPLR (D1 to D4, JLCPCB C1972949), one per transmit line: 0.18 pF typical, 0.20 pF maximum, 3.6 V working voltage. The footprint is drawn from TI's land pattern. Rev 0.4's capacitance limit for these lines is not checked.

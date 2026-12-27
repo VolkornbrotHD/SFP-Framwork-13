@@ -57,7 +57,7 @@ P('<b>Assumed for design continuation:</b> 5 V USB-C input, GW5AT simultaneous P
 P('7. References','SectionX')
 for s in [
  'FrameworkComputer/ExpansionCards, Mechanical/OpenSCAD/ExpansionCard.scad: https://github.com/FrameworkComputer/ExpansionCards/blob/main/Mechanical/OpenSCAD/ExpansionCard.scad',
- 'ASMedia ASM2464PD Datasheet Rev 0.2, pinout section 4 and pin description section 5: https://egpu.io/wp-content/uploads/wpforo/attachments/160145/15128-ASM2464PDData-SheetR02-2.pdf',
+ 'ASMedia ASM2464PD Datasheet Rev 0.2, pinout section 4 and pin description section 5 (unofficial copy exists online, deliberately not linked)',
  'JLCPCB C7509569: https://jlcpcb.com/partdetail/Asmedia-ASM2464PD/C7509569',
  'Openchips ASM2464PD Altium reference: https://github.com/openchips/ASM2464PD-USB4-to-PCIe4-M.2',
  'Canmi21 ASM2464PD board: https://github.com/canmi21/ASM2464PD',

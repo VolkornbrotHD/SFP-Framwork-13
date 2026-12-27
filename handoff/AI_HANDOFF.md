@@ -124,8 +124,9 @@ They are in the project's shared folder, under `datasheets/`:
 
 **Do not copy ASMedia documents or their contents into this repo.** The notes about the ASM2464PD come from third-party copies of papers that ASMedia marks as confidential. Because the source is unofficial, treat those facts as unconfirmed.
 
+**Do not link to those copies either** (Leia, 27 December 2026). Name the document and its revision, and say that an unofficial copy exists online. Documents used: ASM2464PD data sheets Rev 0.2 and 0.4, reference schematic TYPE_C_M2_W_TI_R03, application guide, VBUS peak current note.
+
 Public places used so far:
-- `github.com/xiaowine/chip-docs` (d33d732): copies of ASMedia's data sheet and reference schematic
 - `github.com/canmi21/ASM2464PD` (0a7fafd): symbol and footprint
 - `github.com/openchips/ASM2464PD-USB4-to-PCIe4-M.2` (1397578) and `github.com/a-little-wifi/ASM2464PD-test` (35a5ef7): downloaded, not compared
 - `github.com/FrameworkComputer/ExpansionCards`: card shape

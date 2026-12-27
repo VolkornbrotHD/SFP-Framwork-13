@@ -153,8 +153,8 @@ with (out/'README.md').open('w') as f:f.write('''# Rev 13.1 - ASM2464PD mainboar
 Obtain the original ASMedia reference schematic (e.g. `ASM2464PD_TYPE_C_M2_W_TI_R03.pdf`) and exact J2 mating pair. Cross-check every U1 ball and implement regulator, clock, ESD, reset and USB-C orientation networks. Run KiCad ERC before claiming electrical verification.
 
 ## Sources
-- https://egpu.io/wp-content/uploads/wpforo/attachments/160145/15128-ASM2464PDData-SheetR02-2.pdf
-- https://github.com/xiaowine/chip-docs/tree/main/Asmedia/ASM2464PD
+- ASMedia ASM2464PD datasheet Rev 0.2 (unofficial copy exists online, deliberately not linked)
+- ASMedia reference documents for the ASM2464PD (unofficial copy exists online, deliberately not linked)
 - https://github.com/openchips/ASM2464PD-USB4-to-PCIe4-M.2
 - https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105444/1054440001_sd.pdf?inline
 ''')

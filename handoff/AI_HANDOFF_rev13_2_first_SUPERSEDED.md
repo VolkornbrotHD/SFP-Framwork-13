@@ -60,7 +60,7 @@ Orderable part for every component; J1 and J2 part numbers and orientation prove
 - Sandbox without KiCad: Ubuntu 24.04 only has KiCad 7 (no CLI ERC). `debootstrap questing` into a chroot (components main,universe) and apt-install `kicad kicad-symbols kicad-footprints`.
 
 ## Sources (not bundled; ASMedia documents are marked confidential)
-- github.com/xiaowine/chip-docs (d33d732), `Asmedia/ASM2464PD/`: datasheet R0_2, reference schematic TYPE_C_M2_W_TI_R03, guidelines
+- ASMedia: datasheet R0_2, reference schematic TYPE_C_M2_W_TI_R03, guidelines (unofficial copy exists online, deliberately not linked)
 - github.com/canmi21/ASM2464PD (0a7fafd): Altium symbol and footprint used
 - github.com/openchips/ASM2464PD-USB4-to-PCIe4-M.2 (1397578) and github.com/a-little-wifi/ASM2464PD-test (35a5ef7): downloaded, **not compared**
 - The JLCPCB C7509569 library was never obtained.
