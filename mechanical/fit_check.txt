@@ -1,0 +1,25 @@
+Tub        valid=True solids=1 volume=7143 mm3 (19.3 g aluminium)
+Card_lid   valid=True solids=1 volume=1309 mm3 (3.5 g aluminium)
+Outer_lid  valid=True solids=1 volume=2320 mm3 (6.3 g aluminium)
+lower daughterboard into tub, worst overlap 0.0000 mm3
+lower mainboard onto daughterboard, worst overlap 0.0000 mm3
+lower card lid, worst overlap 0.0000 mm3
+lower outer lid, worst overlap 0.0000 mm3
+gap PCB_main           Tub        0.00 mm
+gap PCB_daughter       Tub        0.00 mm
+gap SFP_cage           Tub        0.30 mm
+gap SFP_cage           Outer_lid  0.30 mm
+gap SFP_cage_posts     Tub        0.75 mm
+gap U2_GW5AT15         Tub        0.40 mm
+gap U1_ASM2464PD       Tub        0.70 mm
+gap J1_USB_C_plug      Tub        0.05 mm
+gap J1_USB_C_plug      Card_lid   0.16 mm
+gap J3_debug           Card_lid   0.05 mm
+gap Card_lid           Tub        0.00 mm
+gap Outer_lid          Card_lid   0.05 mm
+gap PCB_main           SFP_cage   3.10 mm
+gap U2_GW5AT15         cage posts 0.95 mm
+gap U12_RP2040         cage posts 1.65 mm
+gap U3_flash           cage posts 1.65 mm
+gap Y2_156M25          cage posts 1.65 mm
+tub 30.0 x 82.2 mm, total height with lid 15.10 mm, slot part 30.0 mm wide
