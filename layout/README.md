@@ -14,9 +14,9 @@ Open `../daughterboard/Rev13_Daughterboard.kicad_pcb` or `../rev13_2/Rev13_Mainb
 - **Mainboard underside:** bridge chip over its heat block, two regulators, the 5 V switch and the flash. The regulators are at the daughterboard end, away from the USB4 lines.
 
 ## Checked
-- `check_placement.py` reads the saved boards back: all 312 parts are placed and every pad has the net from the pin tables. No parts overlap, no pad is outside its board, and no part is in a blocked or too low zone. Moving three parts on purpose was detected.
+- `check_placement.py` reads the saved boards back: all 324 parts are placed and every pad has the net from the pin tables. No parts overlap, no pad is outside its board, and no part is in a blocked or too low zone. Moving three parts on purpose was detected.
 - KiCad's own rule check finds no short, no pad spacing error and no difference from the schematics. What it does report:
-  - The connections that are not wired yet (about 960).
+  - The connections that are not wired yet (about 990).
   - J1: its outer pads are 0.11 mm from the edge of the plug tongue. That comes from KiCad's Molex footprint. Compare with Molex's drawing.
   - Overlapping courtyards at the cage (KiCad draws it 17.35 mm wide, HCTL's drawing asks for 16.25 mm) and at the FPGA (small capacitors deliberately closer than 0.5 mm).
   - H5, the hole for a cage leg, touches J2's courtyard, not its body.
@@ -27,12 +27,13 @@ Open `../daughterboard/Rev13_Daughterboard.kicad_pcb` or `../rev13_2/Rev13_Mainb
 3. Part heights are typical values for each package, not read from every data sheet.
 4. The wiring rules in the project files (0.1 mm spacing, 0.12 mm tracks, 8 layers) are starting values. Compare them with JLCPCB's limits first.
 5. Most daughterboard test points are on the underside, so they can only be reached with the board out of the tub. The boot button point, reset and ground are on top.
-6. The enclosure model still has the older part envelopes. The debug connector J4 is now the upright type: 4.25 mm high, on the left strip.
+6. The enclosure model does not have the 12 small control-signal resistors (R30 to R41, about 0.3 mm high) yet. No other part moved. The debug connector J4 is now the upright type: 4.25 mm high, on the left strip.
 
 ## Files
 | File | Purpose |
 |---|---|
-| `place_daughterboard.py`, `place_mainboard.py` | Make the two board files. **They overwrite them**, so stop using them once anyone moves parts in KiCad |
+| `place_mainboard.py` | Writes the mainboard file. Parts already on the board stay where they are, new ones are added. **Tracks are lost**, so stop using it once wiring starts |
+| `place_daughterboard.py` | Makes the daughterboard file from nothing. **It overwrites the board**, so stop using it once anyone moves parts in KiCad |
 | `board_tools.py` | Shared placement code. Run everything with `/usr/bin/python3`, which has KiCad's module |
 | `check_placement.py`, `distances.py`, `check_placement.txt` | Checks and their last result |
 | `pictures.sh`, `render.sh` | Make `placement.pdf` and `placement.png` |

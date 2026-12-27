@@ -1,6 +1,6 @@
 daughterboard 188 parts, 614 pins, wrong or missing nets: 0 []
   pads outside board 0 overlaps 0 zone conflicts 0
-mainboard 124 parts, 545 pins, wrong or missing nets: 0 []
+mainboard 136 parts, 587 pins, wrong or missing nets: 0 []
   pads outside board 0 overlaps 0 zone conflicts 0
 P2 on J2: 60 pads compared, not above each other: []
 U2 ball to nearest capacitor: median 3.2, worst [(5.9, 'C7', 'VDDH_1V8'), (4.8, 'C4', 'VCCX_3V3'), (4.6, 'A6', 'VDDA_0V92'), (4.3, 'F3', 'DB_3V3'), (4.1, 'A9', 'VDDA_0V92'), (4.1, 'F12', '+1V2'), (4.1, 'C9', '+0V93'), (4.0, 'B4', 'VDDT_0V92')]

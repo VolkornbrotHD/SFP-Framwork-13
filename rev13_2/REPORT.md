@@ -10,7 +10,7 @@
 - `gen.py` was updated by hand to match, but cannot be run here: it needs input files from the machine it was written on.
 - Every assigned footprint has pads for its symbol pins. J2 has one since 27 December 2026 (see item 3).
 
-- **Fixed 27 December 2026:** the shield pin of J1 was called S1 in the symbol but SH in the footprint, so the plug's shield had no ground connection. The symbol now uses SH. All 124 parts were compared again: every pad has its pin.
+- **Fixed 27 December 2026:** the shield pin of J1 was called S1 in the symbol but SH in the footprint, so the plug's shield had no ground connection. The symbol now uses SH. All parts were compared again (136 with the control signals of item 3): every pad has its pin.
 
 ## Design choices
 Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03 (decoupling, strapping, AC coupling, 220k bleeds, REXT, crystal capacitor, flash pull-ups, VBUS sense divider). Departures:
@@ -21,12 +21,28 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 - **J1 is a plug, the reference uses a receptacle, so TX/RX and SBU are crossed** relative to the reference. CC1 to A5, CC2 open. This is my reading of Type-C cable wiring and needs independent review. The Rev 13.1 SBU assignment was the other way round.
 
 ## Open items, most serious first
-1. **Power budget.** Estimated in [POWER_BUDGET.md](POWER_BUDGET.md): about 7.0 W (1.40 A at 5 V) with a class 2 module, against the port's default 1.5 A. A 1.8 W RJ45 module just fits; GPON and stronger RJ45 modules need 3 A or a lower FPGA draw. One port only, no second socket. Still open: the FPGA figure is an allowance, passive DAC is outside Gowin's stated transceiver use, J2 cannot report the port's current limit, and the TPS2069C limit is too high to protect the port.
+1. **Power budget.** Estimated in [POWER_BUDGET.md](POWER_BUDGET.md): about 7.0 W (1.40 A at 5 V) with a class 2 module, against the port's default 1.5 A. A 1.8 W RJ45 module just fits; GPON and stronger RJ45 modules need 3 A or a lower FPGA draw. One port only, no second socket. Still open: the FPGA figure is an allowance, passive DAC is outside Gowin's stated transceiver use, the port's current limit can only be read from the bridge's serial log, if at all, and the TPS2069C limit is too high to protect the port.
 2. **Inrush.** Capacitance on 5 V is far above the usual USB 10 uF limit and there is no input inrush limiter. See ASMedia's VBUS current peak note.
 3. **J2 plugs straight into the daughterboard; the flex cable is gone** (Leia, 27 December 2026). J2 is a Hirose DF40C-60DS-0.4V(51) receptacle on the mainboard's **top**. Its partner P2 is a DF40C-60DP-0.4V(51) header on the daughterboard's **underside** (changed later the same day: Leia chose a taller card, so the daughterboard sits above the mainboard). KiCad's footprint gives a 1.5 mm stack, which the enclosure uses.
    - **Pin numbers match 1 to 1**, with no mirroring, so P2 uses the same pin table as J2. Checked on all 60 pads of KiCad's two footprints, with either board on top.
    - 5 V: seven contacts at 0.3 A give 2.1 A. The daughterboard needs at most about 1.2 A (3.5 W module). Whether 0.3 A holds with all contacts loaded is not checked.
-   - Still open: no PCIe Gen3 rating found for DF40, and the pinout's signal quality is not simulated. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
+   - **Control signals connected (27 December 2026)** through R30 to R41, without changing any pin number:
+
+     | J2 pin | Signal | Bridge pin | Part |
+     |---|---|---|---|
+     | 28, 30 | I2C clock, data | I2C_CLK_P (E1), I2C_DATA_P (F1) | R30, R31, 0 ohm. Pull-ups are on the daughterboard |
+     | 32 | INT#, from the daughterboard | GPIO14 (A20) | R32, 1k |
+     | 38 | Serial, bridge to RP2040 | UART_TX (B21) | R33, 10k |
+     | 36 | Serial, RP2040 to bridge | UART_RX (A21) | R34, 1k |
+     | 37 | WAKE# | GPIO22 (A13) | R35, 1k, and R36, 10k to 3.3 V |
+     | 42 | Daughterboard present, low = plugged in | GPIO19 (A10) | R37, 1k, and R38, 100k to 3.3 V |
+     | 44 | Daughterboard power good | GPIO20 (A11) | R39, 1k |
+     | 46, 48 | Two spare lines to the FPGA | GPIO21 (A12), GPIO23 (A14) | R40, R41, 1k |
+
+   - R33 is large on purpose. UART_TX is read at power-up and must be high (R28, 4.7k). With 10k in series, an unpowered daughterboard cannot pull it below about 2.4 V (calculated; the bridge needs 2.0 V).
+   - USB 2.0 (pins 41 and 43) stays open: the bridge's USB 2.0 pins go to the laptop. The RP2040's USB is reached through the test adapter.
+   - **The wires alone do nothing yet.** Whether ASMedia's stock firmware uses I2C or these GPIO pins is not known, so WAKE#, presence, INT# and power good probably need changed firmware. Pin facts come from third-party copies of ASMedia documents.
+   - Still open: no PCIe Gen3 rating found for DF40, and the pinout's signal quality is not simulated.
 4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
 5. **ESD** only on the two transmit pairs, as populated in the reference. None on receive, CC, SBU or D+/D-.
 6. **Size: all parts fit** (first placement, 27 December 2026), including the SOIC-8 flash. The debug header J3 is **not fitted** (Leia, 27 December 2026; marked DNP): it is too tall for the card lid. Its holes stay on the board for debugging with the lid off.

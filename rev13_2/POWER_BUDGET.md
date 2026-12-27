@@ -181,7 +181,7 @@ The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provide
 ## 6. Risks and required changes
 
 1. **DAC signal quality.** Gowin's datasheet says that above 8 Gbit/s the GW5AT-15's transceivers support on-board connections only, not backplanes [6]. A DAC runs at 10.3 Gbit/s over cable. A Gowin test on the larger GW5AT-60 did pass 10 to 11 Gbit/s over 2 m HDMI and DisplayPort cables, and 12 Gbit/s through a fibre module [11]. That is encouraging, but it is not SFP+ compliance and not this chip. Treat fibre as the safe path and passive DAC as experimental, short cables first. A retimer would help but costs power and space. Ask Gowin.
-2. **The card does not know whether it has 1.5 A or 3 A.** J2 carries no such signal: its I2C, UART, GPIO and power-good pins are unconnected. Connect at least one path, for example the bridge's UART.
+2. **The card does not know whether it has 1.5 A or 3 A.** Since 27 December 2026 the RP2040 can listen to the bridge's serial output (J2 pin 38), where the firmware most likely logs the power contract. Not tested: speed, format and whether the log appears early enough. Until it is read, assume 1.5 A.
 3. **TPS2069C does not protect the port.** Its current limit is 1.6 to 2.7 A [5], above what a 1.5 A port has left after the bridge. Its fault output (pin 3) is also unconnected. Consider an adjustable switch such as the TPS2553 (in stock at JLCPCB, data sheet not checked), and connect the fault pin.
 4. **FPGA power is unknown.** At 5.0 V, class 2 leaves about 0.5 W spare from the port, about 0.4 W at the FPGA. At 4.75 V it leaves about 0.1 W.
 5. **Heat.** Up to about 7 W ends up in a very small case, and 8 W with a 2.5 W copper module. No thermal check exists.

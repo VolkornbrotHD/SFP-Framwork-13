@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/leia/Cloude/SFP-Framwork-13/rev13_2/Rev13_Mainboard.kicad_sch")
-		(date "2026-12-27T21:33:09")
+		(date "2026-12-27T22:55:17")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -8030,6 +8030,654 @@
 			)
 		)
 		(comp
+			(ref "R30")
+			(value "0R")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "131d9318-653c-592d-932b-f5b6ae1e1a9b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "0R")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "effdaae6-aedd-5fa0-8f07-8d67ec5b1e90")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R32")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "6e21ab0c-170e-528f-9fb2-59a61e04c80d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R33")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "86754773-57a6-5219-9c52-a706b96cda08")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R34")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "45e1fa0a-38c9-56c7-97a7-4ff25e6f5a97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R35")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "da9835a1-49e1-50e5-825f-8ed97ab25a63")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R36")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "5a3b3304-3c35-5de5-b6dc-36da1b3a9543")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R37")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "b4d020a6-d9c8-577c-b601-81d9bbcad9a4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R38")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "f08803ed-fc6f-58f8-9634-38994ba75e16")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R39")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "cb080a35-e0eb-5399-aff9-3a7ab78446f3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R40")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "594fab29-f3e6-5ab4-9a7b-a540a4cf4627")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R41")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0201_0603Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0201_0603Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Small")
+				(description "Resistor, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "port_debug")
+			)
+			(property
+				(name "Sheetfile")
+				(value "port_debug.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/port_debug/")
+				(tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/")
+			)
+			(tstamps "44dbfbc2-52de-5352-b37e-d25f3d9624bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U6")
 			(value "W25X40CLSN")
 			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
@@ -11249,6 +11897,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "D13")
 				(pinfunction "VCCH_D13")
@@ -11717,6 +12375,27 @@
 		)
 		(net
 			(code "24")
+			(name "DB_PRESENT#")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "42")
+				(pinfunction "Pin_42_42")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
 			(name "DB_PWR_EN")
 			(class "Default")
 			(node
@@ -11738,7 +12417,23 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
+			(name "DB_PWR_GOOD")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "44")
+				(pinfunction "Pin_44_44")
+				(pintype "passive")
+			)
+			(node
+				(ref "R39")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
 			(name "EN_3V3")
 			(class "Default")
 			(node
@@ -11754,7 +12449,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "EN_SEQ")
 			(class "Default")
 			(node
@@ -11776,7 +12471,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
 			(name "FLASH_CS#")
 			(class "Default")
 			(node
@@ -11793,7 +12488,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "30")
 			(name "FLASH_HOLD#")
 			(class "Default")
 			(node
@@ -11809,7 +12504,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "31")
 			(name "FLASH_MISO")
 			(class "Default")
 			(node
@@ -11826,7 +12521,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "32")
 			(name "FLASH_MOSI")
 			(class "Default")
 			(node
@@ -11843,7 +12538,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "33")
 			(name "FLASH_SCK")
 			(class "Default")
 			(node
@@ -11860,7 +12555,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "34")
 			(name "FLASH_WP#")
 			(class "Default")
 			(node
@@ -11876,7 +12571,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "35")
 			(name "GND")
 			(class "Default")
 			(node
@@ -13059,7 +13754,199 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "36")
+			(name "GPIO0_SOC")
+			(class "Default")
+			(node
+				(ref "R40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A12")
+				(pinfunction "GPIO21_A12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "GPIO1_SOC")
+			(class "Default")
+			(node
+				(ref "R41")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A14")
+				(pinfunction "GPIO23_A14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "I2C_SCL")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "28")
+				(pinfunction "Pin_28_28")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "I2C_SCL_SOC")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "E1")
+				(pinfunction "I2C_CLK_P_E1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "I2C_SDA")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "30")
+				(pinfunction "Pin_30_30")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "I2C_SDA_SOC")
+			(class "Default")
+			(node
+				(ref "R31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "F1")
+				(pinfunction "I2C_DATA_P_F1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "INT#")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "32")
+				(pinfunction "Pin_32_32")
+				(pintype "passive")
+			)
+			(node
+				(ref "R32")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "INT_SOC")
+			(class "Default")
+			(node
+				(ref "R32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A20")
+				(pinfunction "GPIO14_A20")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "MB_UART_RX")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "38")
+				(pinfunction "Pin_38_38")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "MB_UART_TX")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "36")
+				(pinfunction "Pin_36_36")
+				(pintype "passive")
+			)
+			(node
+				(ref "R33")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "P2_GPIO0")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "46")
+				(pinfunction "Pin_46_46")
+				(pintype "passive")
+			)
+			(node
+				(ref "R40")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "P2_GPIO1")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "48")
+				(pinfunction "Pin_48_48")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
 			(name "PERST#")
 			(class "Default")
 			(node
@@ -13076,7 +13963,23 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "49")
+			(name "PRESENT_SOC")
+			(class "Default")
+			(node
+				(ref "R37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A10")
+				(pinfunction "GPIO19_A10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
 			(name "PTX0+")
 			(class "Default")
 			(node
@@ -13092,7 +13995,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "51")
 			(name "PTX0-")
 			(class "Default")
 			(node
@@ -13108,7 +14011,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "52")
 			(name "PTX1+")
 			(class "Default")
 			(node
@@ -13124,7 +14027,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "53")
 			(name "PTX1-")
 			(class "Default")
 			(node
@@ -13140,7 +14043,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "54")
 			(name "PTX2+")
 			(class "Default")
 			(node
@@ -13156,7 +14059,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "55")
 			(name "PTX2-")
 			(class "Default")
 			(node
@@ -13172,7 +14075,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "56")
 			(name "PTX3+")
 			(class "Default")
 			(node
@@ -13188,7 +14091,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "57")
 			(name "PTX3-")
 			(class "Default")
 			(node
@@ -13204,7 +14107,23 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "58")
+			(name "PWR_GOOD_SOC")
+			(class "Default")
+			(node
+				(ref "R39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A11")
+				(pinfunction "GPIO20_A11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
 			(name "REFCLK+")
 			(class "Default")
 			(node
@@ -13221,7 +14140,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "60")
 			(name "REFCLK-")
 			(class "Default")
 			(node
@@ -13238,7 +14157,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "61")
 			(name "REXT")
 			(class "Default")
 			(node
@@ -13254,7 +14173,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "62")
 			(name "RST#")
 			(class "Default")
 			(node
@@ -13275,7 +14194,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "63")
 			(name "RX0+")
 			(class "Default")
 			(node
@@ -13292,7 +14211,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "64")
 			(name "RX0-")
 			(class "Default")
 			(node
@@ -13309,7 +14228,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "65")
 			(name "RX1+")
 			(class "Default")
 			(node
@@ -13326,7 +14245,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "66")
 			(name "RX1-")
 			(class "Default")
 			(node
@@ -13343,7 +14262,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "67")
 			(name "RX2+")
 			(class "Default")
 			(node
@@ -13360,7 +14279,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "68")
 			(name "RX2-")
 			(class "Default")
 			(node
@@ -13377,7 +14296,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "69")
 			(name "RX3+")
 			(class "Default")
 			(node
@@ -13394,7 +14313,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "70")
 			(name "RX3-")
 			(class "Default")
 			(node
@@ -13411,7 +14330,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "71")
 			(name "SBU1")
 			(class "Default")
 			(node
@@ -13428,7 +14347,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "72")
 			(name "SBU2")
 			(class "Default")
 			(node
@@ -13445,7 +14364,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "73")
 			(name "TEST_EN")
 			(class "Default")
 			(node
@@ -13461,7 +14380,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "74")
 			(name "TX0+")
 			(class "Default")
 			(node
@@ -13477,7 +14396,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "75")
 			(name "TX0-")
 			(class "Default")
 			(node
@@ -13493,7 +14412,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "76")
 			(name "TX1+")
 			(class "Default")
 			(node
@@ -13509,7 +14428,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "77")
 			(name "TX1-")
 			(class "Default")
 			(node
@@ -13525,7 +14444,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "78")
 			(name "TX2+")
 			(class "Default")
 			(node
@@ -13541,7 +14460,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "79")
 			(name "TX2-")
 			(class "Default")
 			(node
@@ -13557,7 +14476,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "80")
 			(name "TX3+")
 			(class "Default")
 			(node
@@ -13573,7 +14492,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "81")
 			(name "TX3-")
 			(class "Default")
 			(node
@@ -13589,13 +14508,18 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "82")
 			(name "UART_RX")
 			(class "Default")
 			(node
 				(ref "J3")
 				(pin "3")
 				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -13606,7 +14530,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "83")
 			(name "UART_TX")
 			(class "Default")
 			(node
@@ -13621,6 +14545,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "B21")
 				(pinfunction "UART_TX_B21")
@@ -13628,7 +14557,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "84")
 			(name "URX0+")
 			(class "Default")
 			(node
@@ -13644,7 +14573,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "85")
 			(name "URX0-")
 			(class "Default")
 			(node
@@ -13660,7 +14589,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "86")
 			(name "URX1+")
 			(class "Default")
 			(node
@@ -13676,7 +14605,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "87")
 			(name "URX1-")
 			(class "Default")
 			(node
@@ -13692,7 +14621,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "88")
 			(name "USB_D+")
 			(class "Default")
 			(node
@@ -13709,7 +14638,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "89")
 			(name "USB_D-")
 			(class "Default")
 			(node
@@ -13726,7 +14655,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "90")
 			(name "UTX0+")
 			(class "Default")
 			(node
@@ -13742,7 +14671,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "91")
 			(name "UTX0-")
 			(class "Default")
 			(node
@@ -13758,7 +14687,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "92")
 			(name "UTX1+")
 			(class "Default")
 			(node
@@ -13774,7 +14703,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "93")
 			(name "UTX1-")
 			(class "Default")
 			(node
@@ -13790,7 +14719,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "94")
 			(name "VBUS_5V")
 			(class "Default")
 			(node
@@ -13883,7 +14812,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "95")
 			(name "VBUS_SENSE")
 			(class "Default")
 			(node
@@ -13909,7 +14838,44 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "96")
+			(name "WAKE#")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "37")
+				(pinfunction "Pin_37_37")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "97")
+			(name "WAKE_SOC")
+			(class "Default")
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "A13")
+				(pinfunction "GPIO22_A13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "98")
 			(name "XTAL_XI")
 			(class "Default")
 			(node
@@ -13931,7 +14897,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "99")
 			(name "XTAL_XO")
 			(class "Default")
 			(node
@@ -13953,7 +14919,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "100")
 			(name "unconnected-(J1-VCONN-PadB5)")
 			(class "Default")
 			(node
@@ -13964,73 +14930,7 @@
 			)
 		)
 		(net
-			(code "83")
-			(name "unconnected-(J2-Pin_28-Pad28)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "28")
-				(pinfunction "Pin_28_28")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "84")
-			(name "unconnected-(J2-Pin_30-Pad30)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "30")
-				(pinfunction "Pin_30_30")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "85")
-			(name "unconnected-(J2-Pin_32-Pad32)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "32")
-				(pinfunction "Pin_32_32")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "86")
-			(name "unconnected-(J2-Pin_36-Pad36)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "36")
-				(pinfunction "Pin_36_36")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "87")
-			(name "unconnected-(J2-Pin_37-Pad37)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "37")
-				(pinfunction "Pin_37_37")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "88")
-			(name "unconnected-(J2-Pin_38-Pad38)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "38")
-				(pinfunction "Pin_38_38")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "89")
+			(code "101")
 			(name "unconnected-(J2-Pin_41-Pad41)")
 			(class "Default")
 			(node
@@ -14041,18 +14941,7 @@
 			)
 		)
 		(net
-			(code "90")
-			(name "unconnected-(J2-Pin_42-Pad42)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "42")
-				(pinfunction "Pin_42_42")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "91")
+			(code "102")
 			(name "unconnected-(J2-Pin_43-Pad43)")
 			(class "Default")
 			(node
@@ -14063,40 +14952,7 @@
 			)
 		)
 		(net
-			(code "92")
-			(name "unconnected-(J2-Pin_44-Pad44)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "44")
-				(pinfunction "Pin_44_44")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "93")
-			(name "unconnected-(J2-Pin_46-Pad46)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "46")
-				(pinfunction "Pin_46_46")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "94")
-			(name "unconnected-(J2-Pin_48-Pad48)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "48")
-				(pinfunction "Pin_48_48")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "95")
+			(code "103")
 			(name "unconnected-(U1A-CC2-PadY6)")
 			(class "Default")
 			(node
@@ -14107,7 +14963,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "104")
 			(name "unconnected-(U1A-GPIO0-PadD1)")
 			(class "Default")
 			(node
@@ -14118,7 +14974,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "105")
 			(name "unconnected-(U1A-GPIO1-PadC1)")
 			(class "Default")
 			(node
@@ -14129,7 +14985,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "106")
 			(name "unconnected-(U1A-GPIO2-PadB1)")
 			(class "Default")
 			(node
@@ -14140,7 +14996,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "107")
 			(name "unconnected-(U1A-GPIO3-PadA1)")
 			(class "Default")
 			(node
@@ -14151,18 +15007,7 @@
 			)
 		)
 		(net
-			(code "100")
-			(name "unconnected-(U1A-GPIO14-PadA20)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A20")
-				(pinfunction "GPIO14_A20")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "101")
+			(code "108")
 			(name "unconnected-(U1A-GPIO15-PadA6)")
 			(class "Default")
 			(node
@@ -14173,7 +15018,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "109")
 			(name "unconnected-(U1A-GPIO16-PadA7)")
 			(class "Default")
 			(node
@@ -14184,7 +15029,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "110")
 			(name "unconnected-(U1A-GPIO17-PadA8)")
 			(class "Default")
 			(node
@@ -14195,7 +15040,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "111")
 			(name "unconnected-(U1A-GPIO18-PadA9)")
 			(class "Default")
 			(node
@@ -14206,62 +15051,7 @@
 			)
 		)
 		(net
-			(code "105")
-			(name "unconnected-(U1A-GPIO19-PadA10)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A10")
-				(pinfunction "GPIO19_A10")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "106")
-			(name "unconnected-(U1A-GPIO20-PadA11)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A11")
-				(pinfunction "GPIO20_A11")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "107")
-			(name "unconnected-(U1A-GPIO21-PadA12)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A12")
-				(pinfunction "GPIO21_A12")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "108")
-			(name "unconnected-(U1A-GPIO22-PadA13)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A13")
-				(pinfunction "GPIO22_A13")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "109")
-			(name "unconnected-(U1A-GPIO23-PadA14)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "A14")
-				(pinfunction "GPIO23_A14")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "110")
+			(code "112")
 			(name "unconnected-(U1A-GPIO24-PadA15)")
 			(class "Default")
 			(node
@@ -14272,7 +15062,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "113")
 			(name "unconnected-(U1A-GPIO25-PadA16)")
 			(class "Default")
 			(node
@@ -14283,7 +15073,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "114")
 			(name "unconnected-(U1A-GPIO26-PadA17)")
 			(class "Default")
 			(node
@@ -14294,35 +15084,13 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "115")
 			(name "unconnected-(U1A-GPIO27-PadA18)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "A18")
 				(pinfunction "GPIO27_A18")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "114")
-			(name "unconnected-(U1A-I2C_CLK_P-PadE1)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "E1")
-				(pinfunction "I2C_CLK_P_E1")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "115")
-			(name "unconnected-(U1A-I2C_DATA_P-PadF1)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "F1")
-				(pinfunction "I2C_DATA_P_F1")
 				(pintype "passive+no_connect")
 			)
 		)

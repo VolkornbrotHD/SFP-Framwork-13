@@ -150,6 +150,14 @@ class Layout:
             q=[r for r in order];s.rnd.shuffle(q);t=0
             for r in q:t+=s.place(r) or 0
             print('pass',k,'cost %.0f'%t,'unplaced',[r for r in order if not s.parts[r].pos])
+    def keep_from(s,path):
+        """parts that the saved board already has stay where they are; returns their names"""
+        r=[]
+        for f in pcbnew.LoadBoard(path).GetFootprints():
+            p=s.parts.get(f.GetReference())
+            if p and f.GetFPIDAsString().split(':')[-1]==p.fpn:
+                q=f.GetPosition();s.put(p.ref,round(q.x/1e6-OX,4),round(OY-q.y/1e6,4),f.GetOrientationDegrees(),'B' if f.IsFlipped() else 'F',p.fixed);r.append(p.ref)
+        return r
     def hole(s,ref,x,y,d,pad=None):
         """bare non-plated hole, board only"""
         f=pcbnew.FOOTPRINT(s.b);f.SetReference(ref);f.SetValue('hole');f.Value().SetVisible(False);f.Reference().SetVisible(False);f.SetAttributes(pcbnew.FP_BOARD_ONLY|pcbnew.FP_EXCLUDE_FROM_BOM|pcbnew.FP_EXCLUDE_FROM_POS_FILES)

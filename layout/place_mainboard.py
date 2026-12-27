@@ -1,4 +1,5 @@
-"""First placement of the mainboard, no wiring. OVERWRITES ../rev13_2/Rev13_Mainboard.kicad_pcb.
+"""Placement of the mainboard, no wiring. WRITES ../rev13_2/Rev13_Mainboard.kicad_pcb anew: parts already on it keep their place and new
+parts are added, but tracks and anything else drawn by hand are lost. "place_mainboard.py 6 .1 --fresh" places everything again.
 F = top (faces the card lid and the daughterboard), B = underside (heat block)."""
 import sys,re
 from board_tools import *
@@ -62,5 +63,7 @@ hs=['C45','C47','C49','C51','C46','C48','C50','C52','D1','D2','D3','D4']+[c for 
 big=[c for c in P if '0603' in P[c].fpn]
 rest=[r for r in P if not P[r].fixed and r not in ics+hs+big]
 if __name__=='__main__':
-    s.auto(ics+big+hs+rest,passes=int(sys.argv[1]) if len(sys.argv)>1 else 6);s.save(OUT)
+    kept=[] if '--fresh' in sys.argv else s.keep_from(OUT);new=[r for r in ics+big+hs+rest if r not in kept]
+    print(len(kept),'parts stay, to place:',' '.join(new))
+    s.auto(new,passes=int(sys.argv[1]) if len(sys.argv)>1 else 6);s.save(OUT)
     for r in ics:print(r,P[r].pos and [round(v,1) if type(v)==float else v for v in P[r].pos])

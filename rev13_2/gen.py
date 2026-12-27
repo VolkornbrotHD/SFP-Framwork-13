@@ -56,7 +56,7 @@ def nxt(p):cnt[p]=cnt.get(p,0)+1;return f'{p}{cnt[p]}'
 F={'R':'Resistor_SMD:R_0201_0603Metric','R4':'Resistor_SMD:R_0402_1005Metric','C':'Capacitor_SMD:C_0201_0603Metric','C4':'Capacitor_SMD:C_0402_1005Metric','C6':'Capacitor_SMD:C_0603_1608Metric'}
 def R(sh,v,a,b,f='R',lcsc=None):add(sh,nxt('R'),'Device','R_Small',v,F[f],{'1':a,'2':b},lcsc=lcsc)
 def C(sh,v,a,b,f='C'):add(sh,nxt('C'),'Device','C_Small',v,F[f],{'1':a,'2':b})
-sig={'PERST0#':'PERST#','REXT':'REXT','SPI_CS#':'FLASH_CS#','SPI_CLK':'FLASH_SCK','SPI_DO':'FLASH_MOSI','SPI_DI':'FLASH_MISO','XI':'XTAL_XI','XO':'XTAL_XO','UART_TX':'UART_TX','UART_RX':'UART_RX','VBUS':'VBUS_SENSE','CC1':'CC1','CC2':None,'UDP':'USB_D+','UDM':'USB_D-','SBU1':'SBU1','SBU2':'SBU2','RST#':'RST#','TEST_EN':'TEST_EN','HDDPC':'DB_PWR_EN','GPIO8':'CLKREQ_SOC','REFCLKP0':'REFCLK+','REFCLKN0':'REFCLK-'}
+sig={'PERST0#':'PERST#','REXT':'REXT','SPI_CS#':'FLASH_CS#','SPI_CLK':'FLASH_SCK','SPI_DO':'FLASH_MOSI','SPI_DI':'FLASH_MISO','XI':'XTAL_XI','XO':'XTAL_XO','UART_TX':'UART_TX','UART_RX':'UART_RX','VBUS':'VBUS_SENSE','CC1':'CC1','CC2':None,'UDP':'USB_D+','UDM':'USB_D-','SBU1':'SBU1','SBU2':'SBU2','RST#':'RST#','TEST_EN':'TEST_EN','HDDPC':'DB_PWR_EN','GPIO8':'CLKREQ_SOC','I2C_CLK_P':'I2C_SCL_SOC','I2C_DATA_P':'I2C_SDA_SOC','GPIO14':'INT_SOC','GPIO22':'WAKE_SOC','GPIO19':'PRESENT_SOC','GPIO20':'PWR_GOOD_SOC','GPIO21':'GPIO0_SOC','GPIO23':'GPIO1_SOC','REFCLKP0':'REFCLK+','REFCLKN0':'REFCLK-'}
 for l in range(4):
     for p in 'PN':
         s='+' if p=='P' else '-';sig[f'PTX{p}{l}']=f'PTX{l}{s}';sig[f'PRX{p}{l}']=f'RX{l}{s}'
@@ -102,7 +102,7 @@ R(S,'100k','+3V3','RST#');C(S,'1uF','RST#','GND','C4');R(S,'0R','+3V3','DB_3V3')
 for i,n in enumerate(['VBUS_5V','GND','+3V3','+1V9','+1V05','+3V3A']):add(S,f'#FLG0{i+1}','power','PWR_FLAG','PWR_FLAG','',{'1':n})
 S='port_debug'
 j2={r['Physical pin']:r['Assigned net'] for r in csv.DictReader(open('/w/p/rev13/schematic/PIN_AUDIT.csv',encoding='utf-8-sig')) if r['Reference']=='J2'}
-keep={'J2_CLKREQ#':'CLKREQ#'}
+keep={'J2_CLKREQ#':'CLKREQ#','J2_I2C_SCL':'I2C_SCL','J2_I2C_SDA':'I2C_SDA','J2_I2C_INT#':'INT#','J2_UART_TX':'MB_UART_TX','J2_UART_RX':'MB_UART_RX','J2_WAKE#':'WAKE#','J2_DB_PRESENT#':'DB_PRESENT#','J2_DB_PWR_GOOD':'DB_PWR_GOOD','J2_GPIO0':'P2_GPIO0','J2_GPIO1':'P2_GPIO1'}   # USB 2.0 stays open: the bridge's only port goes to the laptop
 j2={k:(keep[v] if v in keep else None if v.startswith('J2_') else re.sub(r'^TX',r'TX',v)) for k,v in j2.items()}
 add(S,'J2','Connector_Generic','Conn_02x30_Odd_Even','DF40C-60DS-0.4V(51)','Connector_Hirose_DF40:Hirose_DF40C-60DS-0.4V_2x30_P0.4mm',j2)
 for l in range(4):
@@ -113,6 +113,8 @@ R(S,'4k7','+3V3','FLASH_WP#');R(S,'4k7','+3V3','FLASH_HOLD#');C(S,'100nF','+3V3'
 add(S,'Y1','Device','Crystal_GND24','25MHz CL16pF','Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm',{'1':'XTAL_XO','3':'XTAL_XI','2':'GND','4':'GND'});C(S,'10pF','XTAL_XI','XTAL_XO','C4')
 R(S,'12k1 1%','REXT','GND');R(S,'4k7','+3V3','UART_TX');R(S,'4k7','TEST_EN','GND')
 add(S,'J3','Connector_Generic','Conn_01x04','DEBUG','Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical',{'1':'GND','2':'UART_TX','3':'UART_RX','4':'+3V3'})   # J3 is not fitted: set DNP on it in the sheet after running this
+# sidebands to the daughterboard. 10k at UART_TX: it is a strap (high at reset), nothing on the daughterboard can then pull it low
+for v,a,b in [('0R', 'I2C_SCL_SOC', 'I2C_SCL'), ('0R', 'I2C_SDA_SOC', 'I2C_SDA'), ('1k', 'INT_SOC', 'INT#'), ('10k', 'UART_TX', 'MB_UART_TX'), ('1k', 'UART_RX', 'MB_UART_RX'), ('1k', 'WAKE_SOC', 'WAKE#'), ('10k', '+3V3', 'WAKE#'), ('1k', 'PRESENT_SOC', 'DB_PRESENT#'), ('100k', '+3V3', 'DB_PRESENT#'), ('1k', 'PWR_GOOD_SOC', 'DB_PWR_GOOD'), ('1k', 'GPIO0_SOC', 'P2_GPIO0'), ('1k', 'GPIO1_SOC', 'P2_GPIO1')]:R(S,v,a,b)
 # ---- write
 root=uid('root');used={};audit=[]
 def getsym(lib,name):

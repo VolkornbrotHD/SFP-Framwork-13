@@ -25,7 +25,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - U1 symbol with all 273 balls. 13.1's 232 balls agree with the canmi21 Altium library; the other 41 are NC.
 - Real regulators (TLV62569 x2, TPS62823), 5 V switch (TPS2069C), support circuits from ASMedia reference R03.
 - J1 (plug) wired crossed relative to the reference receptacle, including SBU. CC1 on A5, CC2 open. **Needs independent review.**
-- 124 components; all have footprints with matching pads.
+- 136 components; all have footprints with matching pads.
 
 ## Next work, in order
 0. **Before layout: REPORT.md open item 12.** 10G on the MG132 package needs confirming. Items 10 and 11 (bridge supply now 1.9 V, single-line ESD parts) were fixed on 27 December 2026.
@@ -35,7 +35,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).
 5. Confirm core voltage: datasheet says 1.05 V (1.0 to 1.1); reference sheet net is named VDD095.
 6. Review U1 footprint (third-party; datasheet asks for 7 x 13 mil oblong pads on outer rows, page 20, including the AA1 note).
-7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
+7. J2: check the DF40 pair for PCIe Gen3 and its return path. The control signals are connected (27 December 2026, `rev13_2/REPORT.md` item 3); find out what the stock firmware does with them.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
 9. First placement is done for both boards (`layout/`, 27 December 2026). J3 is not fitted (Leia). Next: thermal stack, layer build-up and JLCPCB limits. Then route, DRC, SI/PI.
 10. Daughterboard: schematic draft in `daughterboard/` (27 December 2026), see its `REPORT.md`. Cage chosen: HCTL C2897292, which needs a 1.6 mm board. Next: Gowin EDA build for lanes and clocks, placement. GW5AT gates are in `agent_instructions/`, which predates the PD-only decision.
