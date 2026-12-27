@@ -18,6 +18,7 @@ A Framework Laptop 13 (AMD 7040) expansion card with SFP+.
 |---|---|
 | `rev13_2/` | Mainboard: current KiCad project, BOM, netlist, ERC report |
 | `daughterboard/` | FPGA daughterboard: KiCad project, BOM, netlist, ERC report |
+| `test_adapter/` | PCIe slot adapter to test the daughterboard with a UT4G. Wired, not ordered |
 | `layout/` | Placement scripts, checks and pictures for both boards |
 | `handoff/` | Handoff notes and file manifest |
 | `visuals/` | Concept art, not CAD evidence |

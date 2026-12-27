@@ -1,0 +1,31 @@
+zones per layer: {'F.Cu': ['', '+12V', '+5V', '+5V_SW', 'DB_3V3', 'DB_3V3_SW', 'DB_5V', 'GND', 'SLOT_12V'], 'In1.Cu': ['GND'], 'In2.Cu': ['GND'], 'B.Cu': ['', 'DB_3V3', 'DB_5V', 'GND', 'SLOT_12V']}
+
+TX0: lengths {'TX0+': 34.587, 'TX0-': 34.587}, skew 0.000 mm, widths [0.18], vias 0
+  signal vias (x, y, distance to nearest ground via): []
+  samples without ground plane beneath: 50 of 676 [(115.0, 97.5, 'F.Cu'), (115.1, 97.5, 'F.Cu'), (115.0, 99.9, 'F.Cu'), (115.0, 99.8, 'F.Cu'), (115.0, 99.7, 'F.Cu'), (115.0, 99.6, 'F.Cu'), (115.0, 99.5, 'F.Cu'), (115.0, 99.4, 'F.Cu'), (115.0, 99.3, 'F.Cu'), (115.0, 99.2, 'F.Cu'), (115.0, 99.1, 'F.Cu'), (115.0, 99.0, 'F.Cu')]
+  nearest foreign track 0.29 mm (TX1+), nearest ground pour 0.20 mm
+
+TX1: lengths {'TX1+': 32.468, 'TX1-': 32.468}, skew 0.000 mm, widths [0.18], vias 0
+  signal vias (x, y, distance to nearest ground via): []
+  samples without ground plane beneath: 50 of 635 [(120.0, 99.9, 'F.Cu'), (120.0, 99.8, 'F.Cu'), (120.0, 99.7, 'F.Cu'), (120.0, 99.6, 'F.Cu'), (120.0, 99.5, 'F.Cu'), (120.0, 99.4, 'F.Cu'), (120.0, 99.3, 'F.Cu'), (120.0, 99.2, 'F.Cu'), (120.0, 99.1, 'F.Cu'), (120.0, 99.0, 'F.Cu'), (120.0, 98.9, 'F.Cu'), (120.0, 98.8, 'F.Cu')]
+  nearest foreign track 0.29 mm (TX0-), nearest ground pour 0.20 mm
+
+RX0: lengths {'RX0+': 46.245, 'RX0-': 46.245}, skew 0.000 mm, widths [0.18], vias 2
+  signal vias (x, y, distance to nearest ground via): [(131.0, 71.8, 0.89), (131.8, 72.45, 0.78)]
+  samples without ground plane beneath: 67 of 913 [(130.7, 72.0, 'F.Cu'), (131.0, 71.8, 'F.Cu'), (130.9, 71.9, 'F.Cu'), (130.8, 72.0, 'F.Cu'), (131.0, 72.2, 'B.Cu'), (131.0, 72.2, 'B.Cu'), (131.0, 72.0, 'B.Cu'), (131.0, 72.0, 'B.Cu'), (131.0, 71.8, 'B.Cu'), (117.0, 99.9, 'B.Cu'), (117.0, 99.8, 'B.Cu'), (117.0, 99.7, 'B.Cu')]
+  nearest foreign track 0.25 mm (DB_3V3), nearest ground pour 0.20 mm
+
+RX1: lengths {'RX1+': 39.475, 'RX1-': 39.475}, skew 0.000 mm, widths [0.18], vias 2
+  signal vias (x, y, distance to nearest ground via): [(122.0, 96.85, 0.85), (123.0, 96.05, 0.78)]
+  samples without ground plane beneath: 70 of 769 [(122.0, 96.8, 'F.Cu'), (122.2, 96.8, 'F.Cu'), (122.2, 96.8, 'F.Cu'), (122.3, 96.8, 'F.Cu'), (122.5, 96.8, 'F.Cu'), (122.0, 99.9, 'B.Cu'), (122.0, 99.8, 'B.Cu'), (122.0, 99.7, 'B.Cu'), (122.0, 99.6, 'B.Cu'), (122.0, 99.5, 'B.Cu'), (122.0, 99.4, 'B.Cu'), (122.0, 99.3, 'B.Cu')]
+  nearest foreign track 0.31 mm (UART_TX), nearest ground pour 0.20 mm
+
+REFCLK: lengths {'REFCLK+': 33.917, 'REFCLK-': 33.917}, skew 0.000 mm, widths [0.18], vias 2
+  signal vias (x, y, distance to nearest ground via): [(122.0, 93.15, 1.54), (122.6, 93.75, 0.76)]
+  samples without ground plane beneath: 67 of 660 [(122.0, 93.1, 'F.Cu'), (122.1, 93.0, 'F.Cu'), (122.2, 93.0, 'F.Cu'), (122.2, 92.9, 'F.Cu'), (114.0, 97.5, 'B.Cu'), (114.1, 97.5, 'B.Cu'), (121.6, 93.2, 'B.Cu'), (121.7, 93.2, 'B.Cu'), (121.8, 93.2, 'B.Cu'), (121.9, 93.2, 'B.Cu'), (114.0, 99.9, 'B.Cu'), (114.0, 99.8, 'B.Cu')]
+  nearest foreign track 0.29 mm (TX1-), nearest ground pour 0.20 mm
+
+4 GHz, tan d 0.012: dielectric 0.0077 + copper (roughness factor 1.5) 0.0140 dB/mm -> {'TX0': 0.75, 'TX1': 0.7, 'RX0': 1.0, 'RX1': 0.85, 'REFCLK': 0.73} dB
+4 GHz, tan d 0.02: dielectric 0.0128 + copper (roughness factor 1.5) 0.0140 dB/mm -> {'TX0': 0.93, 'TX1': 0.87, 'RX0': 1.24, 'RX1': 1.06, 'REFCLK': 0.91} dB
+8 GHz, tan d 0.012: dielectric 0.0154 + copper (roughness factor 1.5) 0.0197 dB/mm -> {'TX0': 1.22, 'TX1': 1.14, 'RX0': 1.62, 'RX1': 1.39, 'REFCLK': 1.19} dB
+8 GHz, tan d 0.02: dielectric 0.0257 + copper (roughness factor 1.5) 0.0197 dB/mm -> {'TX0': 1.57, 'TX1': 1.47, 'RX0': 2.1, 'RX1': 1.79, 'REFCLK': 1.54} dB
