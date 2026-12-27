@@ -10,6 +10,7 @@ Running notes: things to remember, and things put off until later. Newest facts 
 ## What Leia wants
 - Only chips that JLCPCB carries. Status per part: `rev13_2/PARTS_JLCPCB.md`.
 - One USB-C port only. No second power socket.
+- No flex cable. The daughterboard plugs straight into the mainboard (27 December 2026): J2 is DF40C-60DS-0.4V(51), P2 is DF40C-60DP-0.4V(51). A daughterboard chip taller than about 1.35 mm on the underside would need the flex again.
 - SFP+ modules from any vendor, including Flexoptix: fibre, DAC and RJ45 copper.
 - The FS GPON stick, SKU 351565.
 - 1G support in the FPGA, as well as 10G.

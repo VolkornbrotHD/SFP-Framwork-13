@@ -6,7 +6,8 @@
 - ERC with `--severity-all`: 0 violations (`ERC.rpt`). The Rev 13.1 file had 81. Rails driven through inductors or connectors carry PWR_FLAG symbols, and most IC signal pins are typed passive, so ERC is a weak test.
 - Exported netlist matches the generator's intended pin/net table (`PIN_NETS.csv`): 0 mismatches, no single-pin nets.
 - U1 has all 273 balls. The Rev 13.1 draft's 232 balls agree with the canmi21 Altium library (ignoring pin number suffixes); the other 41 are NC.
-- Every assigned footprint has pads for its symbol pins. J2 has no footprint.
+- After the J2 change, ERC was rerun with KiCad 10.0.8: 0 errors and 80 `lib_symbol_mismatch` warnings, the same 80 as before the change. They come from newer symbol libraries. `ERC.rpt` is still the 9.0.3 run.
+- Every assigned footprint has pads for its symbol pins. J2 has one since 27 December 2026 (see item 3).
 
 ## Design choices
 Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03 (decoupling, strapping, AC coupling, 220k bleeds, REXT, crystal capacitor, flash pull-ups, VBUS sense divider). Departures:
@@ -19,7 +20,10 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 ## Open items, most serious first
 1. **Power budget.** Estimated in [POWER_BUDGET.md](POWER_BUDGET.md): about 7.0 W (1.40 A at 5 V) with a class 2 module, against the port's default 1.5 A. A 1.8 W RJ45 module just fits; GPON and stronger RJ45 modules need 3 A or a lower FPGA draw. One port only, no second socket. Still open: the FPGA figure is an allowance, passive DAC is outside Gowin's stated transceiver use, J2 cannot report the port's current limit, and the TPS2069C limit is too high to protect the port.
 2. **Inrush.** Capacitance on 5 V is far above the usual USB 10 uF limit and there is no input inrush limiter. See ASMedia's VBUS current peak note.
-3. **J2 and flex cable** not selected; pinout is logical only. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
+3. **J2 plugs straight into the daughterboard; the flex cable is gone** (Leia, 27 December 2026). J2 is a Hirose DF40C-60DS-0.4V(51) receptacle on the mainboard's underside. Its partner P2 is a DF40C-60DP-0.4V(51) header on the daughterboard's top. KiCad's footprint gives a 1.5 mm stack, which the enclosure uses.
+   - **Pin numbers match 1 to 1**, with no mirroring, so P2 uses the same pin table as J2. Checked on all 60 pads of KiCad's two footprints with J2 flipped to the bottom.
+   - 5 V: seven contacts at 0.3 A give 2.1 A. The daughterboard needs at most about 1.2 A (3.5 W module). Whether 0.3 A holds with all contacts loaded is not checked.
+   - Still open: no PCIe Gen3 rating found for DF40, and the pinout's signal quality is not simulated. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
 4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
 5. **ESD** only on the two transmit pairs, as populated in the reference. None on receive, CC, SBU or D+/D-.
 6. **Size.** Flash is in SOIC-8 and nothing has been placed within 26 x 30 mm.

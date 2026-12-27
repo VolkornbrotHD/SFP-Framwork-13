@@ -104,7 +104,7 @@ S='port_debug'
 j2={r['Physical pin']:r['Assigned net'] for r in csv.DictReader(open('/w/p/rev13/schematic/PIN_AUDIT.csv',encoding='utf-8-sig')) if r['Reference']=='J2'}
 keep={'J2_CLKREQ#':'CLKREQ#'}
 j2={k:(keep[v] if v in keep else None if v.startswith('J2_') else re.sub(r'^TX',r'TX',v)) for k,v in j2.items()}
-add(S,'J2','Connector_Generic','Conn_02x30_Odd_Even','60-pin TBD','',j2)
+add(S,'J2','Connector_Generic','Conn_02x30_Odd_Even','DF40C-60DS-0.4V(51)','Connector_Hirose_DF40:Hirose_DF40C-60DS-0.4V_2x30_P0.4mm',j2)
 for l in range(4):
     for s in '+-':C(S,'220nF',f'PTX{l}{s}',f'TX{l}{s}')
 R(S,'0R','CLKREQ_SOC','CLKREQ#');R(S,'10k','+3V3','CLKREQ#')

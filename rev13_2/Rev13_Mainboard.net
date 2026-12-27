@@ -1639,9 +1639,10 @@
       (sheetpath (names "/port_debug/") (tstamps "/97df71e7-85ff-5224-a6c3-3a287d893db9/"))
       (tstamps "a6c18811-4dd0-53df-9179-e612303ca870"))
     (comp (ref "J2")
-      (value "60-pin TBD")
+      (value "DF40C-60DS-0.4V(51)")
+      (footprint "Connector_Hirose_DF40:Hirose_DF40C-60DS-0.4V_2x30_P0.4mm")
       (fields
-        (field (name "Footprint"))
+        (field (name "Footprint") "Connector_Hirose_DF40:Hirose_DF40C-60DS-0.4V_2x30_P0.4mm")
         (field (name "Datasheet"))
         (field (name "Description")))
       (libsource (lib "Connector_Generic") (part "Conn_02x30_Odd_Even") (description "Generic connector, double row, 02x30, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"))

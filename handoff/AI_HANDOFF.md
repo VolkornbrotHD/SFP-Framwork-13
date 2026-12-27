@@ -8,7 +8,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - Framework Laptop 13 AMD 7040; two-board SFP+ expansion card.
 - Laptop rear USB4 -> ASM2464PD (PD only, PDX excluded) -> PCIe -> Gowin GW5AT-15 MG132 daughterboard -> 10G SFP+.
 - J2 exposes 4 PCIe lanes provisionally; first daughterboard uses Gen3 x2. Coexistence with 10GBASE-R is assumed, not verified.
-- 60-pin flex/mezzanine interface proposed; parts not chosen.
+- **No flex cable** (Leia, 27 December 2026). The daughterboard plugs straight into the mainboard: J2 DF40C-60DS-0.4V(51) on the mainboard's underside, P2 DF40C-60DP-0.4V(51) on the daughterboard's top, 1.5 mm stack, same pin numbers on both. Enclosure: `mechanical/README.md`.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
 - SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026); also Leia's FS GPON sticks (SKU 351565, GPON-SFP-ONT-MAC-I), which need 3 A or an FPGA below about 1.15 W, and a 2.5G or 1G FPGA mode (`rev13_2/POWER_BUDGET.md`, section 5a), RJ45 10GBASE-T copper modules (section 5b) and Flexoptix modules.
@@ -25,7 +25,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - U1 symbol with all 273 balls. 13.1's 232 balls agree with the canmi21 Altium library; the other 41 are NC.
 - Real regulators (TLV62569 x2, TPS62823), 5 V switch (TPS2069C), support circuits from ASMedia reference R03.
 - J1 (plug) wired crossed relative to the reference receptacle, including SBU. CC1 on A5, CC2 open. **Needs independent review.**
-- 121 components; all have footprints with matching pads except J2.
+- 121 components; all have footprints with matching pads.
 
 ## Next work, in order
 0. **Before layout: REPORT.md open items 10 to 12.** ASM2464PD datasheet Rev 0.4 wants 1.9 V instead of 1.8 V and no multi-line ESD part, and 10G on the MG132 package needs confirming.
@@ -35,7 +35,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).
 5. Confirm core voltage: datasheet says 1.05 V (1.0 to 1.1); reference sheet net is named VDD095.
 6. Review U1 footprint (third-party; datasheet asks for 7 x 13 mil oblong pads on outer rows, page 20, including the AA1 note).
-7. Select J2 connector and flex; verify mirroring and return path; decide the unconnected J2 sidebands.
+7. J2: check the DF40 pair for PCIe Gen3 and its return path; decide the unconnected J2 sidebands.
 8. ESD on CC, SBU, D+/D- and receive pairs; assign orderable part numbers.
 9. Placement in 26 x 30 mm (flash SOIC-8 may need a smaller package), debug header access, thermal stack. Then route, DRC, SI/PI.
 10. Daughterboard schematic and GW5AT gates (see `agent_instructions/`; it predates the PD-only decision).

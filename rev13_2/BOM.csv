@@ -11,7 +11,7 @@
 "C78","10pF","Capacitor_SMD:C_0402_1005Metric","1"
 "D1","TPD4E02B04","Package_SON:USON-10_2.5x1.0mm_P0.5mm","1"
 "J1","Molex 105444","Connector_USB:USB_C_Plug_Molex_105444","1"
-"J2","60-pin TBD","","1"
+"J2","DF40C-60DS-0.4V(51)","Connector_Hirose_DF40:Hirose_DF40C-60DS-0.4V_2x30_P0.4mm","1"
 "J3","DEBUG","Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical","1"
 "L1,L2","2.2uH","Inductor_SMD:L_1008_2520Metric","2"
 "L3","1uH","Inductor_SMD:L_1008_2520Metric","1"

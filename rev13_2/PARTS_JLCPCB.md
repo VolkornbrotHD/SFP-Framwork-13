@@ -24,13 +24,14 @@ Not swapped. Options: buy the ASM2464PD elsewhere and consign it to JLCPCB for a
 | Y1 | 25 MHz, 16 pF, 3225, X322525MQB4SI | C70585 | 4,032 (index) |
 | L1, L2 | 2.2 uH, 1008, FTC252012S2R2MBCA | C5832372 | 986,968 (index) |
 | L3 | 1 uH, 1008, FTC252012S1R0MBCA | C5832370 | 96,534 (index) |
-| J2 | Not chosen. Candidates: DF40C-60DS / -60DP-0.4V(51) | C597938 / C424647 | 985 / 15,300 (index) |
+| J2 | DF40C-60DS-0.4V(51), receptacle | C597938 | 985 (index) |
 
 Resistors, capacitors and J3 were not looked up one by one.
 
 ## Daughterboard, candidates
 | Use | Part | JLCPCB | Stock (index) |
 |---|---|---|---|
+| P2, mates with J2 | DF40C-60DP-0.4V(51), header | C424647 | 15,300 |
 | FPGA | GW5AT-LV15MG132C2/I1 or C1/I0 | C49064873 / C54067362 | 311 / 321 |
 | Control MCU | RP2040 | C2040 | 95,364 |
 | PD relay, fallback only | FUSB302BMPX (two) | C132291 | 42,327 |
