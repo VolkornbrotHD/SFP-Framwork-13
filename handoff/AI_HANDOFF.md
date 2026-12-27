@@ -11,6 +11,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 60-pin flex/mezzanine interface proposed; parts not chosen.
 - Enclosure 30 x 32 x 6.8 mm, PCB 26 x 30 x 0.8 mm, wall 1.5 mm, gap parameter 0.5 mm. User measured room for a 2 mm downward extension (8.8 mm envelope). 30 mm is the maximum width of the whole in-slot assembly; 35 mm applies only outside the slot.
 - Aluminium bottom tub for cooling; bridge on underside facing it.
+- SFP+ modules: fibre and DAC from different vendors, no vendor lock (27 December 2026).
 - No hot-swapping the daughterboard. Physical debug connector reachable with top lid removed and PCB still in the tub.
 - Compact, but reliability, assembly and clearances come first.
 - User cannot install software on their PC: always give a legible PDF plus editable KiCad source.
@@ -23,7 +24,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 - 121 components; all have footprints with matching pads except J2.
 
 ## Next work, in order
-1. **Whole-card power budget.** Datasheet Rev 0.2 p.18 maxima: VDD 1812.3 mA, VCCL 455.7 mA, VCCH 9.45 mA (about 2.75 W; about 0.65 A at 5 V at an assumed 85 % efficiency). Add FPGA, SFP+ module and switch losses; confirm what the Framework port can supply. Ask the user which SFP+ module type they will use (asked, unanswered). This may force a design change.
+1. **Whole-card power budget: estimated, see `rev13_2/POWER_BUDGET.md`.** Fits a 1.5 A port for SFP+ class 1 and 2; class 3 needs 3 A. Follow up its section 6: real FPGA power, DAC signal quality, a way to report 1.5 A or 3 A over J2, and a better 5 V switch.
 2. Inrush limiting on 5 V. Read `ASM2464PD_VBUS_Current_Peak_Improvement_0828.pdf` (not read yet).
 3. Review J1 wiring against the USB Type-C spec and `ASM2464PD_Type_C_PCB_guideline_R100.pdf` (not read yet).
 4. Check regulator feedback values, inductors, capacitors and sequencing against TI datasheets (**not consulted**; values come from design memory and KiCad library pinouts).
@@ -38,7 +39,7 @@ The mainboard now has a multi-sheet KiCad schematic (`rev13_2/`) that passes KiC
 Orderable part for every component; J1 and J2 part numbers and orientation proven; reviewed footprints; power rationale for every rail. ERC success is not evidence of hardware or firmware compatibility or signal integrity.
 
 ## Files
-- `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, generator `gen.py` + `parse.py`.
+- `rev13_2/`: current KiCad project, `Rev13_Mainboard_schematic.pdf`, `ERC.rpt`, netlist, `BOM.csv`, `PIN_NETS.csv`, `REPORT.md`, `POWER_BUDGET.md`, generator `gen.py` + `parse.py`.
 - `rev13/`, `baseline_rev12/`, `visuals/`, `agent_instructions/`: history from the previous package. `rev13/schematic/` is superseded. Visuals are concept art, not CAD evidence.
 - `handoff/`: this file, the superseded 13.1 handoff, `MANIFEST_SHA256.csv`.
 

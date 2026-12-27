@@ -1,0 +1,114 @@
+# Whole-card power budget (27 December 2026)
+
+**Result: the architecture fits the laptop's normal 1.5 A port limit for SFP+ Power Class 1 and 2 modules, with thin margin. Class 3 needs the port's 3 A mode. Class 4 and up is left out.**
+
+This is a paper estimate. Nothing was measured. The FPGA figure is an allowance, not a datasheet value, and it decides how much margin there really is.
+
+Requirement (Leia, 27 December 2026): fibre modules and DAC cables from different vendors.
+
+## 1. What the laptop supplies
+
+Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share one pool: each port gives **1.5 A by default, and one port at a time can negotiate 3 A over PD**, first come first served. At 5 V that is 7.5 W or 15 W.
+
+- Design for 1.5 A. The 3 A mode may already be taken, for example by another device.
+- 3 A must be requested over PD. Whether ASM2464PD firmware does this, and can report the result, is unknown.
+- Framework gives no official trip or inrush limit. One user saw the port reset when a phone drew 2 A [2].
+
+## 2. Load
+
+| Load | At the load | Efficiency | From 5 V | Basis |
+|---|---|---|---|---|
+| Bridge 1.05 V, 1.812 A | 1.90 W | 88 % | 2.16 W | Datasheet maximum (from `REPORT.md`); efficiency read off TI's 1 V curve [3] |
+| Bridge 1.8 V, 0.456 A | 0.82 W | 90 % | 0.91 W | Datasheet maximum; efficiency assumed |
+| Bridge 3.3 V, flash, pull-ups | 0.1 W | 90 % | 0.11 W | Allowance |
+| FPGA (PCIe Gen3 x2, DMA, 10G) | 1.5 W | 85 % | 1.76 W | **Allowance** |
+| MCU, oscillator, flash on daughterboard | 0.3 W | 85 % | 0.35 W | **Allowance** |
+| SFP+ module | by class | 92 % | see below | SFF-8419 maximum [4]; efficiency assumed |
+| TPS2069C switch | | | below 0.1 W up to class 3 | 106 mOhm maximum [5] |
+
+FPGA basis: Gowin's datasheet gives only idle current for the GW5AT-15 (40 mA core) and no transceiver power [6]. A similar unbuilt project estimates 0.6 to 1.0 W with fewer lanes [7]. Replace the allowance with a Gowin EDA power report once a design exists, then with a measurement.
+
+## 3. Total by module class
+
+Steady state, everything at its maximum:
+
+| Module class | Module max | Total | At 5.0 V | At 4.75 V | 1.5 A port | 3 A port |
+|---|---|---|---|---|---|---|
+| 1 | 1.0 W | 6.4 W | 1.29 A | 1.36 A | fits | fits |
+| 2 | 1.5 W | 7.0 W | 1.40 A | 1.47 A | **fits, 2 to 7 % margin** | fits |
+| 3 | 2.0 W | 7.6 W | 1.51 A | 1.59 A | no | fits |
+| 4 | 3.5 W | 9.3 W | 1.85 A | 1.95 A | no | power fits, excluded (section 4) |
+| 5 | 5.0 W | 11.0 W | 2.20 A | 2.32 A | no | exceeds the TPS2069C's 1.5 A rating |
+
+### Start-up peak
+A module may draw more than its class for up to 500 ms after power-up or after high power is enabled [4]. Worst case allowed, on both 3.3 V pins together, at 5.0 V input:
+
+| Module class | Peak at 3.3 V | Card total, FPGA running | Card total, FPGA not yet loaded |
+|---|---|---|---|
+| 1 | 0.66 A | 1.53 A | 1.18 A |
+| 2 | 0.99 A | **1.77 A** | 1.42 A |
+| 3 | 1.32 A | 2.01 A | 1.65 A |
+
+So on a 1.5 A port, **start the module first and load the FPGA 500 ms later**. If a module is plugged in while the card is running, keep its supply off, put the FPGA in a low-power state, then start the module. Regulator inrush is not included; that is open item 2 in `REPORT.md`.
+
+## 4. Supported modules
+
+| Module | Power | Decision |
+|---|---|---|
+| Passive DAC | very low (contains only an ID memory); no source checked | Power is fine. **Signal is a risk, see section 6** |
+| SR, LR fibre | 1.0 W in Cisco's list [8] | Supported |
+| ER, ZR fibre | 1.5 W in Cisco's list [8] | Supported; other vendors can be higher (Moxa lists an ER part at 2.2 W, which is above class 3) |
+| Active DAC, AOC | not checked | Supported if the module declares class 1 or 2 |
+| Any class 3 module | up to 2.0 W | Only when 3 A is confirmed |
+| 10GBASE-T copper (RJ45) | often 2.5 W, some up to 2.7 W [9] | **Left out** |
+| GPON / XGS-PON sticks | no figure found | **Left out for now.** They were wanted in the rev 12 handoff, so this needs confirming |
+
+Size the 3.3 V module supply, load switch and filter for class 3 (at least 1.4 A peak). Firmware then decides what may be switched on.
+
+## 5. What "any vendor" needs
+
+**Hardware (daughterboard)**
+- A separate I2C bus from the MCU to the module only. Modules always use 0x50 and 0x51 (A0h and A2h) [4]. Run it at 100 kHz, the speed every module must handle without clock stretching.
+- I2C pull-ups to the module's 3.3 V: at most 8 kOhm at 100 kHz and 100 pF [4]; 4.7 kOhm is a sensible start.
+- Host pull-ups on Tx_Fault and Rx_LOS (open collector [4]) and on Mod_ABS (grounded inside the module).
+- Tx_Disable is pulled up inside the module, so **the laser stays off until the card pulls the pin low**.
+- RS0 and RS1 driven by the MCU, not left open.
+- A switched 3.3 V supply for the module, within 3.135 to 3.465 V at the connector [4], with VccT and VccR rising within 100 ms of each other.
+- No signal may exceed the module supply by more than 0.5 V [4]. Do not drive pins into an unpowered module.
+
+**Firmware**
+1. Detect the module on Mod_ABS, switch its supply on, wait 300 ms, read A0h.
+2. Power class is in A0h byte 64: bit 1 is class 2, bit 5 is class 3, bit 6 is above that [10].
+3. If the budget allows, set A2h byte 118 bit 0 to enable class 2 or 3. If not, leave the module in 1 W mode and report why.
+4. Byte 8 tells cables apart: bit 2 is a passive cable, bit 3 an active one [10]. Use it to choose transmitter and receiver settings.
+5. **No vendor lock:** never accept or reject on vendor name, part number or vendor code. Log them only. A bad checksum gives a warning, not a refusal. If the ID cannot be read, treat the module as class 1.
+6. The link runs at 10G only. 1G modules would need a separate FPGA mode, which is not planned.
+
+## 6. Risks and required changes
+
+1. **DAC signal quality.** Gowin's datasheet says that above 8 Gbit/s the GW5AT-15's transceivers support on-board connections only, not backplanes [6]. A DAC runs at 10.3 Gbit/s over cable. A Gowin test on the larger GW5AT-60 did pass 10 to 11 Gbit/s over 2 m HDMI and DisplayPort cables, and 12 Gbit/s through a fibre module [11]. That is encouraging, but it is not SFP+ compliance and not this chip. Treat fibre as the safe path and passive DAC as experimental, short cables first. A retimer would help but costs power and space. Ask Gowin.
+2. **The daughterboard cannot tell whether it has 1.5 A or 3 A.** J2's I2C, UART, GPIO and power-good pins are unconnected. Connect at least one path. CC voltage alone is not a safe indicator after a PD contract, because PD reuses it for signalling. Until this works, firmware must assume 1.5 A.
+3. **TPS2069C does not protect the port.** Its current limit is 1.6 to 2.7 A [5], above what a 1.5 A port has left after the bridge. Its fault output (pin 3) is also unconnected. Consider a lower-limit or adjustable switch, and connect the fault pin.
+4. **FPGA power is unknown.** At 5.0 V, class 2 leaves about 0.5 W spare from the port, about 0.4 W at the FPGA. At 4.75 V it leaves about 0.1 W.
+5. **Heat.** Up to about 7 W ends up in a very small case. No thermal check exists.
+
+Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback reference [3][12], as the schematic assumes. The resistor values were not rechecked.
+
+## 7. Next checks
+- Gowin EDA power report for a PCIe Gen3 x2 + 10G design (waiting for the licence).
+- Measure an ASM2464PD board at 5 V, idle and under load. The bridge is the largest load, and its figures here are datasheet maxima.
+- Find out whether the ASM2464PD firmware requests 3 A and can report it.
+
+## Sources
+1. Framework, [Expansion Card Functionality, Laptop 13 AMD 7040](https://knowledgebase.frame.work/en_us/expansion-card-functionality-on-framework-laptop-13-amd-ryzen-7040-series-SkrVx7gAh)
+2. Framework community, [USB-C PD power output limit on FW13 7040](https://community.frame.work/t/usb-c-pd-power-output-limit-on-fw13-7040/81876) (user measurement)
+3. TI, [TPS62823](https://www.ti.com/lit/ds/symlink/tps62823.pdf) SLVSDV6C, figure 24
+4. SNIA, [SFF-8419 Rev 2.0a](https://members.snia.org/document/dl/25880), tables 6-1, 6-2, 7-1, 8-1 and 8-2
+5. TI, [TPS2069C](https://www.ti.com/lit/ds/symlink/tps2069c.pdf) SLVSAU6I
+6. Gowin, [DS981-1.1.3E](https://cdn.gowinsemi.com.cn/DS981E.pdf), table 3-24 and the GW5AT-15 package table note
+7. [nicko170/usbc-sfp](https://github.com/nicko170/usbc-sfp), ARCHITECTURE.md (estimate, nothing built)
+8. Cisco, [10GBASE SFP+ data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html); Moxa [SFP-10G series](https://www.moxa.com/getmedia/aefd4034-53e6-46a3-b986-a028a34704d9/moxa-sfp-10g-series-datasheet-v1.2.pdf). Both read through search excerpts only
+9. FS 80 m module listing and the Cisco sheet above, read through search excerpts only
+10. SNIA, [SFF-8472 Rev 12.4.5 draft](https://members.snia.org/document/dl/27187), tables 8-1 to 8-3 and 10-1. It speaks of power levels; its level 4 means anything above 2 W, unlike class 4 in SFF-8419
+11. Gowin, [WP1153-1.0E](https://www.gowinsemi.com/upload/database_doc/3235/document/688c0e65443ac.pdf), summary table
+12. TI, [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) SLVSDG1C

@@ -17,7 +17,7 @@ Support circuits follow ASMedia reference schematic ASM2464PD_TYPE_C_M2_W_TI_R03
 - **J1 is a plug, the reference uses a receptacle, so TX/RX and SBU are crossed** relative to the reference. CC1 to A5, CC2 open. This is my reading of Type-C cable wiring and needs independent review. The Rev 13.1 SBU assignment was the other way round.
 
 ## Open items, most serious first
-1. **Power budget.** Datasheet maxima: 1.81 A at 1.05 V, 456 mA at 1.8 V, 9 mA at 3.3 V, about 2.75 W. At an assumed 85 % efficiency that is about 0.65 A at 5 V for the bridge alone, before FPGA and SFP+ module. Total budget and what the Framework port supplies are unverified.
+1. **Power budget.** Estimated in [POWER_BUDGET.md](POWER_BUDGET.md): about 7.0 W (1.40 A at 5 V) with a class 2 module, against the port's default 1.5 A. Class 3 needs 3 A over PD. Still open: the FPGA figure is an allowance, passive DAC is outside Gowin's stated transceiver use, J2 cannot report the port's current limit, and the TPS2069C limit is too high to protect the port.
 2. **Inrush.** Capacitance on 5 V is far above the usual USB 10 uF limit and there is no input inrush limiter. See ASMedia's VBUS current peak note.
 3. **J2 and flex cable** not selected; pinout is logical only. I2C, USB 2.0, WAKE#, UART, GPIO and presence/power-good pins of J2 are unconnected.
 4. **U1 footprint** comes from a third-party library (10 x 10 mm, 0.46 mm pitch, 0.2 mm round pads). The datasheet recommends 7 x 13 mil oblong pads on outer rows. Review before layout.
