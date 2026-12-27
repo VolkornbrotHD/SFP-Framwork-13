@@ -11,8 +11,20 @@ Requirement (Leia, 27 December 2026): fibre modules and DAC cables from differen
 Framework's own page for the Laptop 13 AMD 7040 [1] says all four ports share one pool: each port gives **1.5 A by default, and one port at a time can negotiate 3 A over PD**, first come first served. At 5 V that is 7.5 W or 15 W.
 
 - Design for 1.5 A. The 3 A mode may already be taken, for example by another device.
-- 3 A must be requested over PD. Whether ASM2464PD firmware does this, and can report the result, is unknown.
+- 3 A must be requested over PD. The ASM2464PD can negotiate PD at 5 V, but no document read says how much current it requests (section 1a).
 - Framework gives no official trip or inrush limit. One user saw the port reset when a phone drew 2 A [2].
+
+## 1a. Can the ASM2464PD ask for 3 A?
+
+**Probably, but the data sheet does not settle it. It depends on the firmware and needs a test.**
+
+- The data sheet says the chip has built-in PD logic as a 5 V sink, following PD 3.1 [20]. So it can negotiate, and only at 5 V. It gives no requested current and no setting for it. The public copy read here has only 10 pages; JLCPCB's part page showed no data sheet link to the tool used.
+- ASMedia firmware 231204 contains the messages `[Source_Cap]` and `[*** PD contract` [21]. So it reads the laptop's power offer and logs the agreed contract, most likely on the UART. The requested current was not determined.
+- ASMedia's own test boards with SSDs drew peaks of 2.6 to 3.9 A at 5 V [22]. The chip is therefore commonly used above 1.5 A, but this does not prove that it requests 3 A.
+
+**Test, before board layout:** put a USB-C PD meter between the Framework and any ready-made ASM2464PD SSD enclosure and read the contract. 5 V at 3 A settles the question for that firmware. Repeat with another device holding the 3 A slot. If the enclosure exposes the bridge's UART, log the contract message too.
+
+**If it does not request 3 A:** use an external PD controller (the PDX application notes mention one over I2C, not checked for the PD version), or limit the card to class 1 and 2 modules.
 
 ## 2. Load
 
@@ -137,7 +149,7 @@ The stick handles GPON itself, so the FPGA only sees Ethernet. Whether a provide
 ## 6. Risks and required changes
 
 1. **DAC signal quality.** Gowin's datasheet says that above 8 Gbit/s the GW5AT-15's transceivers support on-board connections only, not backplanes [6]. A DAC runs at 10.3 Gbit/s over cable. A Gowin test on the larger GW5AT-60 did pass 10 to 11 Gbit/s over 2 m HDMI and DisplayPort cables, and 12 Gbit/s through a fibre module [11]. That is encouraging, but it is not SFP+ compliance and not this chip. Treat fibre as the safe path and passive DAC as experimental, short cables first. A retimer would help but costs power and space. Ask Gowin.
-2. **The daughterboard cannot tell whether it has 1.5 A or 3 A.** J2's I2C, UART, GPIO and power-good pins are unconnected. Connect at least one path. CC voltage alone is not a safe indicator after a PD contract, because PD reuses it for signalling. Until this works, firmware must assume 1.5 A.
+2. **The daughterboard cannot tell whether it has 1.5 A or 3 A.** J2's I2C, UART, GPIO and power-good pins are unconnected. Connect at least one path. The bridge's UART is the best candidate, because the firmware appears to log the PD contract there (section 1a). CC voltage alone is not a safe indicator after a PD contract, because PD reuses it for signalling. Until this works, firmware must assume 1.5 A.
 3. **TPS2069C does not protect the port.** Its current limit is 1.6 to 2.7 A [5], above what a 1.5 A port has left after the bridge. Its fault output (pin 3) is also unconnected. Consider a lower-limit or adjustable switch, and connect the fault pin.
 4. **FPGA power is unknown.** At 5.0 V, class 2 leaves about 0.5 W spare from the port, about 0.4 W at the FPGA. At 4.75 V it leaves about 0.1 W.
 5. **Heat.** Up to about 7 W ends up in a very small case, and 8 W with a 2.5 W copper module. No thermal check exists.
@@ -147,7 +159,7 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 ## 7. Next checks
 - Gowin EDA power report for a PCIe Gen3 x2 + 10G design (waiting for the licence).
 - Measure an ASM2464PD board at 5 V, idle and under load. The bridge is the largest load, and its figures here are datasheet maxima.
-- Find out whether the ASM2464PD firmware requests 3 A and can report it.
+- Do the PD meter test in section 1a.
 
 ## Sources
 1. Framework, [Expansion Card Functionality, Laptop 13 AMD 7040](https://knowledgebase.frame.work/en_us/expansion-card-functionality-on-framework-laptop-13-amd-ryzen-7040-series-SkrVx7gAh)
@@ -169,3 +181,6 @@ Also confirmed here: TLV62569 (2 A) and TPS62823 (3 A) both use a 0.6 V feedback
 17. FS, [GPON-SFP-ONT-MAC-I data sheet](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-datasheet-20260119160210.pdf), January 2026, sections II and III
 18. FS, [product page 351565](https://www.fs.com/uk/products/351565.html), read through search excerpts only
 19. FS, [GPON-SFP-ONT-MAC-I configuration guide](https://resource.fs.com/mall/resource/gpon-sfp-ont-mac-i-configuration-guide-20250929122052.pdf)
+20. ASMedia, ASM2464PD data sheet R0.2, [10-page public copy](https://egpu.io/wp-content/uploads/wpforo/attachments/160145/15125-ASM2464PDData-SheetR02-1.pdf), feature list
+21. [tinygrad/asm2464pd-firmware](https://github.com/tinygrad/asm2464pd-firmware) (2315eb1), text strings in the ASMedia firmware image
+22. ASMedia, Improvement of the VBUS Peak Current, in [xiaowine/chip-docs](https://github.com/xiaowine/chip-docs/tree/d33d732082bc653e19635746372c389fa2389e4b/Asmedia/ASM2464PD)
