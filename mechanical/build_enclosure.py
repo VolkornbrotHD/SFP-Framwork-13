@@ -21,7 +21,7 @@ except NameError:
     OUT = "/home/leia/Cloude/SFP-Framwork-13/mechanical"
 
 # ---------------------------------------------------------------- parameters
-# status: [F] Framework, [K] KiCad footprint, [G] Gowin UG983, [R] repo, [?] unverified
+# status: [F] Framework, [K] KiCad footprint, [G] Gowin UG983, [H] HCTL drawings, [R] repo, [?] unverified
 W = 30.0                 # [R] maximum width in the slot
 FLOOR_BOT, FLOOR = -2.0, -1.0   # [R] 2 mm downward extension, 1 mm floor
 MAIN_Z, MAIN_T = 3.05, 0.8      # [F] board height, [R] thickness
@@ -30,20 +30,27 @@ DB_T = 0.8                      # daughterboard thickness (Rev 12 had 1.57)
 DB_TOP = MAIN_Z - DF40_STACK    # daughterboard plugs straight into the mainboard
 DB_BOT = DB_TOP - DB_T
 FPGA_H = 1.35                   # [G] MG132 maximum height (1.27 nominal)
-U1_H = 0.98                     # [?] ASM2464PD height, from footprint text only
+U1_H = 0.982                    # ASM2464PD maximum height, from the research notes
 U1_PAD = 0.7                    # compressed gap for a 1.0 mm thermal pad
-CAGE_L, CAGE_OVER = 48.7, 7.1   # [K] cage length, overhang past the board edge
-CAGE_W, CAGE_H = 15.1, 9.75     # [?] envelope from Rev 12, no drawing read yet
+CAGE_L, CAGE_OVER = 48.7, 7.1   # [H] HCTL HC-SFP-01L (C2897292): length, overhang past the board edge
+CAGE_W, CAGE_H = 14.6, 9.7      # [H] body; 15.6 x 10.55 over the springs
+MOUTH_W, MOUTH_LOW, MOUTH_HIGH = 15.25, 0.4, 10.0   # [H] bezel opening, relative to the board top
+CAGE_KEEPOUT = 16.25            # [H] no parts beside the cage within this width
 CAGE_REAR = -1.5
 FRONT = -50.2
-PIN_BELOW = 1.0                 # cage posts trimmed to this length below the board
-TOP = DB_TOP + CAGE_H + 0.3     # underside of the outer lid
+PIN_BELOW = 1.0                 # cage posts (3.0 from the cage seat) trimmed to this length below the board
+TOP = DB_TOP + MOUTH_HIGH     # underside of the outer lid
 LID_T = 1.5
+TOOL_R = 1.6                    # inside corner radius of the tub, for a 3 mm end mill
+CORNER = 1.5                    # corner chamfer on boards and card lid to clear that radius
 DB_FRONT = CAGE_REAR - (CAGE_L - CAGE_OVER)
 USB_Z = 3.515                   # [F] USB-C opening centre
 PLUG_TIP = 38.6                 # [?] plug tip position
 # (x, y, screw) positions
 M2 = [(3.4, -46.7), (26.6, -46.7), (3.3, -2.9), (26.7, -2.9)]
+DB_SCREWS = [(3.6, -40.7), (26.4, -40.7), (3.6, -8.3), (26.4, -8.3)]   # M2x3 pan head, daughterboard
+MB_SCREWS = [(4.1, 14.5), (25.9, 8.5), (25.9, 23.8)]                    # M2x3 pan head, mainboard
+HEAD_D, HEAD_H = 4.0, 1.6       # M2 pan head, ISO 7045
 M16 = [(4.0, 28.4), (26.0, 28.4)]
 
 DOC = "SFP_Card_Enclosure"
@@ -126,49 +133,88 @@ solid = fuse("Tub_outside", [
     box("Outer_body", 0, FRONT, FLOOR_BOT, W, 0.01, TOP)])
 
 rail = rail_tool()
-slots = Part.makeCompound([Part.makeBox(32, 2.5, 5, V(-1, -42.2 + i * 7, DB_TOP + 2)) for i in range(5)])
+slots = Part.makeCompound([Part.makeBox(32, 2.5, 5, V(-1, -41.0 + i * 7, DB_TOP + 2)) for i in range(5)])
 usb = capsule(29.6, 33, 8.49, 2.63, USB_Z).fuse(Part.makeBox(8.49, 3.4, 5, V(10.755, 29.6, USB_Z)))
 hollow = fuse("Tub_cavity", [
     box("Slot_cavity_top", 1.5, 1.5, 1.5, 28.5, 30.5, 7),
-    box("Slot_cavity_low", 1.5, 1.5, FLOOR, 28.5, 26.5, 1.6),
-    box("Outer_cavity", 1.2, -49, FLOOR, 28.8, -1.2, TOP + 1),
+    box("Slot_cavity_low", 1.5, 1.5, FLOOR, 28.5, 27.0, 1.6),
+    box("Outer_cavity", 1.2, -45.2, FLOOR, 28.8, -1.2, TOP + 1),
     box("Board_passage", 6.1, -1.3, FLOOR, 23.9, 1.6, TOP + 1),
-    box("Cage_mouth", 15 - CAGE_W / 2 - .3, FRONT - 1, DB_TOP - .3, 15 + CAGE_W / 2 + .3, -48.9, TOP + 1),
+    box("Cage_mouth", 15 - MOUTH_W / 2, FRONT - 1, DB_TOP - MOUTH_LOW, 15 + MOUTH_W / 2, -45.1, TOP + 1),
     box("Slot_end_step", -1, 28.8, -.01, 31, 33, 0.6),
     feat("USB_C_opening", usb),
     feat("Cooling_slots", slots)])
 
 inside = fuse("Tub_supports", [
-    box("Main_rail_L", 1.4, 8, FLOOR - .01, 2.95, 22, MAIN_Z),
-    box("Main_rail_R", 27.05, 8, FLOOR - .01, 28.6, 22, MAIN_Z),
+    box("Main_rail_L", 1.4, 8, FLOOR - .01, 3.15, 22, MAIN_Z),
+    box("Main_rail_R", 26.85, 6.2, FLOOR - .01, 28.6, 27.1, MAIN_Z),
+    box("Main_screw_block_L", 1.4, 12.0, FLOOR - .01, 6.5, 17.0, MAIN_Z),
+    box("Main_screw_block_R1", 23.9, 6.2, FLOOR - .01, 28.6, 10.9, MAIN_Z),
+    box("Main_screw_block_R2", 24.1, 21.4, FLOOR - .01, 28.6, 27.1, MAIN_Z),
+    box("Daughter_screw_block_FL", 1.1, DB_FRONT - .3, FLOOR - .01, 6.1, -38.2, DB_BOT),
+    box("Daughter_screw_block_FR", 23.9, DB_FRONT - .3, FLOOR - .01, 28.9, -38.2, DB_BOT),
+    box("Daughter_screw_block_RL", 1.1, -10.8, FLOOR - .01, 6.1, -5.6, DB_BOT),
+    box("Daughter_screw_block_RR", 23.9, -10.8, FLOOR - .01, 28.9, -5.6, DB_BOT),
     box("Bridge_heat_block", 10, 12, FLOOR - .01, 20, 22, MAIN_Z - U1_H - U1_PAD),
-    box("Daughter_ledge_L", 1.1, -42.9, FLOOR - .01, 2.35, -6.1, DB_BOT),
-    box("Daughter_ledge_R", 27.65, -42.9, FLOOR - .01, 28.9, -6.1, DB_BOT),
-    box("Connector_support", 8, 2.4, FLOOR - .01, 22, 6.0, DB_BOT),
+    box("Daughter_ledge_L", 1.1, DB_FRONT - .3, FLOOR - .01, 2.35, -5.6, DB_BOT),
+    box("Daughter_ledge_R", 27.65, DB_FRONT - .3, FLOOR - .01, 28.9, -5.6, DB_BOT),
+    box("Connector_support", 9.5, 2.4, FLOOR - .01, 20.5, 6.0, DB_BOT),
     box("Card_lid_post_L", 1.4, 27.0, 0.61, 5.9, 30.6, 5.3),
     box("Card_lid_post_R", 24.1, 27.0, 0.61, 28.6, 30.6, 5.3),
-    box("Boss_front_L", 1.1, -49.1, FLOOR - .01, 6.0, DB_FRONT - .2, TOP),
-    box("Boss_front_R", 24.0, -49.1, FLOOR - .01, 28.9, DB_FRONT - .2, TOP),
-    box("Boss_rear_L", 1.1, -5.7, FLOOR - .01, 6.0, -1.1, TOP),
-    box("Boss_rear_R", 24.0, -5.7, FLOOR - .01, 28.9, -1.1, TOP)])
+    box("Boss_front_L", 1.1, -49.1, FLOOR - .01, 6.1, DB_FRONT - .2, TOP),
+    box("Boss_front_R", 23.9, -49.1, FLOOR - .01, 28.9, DB_FRONT - .2, TOP),
+    box("Boss_rear_L", 1.1, -5.7, FLOOR - .01, 6.1, -1.1, TOP),
+    box("Boss_rear_R", 23.9, -5.7, FLOOR - .01, 28.9, -1.1, TOP)])
 
 tools = fuse("Tub_finish_cuts", [
     feat("Framework_rail_L", rail),
     feat("Framework_rail_R", rail.mirror(V(15, 0, 0), V(1, 0, 0)))]
     + [cyl("Tap_M2_%d" % i, x, y, TOP - 7, TOP + 1, 1.6) for i, (x, y) in enumerate(M2)]
-    + [cyl("Tap_M16_%d" % i, x, y, 1.6, 6, 1.25) for i, (x, y) in enumerate(M16)])
-tub = cut("Tub", fuse("Tub_body", [cut("Tub_hollowed", solid, hollow), inside]), tools)
+    + [cyl("Tap_M16_%d" % i, x, y, 1.6, 6, 1.25) for i, (x, y) in enumerate(M16)]
+    + [cyl("Tap_board_DB_%d" % i, x, y, FLOOR_BOT - 1, DB_BOT + .5, 1.6) for i, (x, y) in enumerate(DB_SCREWS)]
+    + [cyl("Tap_board_MB_%d" % i, x, y, FLOOR_BOT - 1, MAIN_Z + .5, 1.6) for i, (x, y) in enumerate(MB_SCREWS)])
+tub_body = fuse("Tub_body", [cut("Tub_hollowed", solid, hollow), inside])
+tub_body.Refine = True
+doc.recompute()
+
+
+def concave_vertical(shape):
+    """Edges parallel to z between two flat walls that meet in an inside corner."""
+    out = []
+    for i, e in enumerate(shape.Edges, 1):
+        if len(e.Vertexes) != 2 or e.Curve.TypeId != "Part::GeomLine" or e.Length < .3:
+            continue
+        d = e.Vertexes[1].Point - e.Vertexes[0].Point
+        if abs(d.x) + abs(d.y) > 1e-6:
+            continue
+        f = [a for a in shape.Faces if any(e.isSame(b) for b in a.Edges)]
+        if len(f) != 2 or any(a.Surface.TypeId != "Part::GeomPlane" for a in f):
+            continue
+        m, n = e.CenterOfMass, f[0].normalAt(0, 0) + f[1].normalAt(0, 0)
+        if n.Length > .1 and not shape.isInside(m + n * .05, 1e-6, False) and shape.isInside(m + (f[0].normalAt(0, 0) - f[1].normalAt(0, 0)) * .05, 1e-6, False):
+            out.append(i)
+    return out
+
+
+rounded = doc.addObject("Part::Fillet", "Tub_tool_radii")
+rounded.Base = tub_body
+rounded.Edges = [(i, TOOL_R, TOOL_R) for i in concave_vertical(tub_body.Shape)]
+tub = cut("Tub", rounded, tools)
 
 # ---------------------------------------------------------------------- lids
 usb_lid = capsule(29, 33, 8.49, 2.63, USB_Z)
+corner_cuts = feat("Card_lid_corner_cuts", Part.makeCompound([
+    Part.Face(Part.makePolygon([V(x, y, 3), V(x + sx * CORNER, y, 3), V(x, y + sy * CORNER, 3), V(x, y, 3)])).extrude(V(0, 0, 5))
+    for x, sx in ((1.75, 1), (28.25, -1)) for y, sy in ((1.75, 1), (30.25, -1))]))
 card_lid = cut("Card_lid", fuse("Card_lid_body", [
     box("Card_lid_plate", 1.75, 1.75, 5.3, 28.25, 30.25, 6.8),
     box("Card_lid_front_tab", 6.4, -1.1, 5.3, 23.6, 1.8, 6.8),
     box("Card_lid_usb_tab", 11.005, 30.2, USB_Z, 18.995, 32, 6.8),
-    box("Card_lid_connector_rib", 8, 2.6, MAIN_Z + MAIN_T + .05, 22, 5.8, 5.31),
-    box("Card_lid_rib_L", 1.75, 10, MAIN_Z + MAIN_T + .05, 2.55, 20, 5.31),
-    box("Card_lid_rib_R", 27.45, 10, MAIN_Z + MAIN_T + .05, 28.25, 20, 5.31)]),
-    fuse("Card_lid_cuts", [feat("USB_C_opening_lid", usb_lid)]
+    box("Card_lid_connector_rib", 8, 2.6, MAIN_Z + MAIN_T + .05, 22, 5.8, 5.31)]),
+    fuse("Card_lid_cuts", [feat("USB_C_opening_lid", usb_lid), corner_cuts]
+         + [cyl("Tool_relief_%d" % i, x + sx * .7 * TOOL_R, y + sy * .7 * TOOL_R, 3, 8, 2 * TOOL_R) for i, (x, y, sx, sy) in enumerate(
+             [(6.4, 1.75, -1, -1), (23.6, 1.75, 1, -1), (11.005, 30.25, -1, 1), (18.995, 30.25, 1, 1)])]
+         + [cyl("Screw_head_pocket_%d" % i, x, y, 5.0, MAIN_Z + MAIN_T + HEAD_H + .3, HEAD_D + .8) for i, (x, y) in enumerate(MB_SCREWS)]
          + [csk("Csk_M16_%d" % i, x, y, 6.8, 1.5, 3.2, 1.8) for i, (x, y) in enumerate(M16)]))
 
 top_lid = cut("Outer_lid", fuse("Outer_lid_body", [
@@ -185,6 +231,23 @@ main_pts = [(2, y0), (28, y0), (28, 26.9), (23.9, 26.9), (23.9, 30.4), (19.7, 30
 db_pts = [(1.3, DB_FRONT), (28.7, DB_FRONT), (28.7, -5.9), (23.7, -5.9), (23.7, 7), (6.3, 7), (6.3, -5.9), (1.3, -5.9)]
 
 
+def chamfer(pts, corners, c):
+    """Cut the listed convex corners of an axis-parallel outline."""
+    out = []
+    for i, p in enumerate(pts):
+        if p not in corners:
+            out.append(p)
+            continue
+        for q in (pts[i - 1], pts[(i + 1) % len(pts)]):
+            k = c / max(abs(q[0] - p[0]), abs(q[1] - p[1]))
+            out.append((p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k))
+    return out
+
+
+main_pts = chamfer(main_pts, [(2, y0), (28, y0), (28, 26.9), (2, 26.9), (23.9, 30.4), (6.1, 30.4)], CORNER)
+db_pts = chamfer(db_pts, [(1.3, DB_FRONT), (28.7, DB_FRONT), (28.7, -5.9), (1.3, -5.9)], CORNER)
+
+
 def plate(pts, z, t):
     return Part.Face(Part.makePolygon([V(a, b, z) for a, b in pts + pts[:1]])).extrude(V(0, 0, t))
 
@@ -193,30 +256,43 @@ def plate(pts, z, t):
 PINS = [(-37.1, -7.125), (-37.1, 1.45), (-32.1, 7.125), (-27.1, -7.125), (-22.1, 7.125), (-17.1, -7.125),
         (-17.1, -1.45), (-17.1, 3.95), (-14.3, -7.125), (-14.3, 7.125), (-12.1, 7.125), (-9.6, -7.125),
         (-9.6, 7.125), (-7.1, -7.125), (-4.6, -7.125), (-4.6, 7.125), (-2.1, 7.125), (0, -4.8), (0, 0), (0, 4.8)]
-PINXY = [(15 - o, CAGE_REAR + d) for d, o in PINS]      # seen from above, mouth towards -y
+PINXY = [(15 + o, CAGE_REAR + d) for d, o in PINS]      # seen from above, mouth towards -y
 posts = Part.makeCompound([Part.makeCylinder(.45, DB_T + PIN_BELOW, V(x, y, DB_BOT - PIN_BELOW)) for x, y in PINXY])
 holes = Part.makeCompound([Part.makeCylinder(.525, DB_T + 1, V(x, y, DB_BOT - .5)) for x, y in PINXY]
                           + [Part.makeCylinder(.775, DB_T + 1, V(15 + o, CAGE_REAR - 6.2, DB_BOT - .5)) for o in (-4.8, 4.8)])
 
-main_board = feat("PCB_main", plate(main_pts, MAIN_Z, MAIN_T))
-db_board = feat("PCB_daughter", plate(db_pts, DB_BOT, DB_T).cut(holes))
+
+
+def screw_holes(pos, z):
+    return Part.makeCompound([Part.makeCylinder(1.1, 2, V(x, y, z - .5)) for x, y in pos])
+
+
+def m2x3(name, pos, z_top):
+    return feat(name, Part.makeCompound([Part.makeCylinder(.79, 3.0, V(x, y, z_top - 3)).fuse(
+        Part.makeCylinder(HEAD_D / 2, HEAD_H, V(x, y, z_top))) for x, y in pos]))
+
+
+main_board = feat("PCB_main", plate(main_pts, MAIN_Z, MAIN_T).cut(screw_holes(MB_SCREWS, MAIN_Z)))
+db_board = feat("PCB_daughter", plate(db_pts, DB_BOT, DB_T).cut(holes).cut(screw_holes(DB_SCREWS, DB_BOT)))
 
 # part envelopes: ref, x, y, w, d, h
 MT = [("J3_debug", 2.7, 7, 6, 4, 1.4), ("U4_5V_switch", 3.5, 18, 4, 4, 1), ("Y1", 22, 12, 3.2, 2.5, 1), ("U6_flash", 21, 17, 5, 4, 1.4)]
-MB = [("U1_ASM2464PD", 10, 12, 10, 10, U1_H), ("PS1_regulators", 3, 18.2, 6.5, 8, 1.5)]
-DT = [("U21_3V3", 1.6, -43, 5.6, 15, 3), ("U20_rails", 1.6, -27, 5.6, 18, 3), ("J4_test", 23, -43, 5, 12, 3),
-      ("U22", 23, -30.4, 5, 4, 1), ("U23", 23.2, -25.9, 4, 4, 1), ("U15", 23.7, -21.4, 3, 3, 1),
-      ("U14", 23.2, -17.9, 4, 4, 1), ("U11", 22.95, -13.4, 5.4, 4, 1)]
+MB = [("U1_ASM2464PD", 10, 12, 10, 10, U1_H), ("PS1_regulators", 3.4, 18.2, 6.5, 8, 1.5)]
+DT = [("U21_3V3", 1.6, -38.2, 5.2, 15, 3), ("U20a_rail", 1.6, -21.5, 5.2, 9, 3), ("J4_test", 23.3, -38.2, 5, 12, 3),
+      ("U23", 23.4, -25.8, 4, 4, 1), ("U20b_rail", 23.2, -21.4, 5.2, 9, 3)]
 DB = [("U2_GW5AT15", 11, -28, 8, 8, FPGA_H), ("U12_RP2040", 11.5, -36.5, 7, 7, .9),
-      ("U3_flash", 10, -16.5, 5, 4, .8), ("Y2_156M25", 16.5, -16.5, 3.2, 2.5, 1)]
+      ("U3_flash", 10, -16.5, 5, 4, .8), ("Y2_156M25", 16.5, -16.5, 3.2, 2.5, 1),
+      ("U11", 2.5, -35.5, 4, 5.4, 1), ("U22", 2.5, -29.5, 4, 5, 1), ("U14", 23.5, -35.5, 4, 4, 1), ("U15", 23.5, -31, 3, 3, 1)]
 parts = {}
 for lst, z, sgn in ((MT, MAIN_Z + MAIN_T, 1), (MB, MAIN_Z, -1), (DT, DB_TOP, 1), (DB, DB_BOT, -1)):
     for r, x, y, w, d, h in lst:
         parts[r] = box(r, x, y, z if sgn > 0 else z - h, x + w, y + d, z + h if sgn > 0 else z)
 
-parts["J2_P2_DF40"] = box("J2_P2_DF40", 7.7, 2.76, DB_TOP, 22.3, 5.64, MAIN_Z)
+parts["J2_P2_DF40"] = box("J2_P2_DF40", 7.7, 2.51, DB_TOP, 22.3, 5.89, MAIN_Z)
 cb = Part.makeBox(CAGE_W, CAGE_L, CAGE_H, V(15 - CAGE_W / 2, CAGE_REAR - CAGE_L, DB_TOP))
-cb = cb.cut(Part.makeBox(13.9, 38.5, 8.7, V(15 - 6.95, FRONT - .1, DB_TOP + .5)))
+cb = cb.cut(Part.makeBox(14.0, 38.5, 8.95, V(15 - 7.0, FRONT - .1, DB_TOP + .5)))
+parts["Screws_daughter_M2x3"] = m2x3("Screws_daughter_M2x3", DB_SCREWS, DB_TOP)
+parts["Screws_main_M2x3"] = m2x3("Screws_main_M2x3", MB_SCREWS, MAIN_Z + MAIN_T)
 parts["SFP_cage"] = feat("SFP_cage", cb)
 parts["SFP_cage_posts"] = feat("SFP_cage_posts", posts)
 parts["J1_USB_C_plug"] = feat("J1_USB_C_plug", capsule(ysh + .96, PLUG_TIP, 8.25, 2.4, MAIN_Z + MAIN_T / 2))
@@ -268,8 +344,11 @@ def sweep(shapes, fixed, dz):
     return hit
 
 
-D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts"]]
-M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug"]]
+D = [db_board.Shape] + [parts[n].Shape for n in [p[0] for p in DT + DB] + ["SFP_cage", "SFP_cage_posts", "Screws_daughter_M2x3"]]
+M = [main_board.Shape] + [parts[n].Shape for n in [p[0] for p in MT + MB] + ["J1_USB_C_plug", "Screws_main_M2x3"]]
+for r, x, y, w, d, h in DT:
+    if min(abs(x + w - 15), abs(x - 15)) < CAGE_KEEPOUT / 2:
+        log.append("KEEPOUT %s is inside the cage keep-out" % r)
 log.append("lower daughterboard into tub, worst overlap %.4f mm3" % sweep(D, [tub.Shape], 14))
 log.append("lower mainboard onto daughterboard, worst overlap %.4f mm3" % sweep(M, [tub.Shape] + D, 8))
 log.append("lower card lid, worst overlap %.4f mm3" % sweep([card_lid.Shape], [tub.Shape] + D + M, 8))
@@ -283,7 +362,8 @@ def gap(a, b):
 for a, b in ((main_board, tub), (db_board, tub), (parts["SFP_cage"], tub), (parts["SFP_cage"], top_lid),
              (parts["SFP_cage_posts"], tub), (parts["U2_GW5AT15"], tub), (parts["U1_ASM2464PD"], tub),
              (parts["J1_USB_C_plug"], tub), (parts["J1_USB_C_plug"], card_lid), (parts["J3_debug"], card_lid),
-             (card_lid, tub), (top_lid, card_lid), (main_board, parts["SFP_cage"])):
+             (card_lid, tub), (top_lid, card_lid), (main_board, parts["SFP_cage"]),
+             (parts["Screws_main_M2x3"], card_lid), (parts["Screws_daughter_M2x3"], parts["SFP_cage"])):
     log.append("gap %-18s %-10s %.2f mm" % (a.Name, b.Name, gap(a, b)))
 for n in [p[0] for p in DB]:
     log.append("gap %-18s cage posts %.2f mm" % (n, gap(parts[n], parts["SFP_cage_posts"])))
