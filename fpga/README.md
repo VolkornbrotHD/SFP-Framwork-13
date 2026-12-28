@@ -2,6 +2,8 @@
 
 **Result: a good basis for the 10G side and the RP2040 program. It does not cover the PCIe side, which we still have to build.** Leia asked to use [nicko170/usbc-sfp](https://github.com/nicko170/usbc-sfp) as the basis. This page covers its version of 17 December 2026 (commit 7a65b18). Nothing was copied into this repository and no hardware was changed.
 
+> **Update, 28 December 2026:** PCIe Gen3 x2 and 10G now build together in Gowin's software. The estimates under "Will it fit?" were too high, because this chip has the PCIe controller and the 10G line coding in hardware. See [pcie_10g_test](pcie_10g_test/README.md).
+
 ## What it is
 A USB-C to SFP+ adapter with **the same FPGA as ours**, Gowin GW5AT-15 in the MG132 package, only another speed grade (theirs C1/I0, ours C2/I1). It also has an RP2040. An older version used a Lattice ECP5 with a separate 10G chip; its author gave that up because it could not be built.
 

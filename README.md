@@ -76,6 +76,7 @@ The full list, with reasons, is in the [handoff](handoff/AI_HANDOFF.md).
 | Test adapter for the UT4G | [report](test_adapter/README.md), [schematic PDF](test_adapter/UT4G_Test_Adapter_schematic.pdf) |
 | Case, screws and test print | [report](mechanical/README.md) |
 | FPGA design: what we can reuse from usbc-sfp | [report](fpga/README.md) |
+| Test build: PCIe and 10G together in the FPGA | [report](fpga/pcie_10g_test/README.md) |
 | Trial with an Intel 10G chip instead of the FPGA | [report](trial_intel/README.md), [picture](trial_intel/Intel_trial.pdf) |
 | Power, and which modules work | [rev13_2/POWER_BUDGET.md](rev13_2/POWER_BUDGET.md) |
 | Parts and stock at JLCPCB | [rev13_2/PARTS_JLCPCB.md](rev13_2/PARTS_JLCPCB.md) |
@@ -88,7 +89,7 @@ The full list, with reasons, is in the [handoff](handoff/AI_HANDOFF.md).
 | `test_adapter/` | PCIe slot adapter for testing the daughterboard with a UT4G |
 | `layout/` | Placement scripts, checks and pictures for both boards |
 | `mechanical/` | Case: FreeCAD model, STEP, STL, DXF and print files |
-| `fpga/` | Notes and checks for the FPGA design; no FPGA code yet |
+| `fpga/` | Notes, checks and a first test build for the FPGA; no working network card yet |
 | `trial_intel/` | Fit and power study with an Intel 82599ES; not part of the design |
 | `handoff/` | Handoff, its two older versions and a list of file checksums |
 | `agent_instructions/` | FPGA feasibility instructions, partly outdated |
